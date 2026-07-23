@@ -140,7 +140,7 @@ h1 {
 }
 
 .hero-badge strong {
-  font-size: 3.8rem;
+  font-size: 3.4rem;
   line-height: 1;
   color: var(--text);
   font-weight: 900;
@@ -148,7 +148,7 @@ h1 {
 
 .hero-badge span {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.83rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-top: 4px;
@@ -185,18 +185,6 @@ h1 {
   }
 }
 
-.hero-badge strong {
-  font-size: 3.4rem;
-  line-height: 1;
-}
-
-.hero-badge span {
-  color: var(--muted);
-  font-size: 0.83rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .algorithm-nav {
   display: grid;
   grid-template-columns: repeat(10, minmax(110px, 1fr));
@@ -219,6 +207,7 @@ h1 {
 }
 
 .nav-button:hover {
+  transform: translateY(-2px);
   border-color: rgba(98, 214, 197, 0.5);
   background: rgba(13, 27, 45, 0.94);
   box-shadow: 0 0 0 1px rgba(98, 214, 197, 0.3), 0 4px 12px rgba(98, 214, 197, 0.15);
@@ -488,6 +477,18 @@ input[type="range"] {
   background: rgba(122, 162, 255, 0.14);
   color: var(--accent-2);
   font-weight: 900;
+}
+
+.learning-map li:hover {
+  border-color: rgba(98, 214, 197, 0.5);
+  background: rgba(13, 27, 45, 0.94);
+  color: var(--text);
+}
+
+.learning-map li:focus,
+.learning-map li:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 footer {

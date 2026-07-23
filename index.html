@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interactive visual explanations of ten core machine learning algorithms.">
-  <title>Machine Learning Algorithms Visualized</title>
+  <meta name="description" content="Interactive visual explanations of thirteen core machine learning algorithms. Explore supervised, unsupervised, and ensemble learning techniques with animated demonstrations.">
+  <meta name="keywords" content="machine learning, algorithms, visualization, data science, AI, linear regression, logistic regression, decision tree, random forest, KNN, SVM, k-means, PCA, neural networks, naive bayes, DBSCAN, hierarchical clustering, gradient boosting">
+  <meta name="author" content="ML Algorithms Visualized">
+  <meta property="og:title" content="Machine Learning Algorithms Visualized">
+  <meta property="og:description" content="Interactive visual explanations of thirteen core machine learning algorithms.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <title>Machine Learning Algorithms Visualized - Interactive Learning</title>
+  <link rel="icon" type="image/svg+xml" href="assets/overview.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -32,8 +39,8 @@
               <h2 id="algorithmTitle">Linear Regression</h2>
             </div>
             <div class="panel-actions">
-              <button class="secondary" id="resetButton" type="button" aria-label="Reset visualization" tabindex="0">Reset</button>
-              <button class="primary" id="animateButton" type="button" aria-label="Animate learning process" tabindex="0">Animate</button>
+              <button class="secondary" id="resetButton" type="button" aria-label="Reset visualization to initial state" tabindex="0">Reset</button>
+              <button class="primary" id="animateButton" type="button" aria-label="Animate the learning process" tabindex="0">Animate</button>
             </div>
           </div>
 
@@ -99,8 +106,8 @@
     <footer>
       <p>Built with browser-native Canvas and JavaScript. No framework or external dependency is required.</p>
       <div class="footer-nav">
-        <button class="secondary" id="previousButton" type="button" aria-label="Previous algorithm">Previous</button>
-        <button class="primary" id="nextButton" type="button" aria-label="Next algorithm">Next algorithm</button>
+        <button class="secondary" id="previousButton" type="button" aria-label="Previous algorithm (Arrow Left or Arrow Up)" tabindex="0">Previous</button>
+        <button class="primary" id="nextButton" type="button" aria-label="Next algorithm (Arrow Right or Arrow Down)" tabindex="0">Next algorithm</button>
       </div>
     </footer>
   </div>

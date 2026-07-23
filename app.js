@@ -27,6 +27,19 @@ let values = {};
 let phase = 1;
 let animationId = null;
 
+// Debounce function for resize events
+function debounce(func, wait) {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+}
+
 function init() {
   const nav = document.getElementById('algorithmNav');
   const map = document.getElementById('learningMap');
@@ -36,20 +49,38 @@ function init() {
     b.onclick = () => load(i); 
     b.setAttribute('aria-label', `Algorithm ${i+1}: ${a.name}`);
     nav.appendChild(b);
-    const li = document.createElement('li'); li.textContent = a.name; map.appendChild(li);
+    const li = document.createElement('li'); 
+    li.textContent = a.name;
+    li.setAttribute('data-index', i);
+    li.setAttribute('aria-label', `Step ${i+1}: ${a.name}`);
+    li.style.cursor = 'pointer';
+    li.onclick = () => load(i);
+    li.onkeypress = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(i); } };
+    li.tabIndex = 0;
+    map.appendChild(li);
   });
-  document.getElementById('previousButton').onclick = () => load((current+12)%13);
-  document.getElementById('nextButton').onclick = () => load((current+1)%13);
+  document.getElementById('previousButton').onclick = () => load((current + 12) % 13);
+  document.getElementById('nextButton').onclick = () => load((current + 1) % 13);
   document.getElementById('resetButton').onclick = () => load(current);
   document.getElementById('animateButton').onclick = animate;
-  window.addEventListener('resize', render);
+  
+  // Debounced resize for performance
+  window.addEventListener('resize', debounce(render, 100));
+  
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') load((current+12)%13);
-    if (e.key === 'ArrowRight') load((current+1)%13);
-    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') load((current+1)%13);
-    if (e.key === 'Home') load(0);
-    if (e.key === 'End') load(12);
+    if (e.key === 'ArrowLeft') { e.preventDefault(); load((current + 12) % 13); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); load((current + 1) % 13); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); load((current + 12) % 13); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); load((current + 1) % 13); }
+    if (e.key === 'Home') { e.preventDefault(); load(0); }
+    if (e.key === 'End') { e.preventDefault(); load(12); }
   });
+  
+  // Clean up on page unload
+  window.addEventListener('beforeunload', () => {
+    cancelAnimationFrame(animationId);
+  });
+  
   load(0);
 }
 
@@ -61,7 +92,7 @@ function load(index) {
     const prop = key === 'title' ? 'name' : key;
     document.getElementById(id).textContent = a[prop];
   });
-  document.getElementById('stepLabel').textContent = `Step ${index+1} of 13`;
+  document.getElementById('stepLabel').textContent = `Step ${index+1} of ${algorithms.length}`;
   document.getElementById('canvasCaption').textContent = 'Adjust the controls or animate the learning process.';
   [...document.querySelectorAll('.nav-button')].forEach((b,i)=>b.classList.toggle('active',i===index));
   const controls = document.getElementById('controls'); controls.innerHTML='';
@@ -83,9 +114,22 @@ function animate(){
   phase=0; animationId=requestAnimationFrame(tick);
 }
 function render(){
-  const dpr=Math.max(1,window.devicePixelRatio||1), rect=canvas.getBoundingClientRect();
-  canvas.width=Math.round(rect.width*dpr); canvas.height=Math.round(rect.width*600/980*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0); algorithms[current].draw(rect.width,rect.width*600/980);
+  if (!canvas || !ctx) return;
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return;
+  
+  const targetWidth = Math.round(rect.width * dpr);
+  const targetHeight = Math.round(rect.height * dpr);
+  
+  // Only resize if dimensions changed
+  if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+  }
+  
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  algorithms[current].draw(rect.width, rect.height);
 }
 function clear(w,h){ctx.clearRect(0,0,w,h);ctx.fillStyle=palette.bg;ctx.fillRect(0,0,w,h);ctx.strokeStyle=palette.grid;ctx.lineWidth=1;for(let x=30;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=30;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}}
 function axes(w,h){ctx.strokeStyle=palette.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(65,25);ctx.lineTo(65,h-50);ctx.lineTo(w-30,h-50);ctx.stroke()}
