@@ -1,6 +1,6 @@
 # Machine Learning Algorithms Visualized
 
-An interactive, dependency-free learning project that explains ten foundational machine learning algorithms through browser-native graphics.
+An interactive, dependency-free learning project that explains thirteen foundational machine learning algorithms through browser-native graphics.
 
 ## Included algorithms
 
@@ -14,6 +14,9 @@ An interactive, dependency-free learning project that explains ten foundational 
 8. Principal Component Analysis
 9. Gradient Boosting
 10. Neural Networks
+11. Naive Bayes
+12. DBSCAN
+13. Hierarchical Clustering
 
 ## What each visualization shows
 
