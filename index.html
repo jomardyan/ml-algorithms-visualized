@@ -32,14 +32,14 @@
               <h2 id="algorithmTitle">Linear Regression</h2>
             </div>
             <div class="panel-actions">
-              <button class="secondary" id="resetButton" type="button">Reset</button>
-              <button class="primary" id="animateButton" type="button">Animate</button>
+              <button class="secondary" id="resetButton" type="button" aria-label="Reset visualization" tabindex="0">Reset</button>
+              <button class="primary" id="animateButton" type="button" aria-label="Animate learning process" tabindex="0">Animate</button>
             </div>
           </div>
 
           <div class="canvas-wrap">
-            <canvas id="visualCanvas" width="980" height="600" aria-label="Interactive algorithm visualization"></canvas>
-            <div class="canvas-caption" id="canvasCaption"></div>
+            <canvas id="visualCanvas" width="980" height="600" aria-label="Interactive algorithm visualization" role="img"></canvas>
+            <div class="canvas-caption" id="canvasCaption" aria-live="polite"></div>
           </div>
 
           <div class="controls" id="controls"></div>
@@ -99,8 +99,8 @@
     <footer>
       <p>Built with browser-native Canvas and JavaScript. No framework or external dependency is required.</p>
       <div class="footer-nav">
-        <button class="secondary" id="previousButton" type="button">Previous</button>
-        <button class="primary" id="nextButton" type="button">Next algorithm</button>
+        <button class="secondary" id="previousButton" type="button" aria-label="Previous algorithm">Previous</button>
+        <button class="primary" id="nextButton" type="button" aria-label="Next algorithm">Next algorithm</button>
       </div>
     </footer>
   </div>

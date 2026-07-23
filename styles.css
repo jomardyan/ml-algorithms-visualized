@@ -45,6 +45,14 @@ button {
   cursor: pointer;
 }
 
+button:focus,
+input:focus,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .page-shell {
   width: min(1480px, calc(100% - 40px));
   margin: 0 auto;
@@ -141,6 +149,12 @@ h1 {
 .nav-button:hover {
   transform: translateY(-2px);
   border-color: rgba(98, 214, 197, 0.5);
+}
+
+.nav-button:focus,
+.nav-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .nav-button.active {
