@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive visual explanations of ten core machine learning algorithms.">
+  <title>Machine Learning Algorithms Visualized</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Interactive learning repository</p>
+        <h1>Machine Learning Algorithms Visualized</h1>
+        <p class="hero-copy">Explore how ten foundational algorithms transform data into predictions, clusters, projections, and learned representations.</p>
+      </div>
+      <div class="hero-badge" aria-label="Project scope">
+        <strong>10</strong>
+        <span>visual demos</span>
+      </div>
+    </header>
+
+    <nav class="algorithm-nav" id="algorithmNav" aria-label="Algorithm learning order"></nav>
+
+    <main>
+      <section class="workspace">
+        <div class="visual-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label" id="stepLabel">Step 1 of 10</p>
+              <h2 id="algorithmTitle">Linear Regression</h2>
+            </div>
+            <div class="panel-actions">
+              <button class="secondary" id="resetButton" type="button">Reset</button>
+              <button class="primary" id="animateButton" type="button">Animate</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="visualCanvas" width="980" height="600" aria-label="Interactive algorithm visualization"></canvas>
+            <div class="canvas-caption" id="canvasCaption"></div>
+          </div>
+
+          <div class="controls" id="controls"></div>
+        </div>
+
+        <aside class="explanation-panel">
+          <p class="category" id="algorithmCategory">Supervised learning</p>
+          <p class="summary" id="algorithmSummary"></p>
+
+          <div class="flow" aria-label="Algorithm flow">
+            <div class="flow-item">
+              <span>1</span>
+              <div>
+                <strong>Input</strong>
+                <p id="algorithmInput"></p>
+              </div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-item">
+              <span>2</span>
+              <div>
+                <strong>Learning process</strong>
+                <p id="algorithmProcess"></p>
+              </div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-item">
+              <span>3</span>
+              <div>
+                <strong>Output</strong>
+                <p id="algorithmOutput"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <span>Core idea</span>
+            <code id="algorithmFormula"></code>
+          </div>
+
+          <div class="use-card">
+            <span>Typical use</span>
+            <p id="algorithmUse"></p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="learning-map">
+        <div>
+          <p class="eyebrow">Suggested sequence</p>
+          <h2>Build intuition from simple models to learned representations</h2>
+        </div>
+        <ol id="learningMap"></ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built with browser-native Canvas and JavaScript. No framework or external dependency is required.</p>
+      <div class="footer-nav">
+        <button class="secondary" id="previousButton" type="button">Previous</button>
+        <button class="primary" id="nextButton" type="button">Next algorithm</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
