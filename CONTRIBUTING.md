@@ -6,7 +6,7 @@ Contributions are welcome.
 
 - Add tooltips that explain individual data points and model decisions.
 - Add accessibility descriptions for every visualization state.
-- Add new modules for DBSCAN, hierarchical clustering, Naive Bayes, isolation forests, autoencoders, and ensemble voting.
+- Add new modules for isolation forests, autoencoders, and ensemble voting.
 - Add Polish or Armenian language support.
 - Add unit tests for mathematical helper functions.
 - Add downloadable PNG or SVG snapshots.

@@ -186,16 +186,17 @@ h1 {
 }
 
 .algorithm-nav {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(110px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 22px 0;
-  overflow-x: auto;
   padding-bottom: 4px;
 }
 
 .nav-button {
-  min-width: 118px;
+  flex: 1 1 110px;
+  min-width: 110px;
+  max-width: 160px;
   padding: 13px 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -483,6 +484,17 @@ input[type="range"] {
   border-color: rgba(98, 214, 197, 0.5);
   background: rgba(13, 27, 45, 0.94);
   color: var(--text);
+}
+
+.learning-map li.active {
+  border-color: rgba(98, 214, 197, 0.65);
+  background: rgba(98, 214, 197, 0.11);
+  color: var(--text);
+}
+
+.learning-map li.active::before {
+  background: rgba(98, 214, 197, 0.22);
+  color: var(--accent);
 }
 
 .learning-map li:focus,
