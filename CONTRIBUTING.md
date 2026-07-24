@@ -6,7 +6,7 @@ Contributions are welcome.
 
 - Add tooltips that explain individual data points and model decisions.
 - Add accessibility descriptions for every visualization state.
-- Add new modules for isolation forests, autoencoders, and ensemble voting.
+- Add new modules for retrieval-augmented generation, optimizers, graph algorithms, and ensemble voting.
 - Add Polish or Armenian language support.
 - Add unit tests for mathematical helper functions.
 - Add downloadable PNG or SVG snapshots.
@@ -17,4 +17,6 @@ Contributions are welcome.
 - Use deterministic sample data so visual behavior remains reproducible.
 - Explain simplified mathematics clearly in code comments.
 - Preserve responsive behavior on desktop and mobile screens.
-- Test JavaScript syntax before opening a pull request.
+- Keep every surface readable in both light and dark themes.
+- Run `python tests/smoke_test.py` before opening a pull request.
+- On Windows with Edge installed, also run `python tests/browser_smoke.py`.

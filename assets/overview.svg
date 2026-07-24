@@ -1,91 +1,125 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
-  <title id="title">Machine Learning Algorithms Visualized</title>
-  <desc id="desc">A dashboard preview containing ten cards for foundational machine learning algorithms.</desc>
+  <title id="title">Algorithms Visualized interactive studio</title>
+  <desc id="desc">A dark interface showing machine learning, LLM, and sorting learning paths with an animated attention visualization.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07111f"/>
-      <stop offset="1" stop-color="#10243a"/>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07151f"/>
+      <stop offset="1" stop-color="#050d14"/>
     </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#152a43"/>
-      <stop offset="1" stop-color="#0b1a2c"/>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2835"/>
+      <stop offset="1" stop-color="#091522"/>
     </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fa8ff"/>
+      <stop offset="1" stop-color="#6ee7d2"/>
+    </linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#9db0c4" stroke-opacity=".07"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity=".28"/>
+    </filter>
   </defs>
-  <rect width="1400" height="800" rx="34" fill="url(#bg)"/>
-  <circle cx="175" cy="20" r="240" fill="#62d6c5" opacity="0.08"/>
-  <circle cx="1240" cy="70" r="230" fill="#7aa2ff" opacity="0.09"/>
-  <text x="70" y="100" fill="#62d6c5" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">INTERACTIVE LEARNING REPOSITORY</text>
-  <text x="70" y="165" fill="#eff6ff" font-family="Arial, sans-serif" font-size="54" font-weight="800">Machine Learning Algorithms Visualized</text>
-  <text x="70" y="205" fill="#9fb0c5" font-family="Arial, sans-serif" font-size="23">Ten graphical demonstrations in a practical learning order</text>
+
+  <rect width="1400" height="800" rx="30" fill="url(#page)"/>
+  <rect width="1400" height="800" rx="30" fill="url(#grid)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="34" y="30" width="1332" height="210" rx="26" fill="url(#hero)" stroke="#294155"/>
+    <circle cx="70" cy="68" r="6" fill="#6ee7d2"/>
+    <circle cx="70" cy="68" r="13" fill="#6ee7d2" opacity=".12"/>
+    <text x="92" y="74" fill="#6ee7d2" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.5">INTERACTIVE ALGORITHM STUDIO</text>
+    <text x="68" y="143" fill="#f2f8ff" font-family="Arial, sans-serif" font-size="54" font-weight="800">Algorithms, made visible.</text>
+    <text x="68" y="184" fill="#9db0c4" font-family="Arial, sans-serif" font-size="19">Scrub the timeline, tune the inputs, and inspect the Python behind every idea.</text>
+
+    <rect x="1020" y="62" width="150" height="144" rx="20" fill="#6ee7d2" fill-opacity=".13" stroke="#6ee7d2" stroke-opacity=".45"/>
+    <text x="1044" y="146" fill="#6ee7d2" font-family="Arial, sans-serif" font-size="62" font-weight="800">40</text>
+    <text x="1040" y="174" fill="#9db0c4" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.1">INTERACTIVE DEMOS</text>
+    <rect x="1184" y="62" width="150" height="66" rx="16" fill="#07131d" stroke="#294155"/>
+    <text x="1204" y="94" fill="#f2f8ff" font-family="Arial, sans-serif" font-size="25" font-weight="800">3</text>
+    <text x="1230" y="96" fill="#9db0c4" font-family="Arial, sans-serif" font-size="11" font-weight="700">LEARNING PATHS</text>
+    <rect x="1184" y="140" width="150" height="66" rx="16" fill="#07131d" stroke="#294155"/>
+    <text x="1204" y="181" fill="#f2f8ff" font-family="Arial, sans-serif" font-size="20" font-weight="800">&lt;/&gt;</text>
+    <text x="1250" y="179" fill="#9db0c4" font-family="Arial, sans-serif" font-size="11" font-weight="700">PYTHON</text>
+  </g>
+
   <g font-family="Arial, sans-serif">
-    <g transform="translate(70 255)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">01</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">Linear Regression</text>
-      <circle cx="52" cy="135" r="7" fill="#7aa2ff"/><circle cx="96" cy="113" r="7" fill="#7aa2ff"/><circle cx="146" cy="82" r="7" fill="#7aa2ff"/><circle cx="190" cy="59" r="7" fill="#7aa2ff"/>
-      <line x1="34" y1="149" x2="209" y2="53" stroke="#62d6c5" stroke-width="5"/>
+    <rect x="34" y="260" width="1332" height="92" rx="22" fill="#091722" stroke="#263d50"/>
+    <text x="58" y="286" fill="#9db0c4" font-size="11" font-weight="700" letter-spacing="1.6">CHOOSE A LEARNING PATH</text>
+    <rect x="58" y="301" width="188" height="34" rx="10" fill="#102334" stroke="#2d4960"/>
+    <text x="77" y="323" fill="#9db0c4" font-size="13" font-weight="700">Machine Learning</text>
+    <rect x="217" y="308" width="22" height="20" rx="6" fill="#173047"/><text x="224" y="322" fill="#9db0c4" font-size="10" font-weight="700">20</text>
+    <rect x="256" y="301" width="178" height="34" rx="10" fill="#6ee7d2" fill-opacity=".12" stroke="#6ee7d2" stroke-opacity=".65"/>
+    <text x="275" y="323" fill="#f2f8ff" font-size="13" font-weight="700">LLM Algorithms</text>
+    <rect x="402" y="308" width="22" height="20" rx="6" fill="#6ee7d2" fill-opacity=".18"/><text x="406" y="322" fill="#6ee7d2" font-size="10" font-weight="700">10</text>
+    <rect x="444" y="301" width="190" height="34" rx="10" fill="#102334" stroke="#2d4960"/>
+    <text x="463" y="323" fill="#9db0c4" font-size="13" font-weight="700">Sorting Algorithms</text>
+    <rect x="603" y="308" width="24" height="20" rx="6" fill="#173047"/><text x="609" y="322" fill="#9db0c4" font-size="10" font-weight="700">10</text>
+    <rect x="1090" y="298" width="244" height="38" rx="11" fill="#07131d" stroke="#263d50"/>
+    <text x="1110" y="322" fill="#71879b" font-size="13">⌕  Find an algorithm…</text>
+  </g>
+
+  <g filter="url(#shadow)" font-family="Arial, sans-serif">
+    <rect x="34" y="372" width="920" height="392" rx="24" fill="#091722" stroke="#294155"/>
+    <text x="60" y="407" fill="#6ee7d2" font-size="12" font-weight="700" letter-spacing="1.6">LLM ALGORITHMS · 4 OF 8</text>
+    <text x="60" y="445" fill="#f2f8ff" font-size="29" font-weight="800">Scaled Dot-Product Attention</text>
+    <rect x="60" y="468" width="868" height="222" rx="18" fill="#071722" stroke="#294155"/>
+    <rect x="60" y="468" width="868" height="222" rx="18" fill="url(#grid)"/>
+
+    <g font-size="11" font-weight="700" text-anchor="middle">
+      <g><rect x="100" y="505" width="88" height="34" rx="9" fill="#102334" stroke="#7fa8ff"/><text x="144" y="526" fill="#f2f8ff">The</text></g>
+      <g><rect x="222" y="505" width="88" height="34" rx="9" fill="#102334" stroke="#7fa8ff"/><text x="266" y="526" fill="#f2f8ff">model</text></g>
+      <g><rect x="344" y="505" width="88" height="34" rx="9" fill="#102334" stroke="#7fa8ff"/><text x="388" y="526" fill="#f2f8ff">reads</text></g>
+      <g><rect x="466" y="505" width="88" height="34" rx="9" fill="#6ee7d2" fill-opacity=".16" stroke="#ffbf69" stroke-width="2"/><text x="510" y="526" fill="#f2f8ff">long</text></g>
+      <g><rect x="588" y="505" width="88" height="34" rx="9" fill="#102334" stroke="#7fa8ff"/><text x="632" y="526" fill="#f2f8ff">context</text></g>
+      <g><rect x="710" y="505" width="88" height="34" rx="9" fill="#102334" stroke="#7fa8ff"/><text x="754" y="526" fill="#f2f8ff">well</text></g>
     </g>
-    <g transform="translate(325 255)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">02</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">Logistic Regression</text>
-      <path d="M30 145 C80 145 85 135 105 100 C125 65 130 45 210 45" fill="none" stroke="#ffbf69" stroke-width="5"/>
-      <line x1="120" y1="75" x2="120" y2="160" stroke="#9fb0c5" stroke-dasharray="7 6"/>
+
+    <g fill="none" stroke="#6ee7d2" stroke-linecap="round">
+      <path d="M510 540 Q325 580 144 636" stroke-opacity=".26" stroke-width="3"/>
+      <path d="M510 540 Q385 580 266 636" stroke-opacity=".46" stroke-width="5"/>
+      <path d="M510 540 Q450 580 388 636" stroke-opacity=".7" stroke-width="8"/>
+      <path d="M510 540 Q510 580 510 636" stroke-opacity=".9" stroke-width="10"/>
+      <path d="M510 540 Q570 580 632 636" stroke-opacity=".62" stroke-width="7"/>
+      <path d="M510 540 Q635 580 754 636" stroke-opacity=".35" stroke-width="4"/>
     </g>
-    <g transform="translate(580 255)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">03</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">Decision Tree</text>
-      <circle cx="120" cy="94" r="15" fill="#7aa2ff"/><line x1="110" y1="107" x2="75" y2="140" stroke="#9fb0c5" stroke-width="4"/><line x1="130" y1="107" x2="165" y2="140" stroke="#9fb0c5" stroke-width="4"/>
-      <rect x="50" y="140" width="50" height="26" rx="8" fill="#62d6c5"/><rect x="140" y="140" width="50" height="26" rx="8" fill="#ff7b8b"/>
+    <g fill="#6ee7d2">
+      <circle cx="144" cy="636" r="5"/><circle cx="266" cy="636" r="7"/><circle cx="388" cy="636" r="9"/>
+      <circle cx="510" cy="636" r="11"/><circle cx="632" cy="636" r="8"/><circle cx="754" cy="636" r="6"/>
     </g>
-    <g transform="translate(835 255)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">04</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">Random Forest</text>
-      <g fill="#7aa2ff"><circle cx="60" cy="102" r="10"/><circle cx="120" cy="102" r="10"/><circle cx="180" cy="102" r="10"/></g>
-      <g stroke="#9fb0c5" stroke-width="3"><line x1="60" y1="112" x2="45" y2="145"/><line x1="60" y1="112" x2="75" y2="145"/><line x1="120" y1="112" x2="105" y2="145"/><line x1="120" y1="112" x2="135" y2="145"/><line x1="180" y1="112" x2="165" y2="145"/><line x1="180" y1="112" x2="195" y2="145"/></g>
-    </g>
-    <g transform="translate(1090 255)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">05</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">K-Nearest Neighbors</text>
-      <circle cx="120" cy="115" r="42" fill="none" stroke="#ffbf69" stroke-width="3" stroke-dasharray="7 6"/><circle cx="120" cy="115" r="9" fill="#ffbf69"/>
-      <g fill="#62d6c5"><circle cx="91" cy="92" r="7"/><circle cx="147" cy="96" r="7"/><circle cx="102" cy="143" r="7"/></g>
-    </g>
-    <g transform="translate(70 460)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">06</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">Support Vector Machine</text>
-      <line x1="34" y1="147" x2="205" y2="74" stroke="#eff6ff" stroke-width="4"/><line x1="28" y1="128" x2="199" y2="55" stroke="#9fb0c5" stroke-width="2" stroke-dasharray="7 6"/><line x1="40" y1="166" x2="211" y2="93" stroke="#9fb0c5" stroke-width="2" stroke-dasharray="7 6"/>
-    </g>
-    <g transform="translate(325 460)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">07</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">K-Means</text>
-      <g fill="#62d6c5"><circle cx="62" cy="108" r="7"/><circle cx="82" cy="135" r="7"/><circle cx="47" cy="145" r="7"/></g><g fill="#7aa2ff"><circle cx="165" cy="94" r="7"/><circle cx="190" cy="126" r="7"/><circle cx="157" cy="145" r="7"/></g>
-      <g fill="#ffbf69" font-size="26" font-weight="900"><text x="61" y="128">×</text><text x="168" y="126">×</text></g>
-    </g>
-    <g transform="translate(580 460)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">08</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">PCA</text>
-      <ellipse cx="120" cy="120" rx="82" ry="34" transform="rotate(-24 120 120)" fill="#7aa2ff" opacity="0.18" stroke="#7aa2ff" stroke-width="2"/>
-      <line x1="35" y1="158" x2="205" y2="82" stroke="#62d6c5" stroke-width="5"/>
-    </g>
-    <g transform="translate(835 460)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">09</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">Gradient Boosting</text>
-      <polyline points="30,145 70,124 110,135 150,85 205,66" fill="none" stroke="#9fb0c5" stroke-width="3"/>
-      <polyline points="30,152 70,128 110,119 150,91 205,62" fill="none" stroke="#ffbf69" stroke-width="5"/>
-    </g>
-    <g transform="translate(1090 460)">
-      <rect width="240" height="185" rx="20" fill="url(#card)" stroke="#2b455f"/>
-      <text x="20" y="34" fill="#62d6c5" font-size="14" font-weight="700">10</text>
-      <text x="20" y="62" fill="#eff6ff" font-size="20" font-weight="700">Neural Network</text>
-      <g stroke="#516d8a" stroke-width="2"><line x1="55" y1="95" x2="120" y2="82"/><line x1="55" y1="95" x2="120" y2="125"/><line x1="55" y1="145" x2="120" y2="82"/><line x1="55" y1="145" x2="120" y2="125"/><line x1="120" y1="82" x2="185" y2="112"/><line x1="120" y1="125" x2="185" y2="112"/></g>
-      <g fill="#7aa2ff"><circle cx="55" cy="95" r="10"/><circle cx="55" cy="145" r="10"/></g><g fill="#62d6c5"><circle cx="120" cy="82" r="10"/><circle cx="120" cy="125" r="10"/></g><circle cx="185" cy="112" r="12" fill="#ffbf69"/>
+
+    <circle cx="75" cy="725" r="4" fill="#6ee7d2"/>
+    <text x="88" y="729" fill="#9db0c4" font-size="11" font-weight="700" letter-spacing="1">INTERACTIVE CANVAS</text>
+  </g>
+
+  <g filter="url(#shadow)" font-family="Arial, sans-serif">
+    <rect x="974" y="372" width="392" height="392" rx="24" fill="#091722" stroke="#294155"/>
+    <text x="1000" y="407" fill="#6ee7d2" font-size="12" font-weight="700" letter-spacing="1.6">ATTENTION</text>
+    <text x="1000" y="444" fill="#f2f8ff" font-size="21" font-weight="700">Context from relevance</text>
+    <text x="1000" y="475" fill="#9db0c4" font-size="14">Each query scores every key,</text>
+    <text x="1000" y="498" fill="#9db0c4" font-size="14">then blends the value vectors.</text>
+
+    <g>
+      <text x="1000" y="526" fill="#6ee7d2" font-size="10" font-weight="700" letter-spacing="1.2">PLAYBACK &amp; PARAMETERS</text>
+      <rect x="1000" y="540" width="340" height="38" rx="10" fill="#6ee7d2" fill-opacity=".12" stroke="#6ee7d2"/>
+      <text x="1170" y="564" fill="#6ee7d2" font-size="12" font-weight="700" text-anchor="middle">▶ PLAY ANIMATION</text>
+      <g fill="#102334" stroke="#294155">
+        <rect x="1000" y="588" width="78" height="34" rx="9"/><rect x="1087" y="588" width="78" height="34" rx="9"/>
+        <rect x="1174" y="588" width="78" height="34" rx="9"/><rect x="1261" y="588" width="79" height="34" rx="9"/>
+      </g>
+      <g fill="#9db0c4" font-size="10" font-weight="700" text-anchor="middle">
+        <text x="1039" y="609">‹ BACK</text><text x="1126" y="609">↺ REPLAY</text><text x="1213" y="609">↶ RESET</text><text x="1300" y="609">NEXT ›</text>
+      </g>
+      <text x="1000" y="644" fill="#9db0c4" font-size="10" font-weight="700">LESSON PROGRESS</text>
+      <text x="1320" y="644" fill="#9db0c4" font-size="10" text-anchor="end">65%</text>
+      <rect x="1000" y="653" width="340" height="6" rx="3" fill="#294155"/><rect x="1000" y="653" width="221" height="6" rx="3" fill="url(#accent)"/><circle cx="1221" cy="656" r="6" fill="#6ee7d2"/>
+      <rect x="1000" y="675" width="128" height="36" rx="9" fill="#102334" stroke="#294155"/>
+      <text x="1014" y="697" fill="#f2f8ff" font-size="11" font-weight="700">SPEED  1×</text>
+      <rect x="1138" y="675" width="202" height="36" rx="9" fill="#7fa8ff" fill-opacity=".1" stroke="#7fa8ff" stroke-opacity=".5"/>
+      <text x="1239" y="698" fill="#7fa8ff" font-size="11" font-weight="700" text-anchor="middle">&lt;/&gt; VIEW PYTHON</text>
+      <text x="1000" y="730" fill="#9db0c4" font-size="10" font-weight="700">FOCUS TOKEN</text>
+      <rect x="1090" y="724" width="250" height="6" rx="3" fill="#294155"/><rect x="1090" y="724" width="174" height="6" rx="3" fill="#6ee7d2"/><circle cx="1264" cy="727" r="6" fill="#6ee7d2"/>
     </g>
   </g>
 </svg>

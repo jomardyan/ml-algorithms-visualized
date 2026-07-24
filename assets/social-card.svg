@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Algorithms Visualized</title>
+  <desc id="desc">Interactive machine learning, LLM, and sorting lessons with animated visualizations and Python code.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#071721"/>
+      <stop offset="1" stop-color="#050d14"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#7fa8ff"/>
+      <stop offset="1" stop-color="#6ee7d2"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#6ee7d2" stroke-opacity=".055"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="1085" cy="72" r="220" fill="#7fa8ff" fill-opacity=".09"/>
+  <circle cx="45" cy="585" r="240" fill="#6ee7d2" fill-opacity=".07"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(66 58)">
+      <rect width="54" height="54" rx="15" fill="#102334" stroke="#6ee7d2" stroke-opacity=".45"/>
+      <path d="M13 41 25 13h7l12 28h-8l-2.4-6H23.5l-2.4 6H13Zm13-12h5l-2.5-7-2.5 7Z" fill="url(#accent)"/>
+      <circle cx="43" cy="12" r="4" fill="#ffbf69"/>
+      <text x="70" y="21" fill="#6ee7d2" font-size="14" font-weight="700" letter-spacing="2">INTERACTIVE LEARNING STUDIO</text>
+      <text x="70" y="47" fill="#9db0c4" font-size="15">No framework · no install · Python included</text>
+    </g>
+
+    <text x="66" y="202" fill="#f2f8ff" font-size="66" font-weight="800" letter-spacing="-2">Algorithms, made visible.</text>
+    <text x="66" y="250" fill="#9db0c4" font-size="23">Learn machine learning, LLM, and sorting algorithms</text>
+    <text x="66" y="282" fill="#9db0c4" font-size="23">through animated, adjustable explanations.</text>
+
+    <g transform="translate(66 350)" filter="url(#shadow)">
+      <rect width="326" height="178" rx="24" fill="#0c1d2a" stroke="#294155"/>
+      <text x="25" y="37" fill="#6ee7d2" font-size="13" font-weight="700" letter-spacing="1.6">MACHINE LEARNING</text>
+      <text x="25" y="96" fill="#f2f8ff" font-size="52" font-weight="800">20</text>
+      <text x="96" y="95" fill="#9db0c4" font-size="18">interactive lessons</text>
+      <path d="M25 131H295" stroke="#294155"/>
+      <text x="25" y="157" fill="#7fa8ff" font-size="15">Regression · Clustering · Neural nets</text>
+    </g>
+    <g transform="translate(412 350)" filter="url(#shadow)">
+      <rect width="326" height="178" rx="24" fill="#0c1d2a" stroke="#294155"/>
+      <text x="25" y="37" fill="#7fa8ff" font-size="13" font-weight="700" letter-spacing="1.6">LLM ALGORITHMS</text>
+      <text x="25" y="96" fill="#f2f8ff" font-size="52" font-weight="800">10</text>
+      <text x="96" y="95" fill="#9db0c4" font-size="18">interactive lessons</text>
+      <path d="M25 131H295" stroke="#294155"/>
+      <text x="25" y="157" fill="#6ee7d2" font-size="15">Tokens · Attention · Generation</text>
+    </g>
+    <g transform="translate(758 350)" filter="url(#shadow)">
+      <rect width="376" height="178" rx="24" fill="#0c1d2a" stroke="#294155"/>
+      <text x="25" y="37" fill="#ffbf69" font-size="13" font-weight="700" letter-spacing="1.6">SORTING ALGORITHMS</text>
+      <text x="25" y="96" fill="#f2f8ff" font-size="52" font-weight="800">10</text>
+      <text x="96" y="95" fill="#9db0c4" font-size="18">real operation traces</text>
+      <path d="M25 131H345" stroke="#294155"/>
+      <g fill="#6ee7d2">
+        <rect x="25" y="150" width="24" height="7" rx="3"/>
+        <rect x="58" y="142" width="24" height="15" rx="3"/>
+        <rect x="91" y="132" width="24" height="25" rx="3"/>
+        <rect x="124" y="119" width="24" height="38" rx="3"/>
+        <rect x="157" y="104" width="24" height="53" rx="3"/>
+      </g>
+      <text x="202" y="153" fill="#9db0c4" font-size="15">Compare every step</text>
+    </g>
+
+    <text x="66" y="588" fill="#71879b" font-size="16">40 visualizations · timeline scrubbing · light &amp; dark themes · accessible controls</text>
+  </g>
+</svg>

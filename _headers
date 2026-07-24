@@ -1,0 +1,36 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-i8d9Y7YHsNDuYdsbdutn+W4pNUX9izukGeBG6dJirNk='; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+
+/*.html
+  Cache-Control: no-cache
+
+/*.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/service-worker.js
+  Cache-Control: no-cache
+
+/*.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=604800, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: application/xml; charset=UTF-8
+
+/robots.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/llms.txt
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/404.html
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, follow

@@ -1,0 +1,10 @@
+/* TEAM */
+Project: Algorithms Visualized
+Repository: https://github.com/jomardyan/ml-algorithms-visualized
+
+/* SITE */
+Language: English
+Standards: HTML5, CSS3, JavaScript, Canvas 2D, SVG, JSON-LD
+Dependencies: None at runtime
+License: MIT
+Last update: 2026-07-24

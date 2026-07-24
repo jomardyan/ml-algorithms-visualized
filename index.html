@@ -1,115 +1,416 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interactive visual explanations of thirteen core machine learning algorithms. Explore supervised, unsupervised, and ensemble learning techniques with animated demonstrations.">
-  <meta name="keywords" content="machine learning, algorithms, visualization, data science, AI, linear regression, logistic regression, decision tree, random forest, KNN, SVM, k-means, PCA, neural networks, naive bayes, DBSCAN, hierarchical clustering, gradient boosting">
-  <meta name="author" content="ML Algorithms Visualized">
-  <meta property="og:title" content="Machine Learning Algorithms Visualized">
-  <meta property="og:description" content="Interactive visual explanations of thirteen core machine learning algorithms.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" id="themeColor" content="#050d14">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i8d9Y7YHsNDuYdsbdutn+W4pNUX9izukGeBG6dJirNk='; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Learn 40 machine learning, LLM, and sorting algorithms through interactive animations, adjustable parameters, step-by-step explanations, and Python code.">
+  <meta name="author" content="Algorithms Visualized">
+  <meta name="application-name" content="Algorithms Visualized">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://algorithms.lolisoft.eu/">
+  <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/">
+  <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/">
+  <meta property="og:title" content="Algorithms Visualized — Interactive ML, LLM & Sorting Lessons">
+  <meta property="og:description" content="Learn 40 algorithms with interactive animations, adjustable parameters, clear explanations, and readable Python code.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
-  <title>Machine Learning Algorithms Visualized - Interactive Learning</title>
-  <link rel="icon" type="image/svg+xml" href="assets/overview.svg">
+  <meta property="og:site_name" content="Algorithms Visualized">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://algorithms.lolisoft.eu/">
+  <meta property="og:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <meta property="og:image:secure_url" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Algorithms Visualized interface with machine learning, LLM, and sorting animation paths">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Algorithms Visualized — Interactive Algorithm Lessons">
+  <meta name="twitter:description" content="Explore 40 ML, LLM, and sorting algorithms through animations and Python code.">
+  <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <meta name="twitter:image:alt" content="Algorithms Visualized interactive learning studio">
+  <title>Algorithms Visualized — Machine Learning, LLMs & Sorting</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="msapplication-config" content="browserconfig.xml">
+  <meta name="msapplication-TileColor" content="#050d14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/carlito-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="assets/prism/prism-tomorrow.css">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json" id="structuredData">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://algorithms.lolisoft.eu/#website",
+        "url": "https://algorithms.lolisoft.eu/",
+        "name": "Algorithms Visualized",
+        "alternateName": "AlgoViz",
+        "description": "Interactive visual lessons for machine learning, large language model, and sorting algorithms.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://algorithms.lolisoft.eu/#publisher",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://algorithms.lolisoft.eu/assets/favicon.svg"
+        },
+        "sameAs": ["https://github.com/jomardyan/ml-algorithms-visualized"]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://algorithms.lolisoft.eu/#application",
+        "url": "https://algorithms.lolisoft.eu/",
+        "name": "Algorithms Visualized",
+        "description": "A free interactive studio with 40 animated lessons, adjustable parameters, and from-scratch Python examples.",
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "Algorithm visualization",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
+        "screenshot": "https://algorithms.lolisoft.eu/assets/social-card.png",
+        "featureList": [
+          "20 machine learning visualizations",
+          "10 large language model visualizations",
+          "10 sorting algorithm visualizations",
+          "Interactive playback and parameter controls",
+          "Readable Python examples",
+          "Light and dark themes"
+        ],
+        "publisher": {"@id": "https://algorithms.lolisoft.eu/#publisher"},
+        "license": "https://opensource.org/license/mit"
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://algorithms.lolisoft.eu/#learning-paths",
+        "name": "Interactive algorithm learning paths",
+        "numberOfItems": 3,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Course",
+              "name": "Machine Learning Algorithms Visualized",
+              "description": "Twenty interactive lessons covering supervised, unsupervised, ensemble, representation, and reinforcement learning.",
+              "url": "https://algorithms.lolisoft.eu/#ml",
+              "provider": {"@id": "https://algorithms.lolisoft.eu/#publisher"},
+              "isAccessibleForFree": true,
+              "inLanguage": "en"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Course",
+              "name": "LLM Algorithms Visualized",
+              "description": "Ten interactive lessons following text from tokenization through attention, transformer processing, caching, and decoding.",
+              "url": "https://algorithms.lolisoft.eu/#llm",
+              "provider": {"@id": "https://algorithms.lolisoft.eu/#publisher"},
+              "isAccessibleForFree": true,
+              "inLanguage": "en"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "Course",
+              "name": "Sorting Algorithms Visualized",
+              "description": "Ten classic sorting algorithms animated from comparisons and swaps to partitions, heaps, digits, and buckets.",
+              "url": "https://algorithms.lolisoft.eu/#sorting",
+              "provider": {"@id": "https://algorithms.lolisoft.eu/#publisher"},
+              "isAccessibleForFree": true,
+              "inLanguage": "en"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="page-shell">
     <header class="hero">
-      <div>
-        <p class="eyebrow">Interactive learning repository</p>
-        <h1>Machine Learning Algorithms Visualized</h1>
-        <p class="hero-copy">Explore how thirteen foundational algorithms transform data into predictions, clusters, projections, and learned representations.</p>
+      <div class="hero-utilities" aria-label="Application options">
+        <button class="install-button" id="installButton" type="button" hidden aria-label="Install Algorithms Visualized">
+          <span class="utility-icon install-icon" aria-hidden="true">↓</span>
+          <span>Install app</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
+          <span class="utility-icon theme-toggle-icon" id="themeIcon" aria-hidden="true">☀</span>
+          <span id="themeLabel">Light mode</span>
+        </button>
       </div>
-      <div class="hero-badge" aria-label="Project scope">
-        <strong>13</strong>
-        <span>visual demos</span>
+      <span class="sr-only" id="installStatus" role="status" aria-live="polite"></span>
+      <div class="hero-content">
+        <div class="hero-label"><span></span> Interactive algorithm studio</div>
+        <h1>Algorithms, made visible.</h1>
+        <p class="hero-copy">Watch models learn and arrays reorganize in real time. Scrub every animation, tune the inputs, and open the from-scratch Python behind each idea.</p>
+        <div class="hero-actions">
+          <button class="hero-link primary" id="startExploring" type="button">Start exploring <span aria-hidden="true">↓</span></button>
+          <span class="keyboard-hint"><kbd>←</kbd><kbd>→</kbd> switch algorithms</span>
+        </div>
+      </div>
+      <div class="hero-metrics" aria-label="Project scope">
+        <div class="metric-card metric-card-primary">
+          <strong id="demoCount">40</strong>
+          <span>interactive demos</span>
+        </div>
+        <div class="metric-card">
+          <strong id="pathCount">3</strong>
+          <span>learning paths</span>
+        </div>
+        <div class="metric-card">
+          <strong>&lt;/&gt;</strong>
+          <span>Python included</span>
+        </div>
       </div>
     </header>
 
-    <nav class="algorithm-nav" id="algorithmNav" aria-label="Algorithm learning order"></nav>
+    <section class="catalog-panel" id="explorer" aria-labelledby="catalogTitle">
+      <div class="catalog-header">
+        <div>
+          <p class="eyebrow">Choose a learning path</p>
+          <h2 id="catalogTitle">Algorithm explorer</h2>
+        </div>
+        <label class="search-box" for="algorithmSearch">
+          <span aria-hidden="true">⌕</span>
+          <input id="algorithmSearch" type="search" placeholder="Find an algorithm…" autocomplete="off">
+        </label>
+      </div>
+      <div class="catalog-tabs" id="catalogTabs" role="tablist" aria-label="Algorithm categories"></div>
+      <nav class="algorithm-nav" id="algorithmNav" role="tabpanel" aria-label="Algorithm learning order"></nav>
+      <p class="sr-only" id="catalogStatus" aria-live="polite"></p>
+    </section>
 
     <main>
       <section class="workspace">
         <div class="visual-panel">
           <div class="panel-heading">
             <div>
-              <p class="step-label" id="stepLabel">Step 1 of 13</p>
+              <p class="step-label" id="stepLabel">Machine Learning · 1 of 20</p>
               <h2 id="algorithmTitle">Linear Regression</h2>
             </div>
-            <div class="panel-actions">
-              <button class="secondary" id="resetButton" type="button" aria-label="Reset visualization to initial state" tabindex="0">Reset</button>
-              <button class="primary" id="animateButton" type="button" aria-label="Animate the learning process" tabindex="0">Animate</button>
-            </div>
+            <span class="canvas-mode"><span></span> Interactive canvas</span>
           </div>
 
           <div class="canvas-wrap">
             <canvas id="visualCanvas" width="980" height="600" aria-label="Interactive algorithm visualization" role="img"></canvas>
             <div class="canvas-caption" id="canvasCaption" aria-live="polite"></div>
           </div>
-
-          <div class="controls" id="controls"></div>
         </div>
 
-        <aside class="explanation-panel">
-          <p class="category" id="algorithmCategory">Supervised learning</p>
-          <p class="summary" id="algorithmSummary"></p>
-
-          <div class="flow" aria-label="Algorithm flow">
-            <div class="flow-item">
-              <span>1</span>
-              <div>
-                <strong>Input</strong>
-                <p id="algorithmInput"></p>
-              </div>
-            </div>
-            <div class="flow-arrow">↓</div>
-            <div class="flow-item">
-              <span>2</span>
-              <div>
-                <strong>Learning process</strong>
-                <p id="algorithmProcess"></p>
-              </div>
-            </div>
-            <div class="flow-arrow">↓</div>
-            <div class="flow-item">
-              <span>3</span>
-              <div>
-                <strong>Output</strong>
-                <p id="algorithmOutput"></p>
-              </div>
-            </div>
+        <aside class="explanation-panel teaching-panel" aria-label="Lesson controls and explanation">
+          <div class="lesson-overview">
+            <p class="category" id="algorithmCategory">Supervised learning</p>
+            <p class="summary" id="algorithmSummary"></p>
           </div>
 
-          <div class="formula-card">
-            <span>Core idea</span>
-            <code id="algorithmFormula"></code>
-          </div>
+          <section class="side-section control-center" aria-labelledby="controlsTitle">
+            <div class="side-section-heading">
+              <div>
+                <span class="section-kicker">Interactive lesson</span>
+                <h3 id="controlsTitle">Playback &amp; parameters</h3>
+              </div>
+              <span class="status-pill" id="playbackStatus">Ready</span>
+            </div>
 
-          <div class="use-card">
-            <span>Typical use</span>
-            <p id="algorithmUse"></p>
-          </div>
+            <div class="playback" role="group" aria-label="Animation controls">
+              <button class="playback-main" id="animateButton" type="button" aria-label="Play animation">
+                <span id="playIcon" aria-hidden="true">▶</span>
+                <span id="playLabel">Play animation</span>
+              </button>
+
+              <div class="playback-actions">
+                <button class="playback-icon" id="stepBackButton" type="button" aria-label="Step backward"><span aria-hidden="true">‹</span><small>Back</small></button>
+                <button class="playback-icon" id="replayButton" type="button" aria-label="Replay from the beginning"><span aria-hidden="true">↺</span><small>Replay</small></button>
+                <button class="playback-icon" id="resetButton" type="button" aria-label="Reset visualization and parameters"><span aria-hidden="true">↶</span><small>Reset</small></button>
+                <button class="playback-icon" id="stepForwardButton" type="button" aria-label="Step forward"><span aria-hidden="true">›</span><small>Next</small></button>
+              </div>
+
+              <div class="timeline-block">
+                <div class="timeline-meta">
+                  <label for="timeline">Lesson progress</label>
+                  <output class="timeline-output" id="timelineOutput" for="timeline">0%</output>
+                </div>
+                <input id="timeline" type="range" min="0" max="1000" value="0">
+              </div>
+
+              <div class="playback-tools">
+                <label class="speed-control" for="speedSelect">
+                  <span>Playback speed</span>
+                  <select id="speedSelect" aria-label="Playback speed">
+                    <option value="0.5">0.5×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                  </select>
+                </label>
+                <button class="code-action" id="viewCodeButton" type="button" aria-label="View Python implementation"><span aria-hidden="true">&lt;/&gt;</span> View Python</button>
+              </div>
+            </div>
+
+            <div class="parameter-block">
+              <div class="parameter-heading">
+                <h4>Try it yourself</h4>
+                <span>Adjust the model</span>
+              </div>
+              <div class="controls" id="controls"></div>
+            </div>
+          </section>
+
+          <section class="side-section lesson-guide" aria-labelledby="guideTitle">
+            <div class="side-section-heading">
+              <div>
+                <span class="section-kicker">Concept guide</span>
+                <h3 id="guideTitle">How it works</h3>
+              </div>
+            </div>
+
+            <div class="flow" aria-label="Algorithm flow">
+              <div class="flow-item">
+                <span>1</span>
+                <div>
+                  <strong>Input</strong>
+                  <p id="algorithmInput"></p>
+                </div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-item">
+                <span>2</span>
+                <div>
+                  <strong>Learning process</strong>
+                  <p id="algorithmProcess"></p>
+                </div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-item">
+                <span>3</span>
+                <div>
+                  <strong>Output</strong>
+                  <p id="algorithmOutput"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <span>Core idea</span>
+              <code id="algorithmFormula"></code>
+            </div>
+
+            <div class="use-card">
+              <span>Typical use</span>
+              <p id="algorithmUse"></p>
+            </div>
+          </section>
+
+          <nav class="lesson-navigation" aria-label="Lesson navigation">
+            <button class="secondary" id="previousButton" type="button" aria-label="Previous algorithm (Arrow Left or Arrow Up)">← Previous</button>
+            <button class="primary" id="nextButton" type="button" aria-label="Next algorithm (Arrow Right or Arrow Down)">Next lesson →</button>
+          </nav>
         </aside>
       </section>
 
       <section class="learning-map">
         <div>
-          <p class="eyebrow">Suggested sequence</p>
-          <h2>Build intuition from simple models to learned representations</h2>
+          <p class="eyebrow" id="mapEyebrow">Suggested sequence</p>
+          <h2 id="mapTitle">Build intuition from simple models to learned representations</h2>
         </div>
         <ol id="learningMap"></ol>
+      </section>
+
+      <section class="topic-directory" aria-labelledby="topicDirectoryTitle">
+        <div class="topic-directory-header">
+          <div>
+            <p class="eyebrow">Complete curriculum</p>
+            <h2 id="topicDirectoryTitle">Browse all 40 algorithm lessons</h2>
+          </div>
+          <p>Every lesson includes an interactive visualization, adjustable parameters, a concise concept guide, and readable Python.</p>
+        </div>
+        <div class="topic-directory-grid">
+          <article>
+            <h3>Machine learning <span>20 lessons</span></h3>
+            <p>Build intuition from regression and classification to representation learning and decision-making.</p>
+            <nav aria-label="Machine learning lesson links">
+              <a href="#ml/linear-regression">Linear Regression</a>
+              <a href="#ml/logistic-regression">Logistic Regression</a>
+              <a href="#ml/decision-tree">Decision Tree</a>
+              <a href="#ml/random-forest">Random Forest</a>
+              <a href="#ml/k-nearest-neighbors">K-Nearest Neighbors</a>
+              <a href="#ml/support-vector-machine">Support Vector Machine</a>
+              <a href="#ml/k-means-clustering">K-Means Clustering</a>
+              <a href="#ml/principal-component-analysis">PCA</a>
+              <a href="#ml/gradient-boosting">Gradient Boosting</a>
+              <a href="#ml/neural-networks">Neural Networks</a>
+              <a href="#ml/naive-bayes">Naive Bayes</a>
+              <a href="#ml/dbscan">DBSCAN</a>
+              <a href="#ml/hierarchical-clustering">Hierarchical Clustering</a>
+              <a href="#ml/ridge-regression">Ridge Regression</a>
+              <a href="#ml/gaussian-mixture-model">Gaussian Mixture Model</a>
+              <a href="#ml/isolation-forest">Isolation Forest</a>
+              <a href="#ml/autoencoder">Autoencoder</a>
+              <a href="#ml/q-learning">Q-Learning</a>
+              <a href="#ml/backpropagation">Backpropagation</a>
+              <a href="#ml/t-sne">t-SNE</a>
+            </nav>
+          </article>
+          <article>
+            <h3>LLM algorithms <span>10 lessons</span></h3>
+            <p>Follow text from raw tokens through contextual attention to efficient next-token generation.</p>
+            <nav aria-label="LLM algorithm lesson links">
+              <a href="#llm/byte-pair-encoding">Byte Pair Encoding</a>
+              <a href="#llm/token-embeddings">Token Embeddings</a>
+              <a href="#llm/positional-encoding">Positional Encoding</a>
+              <a href="#llm/scaled-dot-product-attention">Scaled Dot-Product Attention</a>
+              <a href="#llm/causal-self-attention">Causal Self-Attention</a>
+              <a href="#llm/multi-head-attention">Multi-Head Attention</a>
+              <a href="#llm/transformer-block">Transformer Block</a>
+              <a href="#llm/kv-cache">KV Cache</a>
+              <a href="#llm/next-token-sampling">Next-Token Sampling</a>
+              <a href="#llm/beam-search">Beam Search</a>
+            </nav>
+          </article>
+          <article>
+            <h3>Sorting algorithms <span>10 lessons</span></h3>
+            <p>Compare ten classic strategies through their actual comparison, swap, write, and partition traces.</p>
+            <nav aria-label="Sorting algorithm lesson links">
+              <a href="#sorting/bubble-sort">Bubble Sort</a>
+              <a href="#sorting/selection-sort">Selection Sort</a>
+              <a href="#sorting/insertion-sort">Insertion Sort</a>
+              <a href="#sorting/merge-sort">Merge Sort</a>
+              <a href="#sorting/quick-sort">Quick Sort</a>
+              <a href="#sorting/heap-sort">Heap Sort</a>
+              <a href="#sorting/shell-sort">Shell Sort</a>
+              <a href="#sorting/counting-sort">Counting Sort</a>
+              <a href="#sorting/radix-sort">Radix Sort</a>
+              <a href="#sorting/bucket-sort">Bucket Sort</a>
+            </nav>
+          </article>
+        </div>
       </section>
     </main>
 
     <footer>
-      <p>Built with browser-native Canvas and JavaScript, plus Prism.js for Python code syntax highlighting.</p>
-      <div class="footer-nav">
-        <button class="secondary" id="previousButton" type="button" aria-label="Previous algorithm (Arrow Left or Arrow Up)" tabindex="0">Previous</button>
-        <button class="primary" id="nextButton" type="button" aria-label="Next algorithm (Arrow Right or Arrow Down)" tabindex="0">Next algorithm</button>
-      </div>
+      <p>Browser-native Canvas and JavaScript. No framework, no install step.</p>
+      <nav class="footer-links" aria-label="Site information">
+        <a href="sitemap.xml">Sitemap</a>
+        <a href="llms.txt">AI index</a>
+        <a href="https://github.com/jomardyan/ml-algorithms-visualized" rel="noopener">Source code</a>
+      </nav>
     </footer>
   </div>
 
@@ -124,8 +425,10 @@
     <pre class="code-block"><code id="codeDialogBody" class="language-python"></code></pre>
   </dialog>
 
+  <script src="pwa.js"></script>
   <script src="assets/prism/prism-core.min.js" data-manual></script>
   <script src="assets/prism/prism-python.min.js"></script>
   <script src="app.js"></script>
+  <noscript><p class="noscript-message">JavaScript is required to run the interactive visualizations.</p></noscript>
 </body>
 </html>

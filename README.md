@@ -1,8 +1,8 @@
-# Machine Learning Algorithms Visualized
+# Algorithms Visualized
 
-An interactive, dependency-free learning project that explains thirteen foundational machine learning algorithms through browser-native graphics.
+An interactive, dependency-free learning studio that explains 20 machine learning algorithms, 10 LLM mechanisms, and 10 classic sorting algorithms through browser-native graphics.
 
-## Included algorithms
+## Machine learning algorithms
 
 1. Linear Regression
 2. Logistic Regression
@@ -17,6 +17,39 @@ An interactive, dependency-free learning project that explains thirteen foundati
 11. Naive Bayes
 12. DBSCAN
 13. Hierarchical Clustering
+14. Ridge Regression
+15. Gaussian Mixture Model
+16. Isolation Forest
+17. Autoencoder
+18. Q-Learning
+19. Backpropagation
+20. t-SNE
+
+## LLM algorithms
+
+1. Byte Pair Encoding
+2. Token Embeddings
+3. Positional Encoding
+4. Scaled Dot-Product Attention
+5. Causal Self-Attention
+6. Multi-Head Attention
+7. Transformer Block
+8. KV Cache
+9. Next-Token Sampling
+10. Beam Search
+
+## Sorting algorithms
+
+1. Bubble Sort
+2. Selection Sort
+3. Insertion Sort
+4. Merge Sort
+5. Quick Sort
+6. Heap Sort
+7. Shell Sort
+8. Counting Sort
+9. Radix Sort
+10. Bucket Sort
 
 ## What each visualization shows
 
@@ -27,7 +60,13 @@ Each module separates the algorithm into four practical parts.
 - The resulting model structure
 - The final prediction, cluster, projection, or activation
 
-Interactive controls let the learner change key parameters such as noise, classification threshold, tree depth, number of trees, number of neighbors, cluster count, boosting rounds, and neural-network input values.
+Interactive controls let the learner change model parameters, attention settings, decoding temperature, beam width, and array sizes. A shared playback controller supports play, pause, replay, step forward/backward, timeline scrubbing, and four speeds.
+
+Every sorting demo animates the algorithm’s real operation trace, including comparisons, swaps, writes, partitions, heap repairs, gaps, counts, digits, and buckets. LLM demos follow text from tokenization and embeddings through attention, transformer blocks, and decoding.
+
+The explorer includes live search, keyboard navigation, reduced-motion support, responsive layouts, and shareable algorithm routes such as `#llm/scaled-dot-product-attention`. A persistent light/dark theme switcher follows the visitor’s system preference on first use. Compatible browsers expose an in-app install button and cache the application shell for offline launch.
+
+The interface uses the self-hosted Carlito family from Google Fonts. Carlito provides the familiar proportions and readability of Calibri without adding a third-party runtime request.
 
 ## Run locally
 
@@ -41,23 +80,92 @@ Open `http://localhost:8000` in a browser.
 
 You may also open `index.html` directly, although a local web server gives more consistent browser behavior.
 
+## Test
+
+Run the dependency-free source and metadata checks:
+
+```bash
+python tests/smoke_test.py
+```
+
+On Windows with Microsoft Edge installed, run the full browser audit. It renders all 40 lessons at multiple animation phases, switches and persists the theme, simulates the browser installation prompt, activates the service worker, opens the code dialog, verifies controller placement, and checks desktop and mobile overflow.
+
+```bash
+python tests/browser_smoke.py
+```
+
+## Deploy
+
+The site is a portable static bundle configured for:
+
+```text
+https://algorithms.lolisoft.eu/
+```
+
+Upload the project files to the document root for that domain, preserving the existing paths for `assets/`, the JavaScript files, `manifest.webmanifest`, and `service-worker.js`. Serve the site over HTTPS so installation and offline support are available. `_headers` provides caching and security policies for hosts that support the Netlify-style headers format; on other servers, translate those rules into the host's configuration. The main page also carries a CSP meta policy.
+
+## SEO
+
+The repository includes canonical and alternate-language links, crawler directives, Open Graph and Twitter metadata, WebSite/WebApplication/Course JSON-LD, a 1200×630 social preview, install icons, static crawlable links to all 40 lessons, and these discovery files:
+
+- `sitemap.xml`
+- `robots.txt`
+- `llms.txt`
+- `humans.txt`
+- `manifest.webmanifest`
+- `browserconfig.xml`
+- `404.html`
+
+The canonical URL is kept in `seo.config.json`. When deploying to a custom domain or fork, update every SEO reference and its CSP hash with:
+
+```bash
+python scripts/configure_seo.py https://example.com/your-path/
+python tests/smoke_test.py
+```
+
+After deployment, submit `sitemap.xml` through Google Search Console. Fragment routes such as `#llm/kv-cache` are intentionally excluded from the sitemap because search engines treat them as sections of the canonical page rather than separate documents.
+
 ## Repository structure
 
 ```text
-MachineLearningVisualized/
+AlgorithmsVisualized/
 ├── index.html
 ├── styles.css
 ├── app.js
+├── theme-init.js
+├── pwa.js
+├── service-worker.js
+├── 404.html
+├── browserconfig.xml
+├── humans.txt
+├── llms.txt
+├── manifest.webmanifest
+├── robots.txt
+├── sitemap.xml
+├── seo.config.json
+├── _headers
 ├── README.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── tests/
+│   ├── smoke_test.py
+│   └── browser_smoke.py
+├── scripts/
+│   └── configure_seo.py
 └── assets/
-    └── overview.svg
+    ├── favicon.svg
+    ├── social-card.png
+    ├── overview.svg
+    ├── fonts/
+    │   ├── carlito-latin-400.woff2
+    │   ├── carlito-latin-700.woff2
+    │   └── OFL-Carlito.txt
+    └── prism/
 ```
 
 ## Learning objective
 
-The project prioritizes intuition over production-grade implementation. The diagrams use small synthetic datasets and simplified optimization steps so the learner can see the central mechanism of each algorithm.
+The educational implementations prioritize intuition over library-level performance. The production website itself is dependency-free, responsive, CSP-compatible, and tested in a real browser.
 
 ## Technology
 
