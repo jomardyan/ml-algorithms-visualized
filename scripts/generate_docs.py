@@ -339,6 +339,8 @@ def page_shell(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#050d14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f7fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#07121c">
   <meta http-equiv="Content-Security-Policy" content="{html.escape(csp, quote=True)}">
   <title>{escaped_title}</title>

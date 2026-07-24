@@ -63,7 +63,7 @@ def check_html() -> None:
         fail(f"Duplicate HTML ids: {', '.join(duplicates)}")
 
     required_ids = {
-        "visualCanvas", "algorithmNav", "catalogTabs", "themeToggle",
+        "visualCanvas", "algorithmNav", "algorithmNavPanel", "catalogTabs", "themeToggle",
         "installButton", "installStatus",
         "animateButton", "timeline", "speedSelect", "viewCodeButton", "documentationLink",
         "algorithmNotation", "controls", "previousButton", "nextButton", "codeDialog",
@@ -71,6 +71,18 @@ def check_html() -> None:
     missing_ids = sorted(required_ids - set(parser.ids))
     if missing_ids:
         fail(f"Missing required UI ids: {', '.join(missing_ids)}")
+
+    for match in re.finditer(r"<(?:div|span)\b([^>]*)\baria-label=", html):
+        attributes = match.group(1)
+        if not re.search(r"\brole=", attributes):
+            fail("A generic div or span uses aria-label without a permitted semantic role")
+    for group_name in ("Application options", "Project scope", "Algorithm flow"):
+        if f'role="group" aria-label="{group_name}"' not in html:
+            fail(f"The named {group_name} container is missing its accessible group role")
+    if re.search(r"<nav\b[^>]*\brole=[\"']tabpanel[\"']", html, re.IGNORECASE):
+        fail("A nav element cannot use the ARIA tabpanel role")
+    if 'id="algorithmNavPanel" role="tabpanel"' not in html:
+        fail("Algorithm catalog must expose a dedicated tabpanel container")
 
     for reference in parser.references:
         parsed = urlsplit(reference)
@@ -263,6 +275,23 @@ def check_production_files() -> None:
     stylesheet = (ROOT / "assets" / "css" / "styles.css").read_text(encoding="utf-8")
     if 'font-family: "Carlito"' not in stylesheet or "--font-sans:" not in stylesheet:
         fail("Carlito is not configured as the primary interface font")
+    theme_init = (ROOT / "assets" / "js" / "theme-init.js").read_text(encoding="utf-8")
+    for marker in (
+        "prefers-color-scheme: dark",
+        "dataset.themeSource",
+        "systemTheme.matches",
+    ):
+        if marker not in theme_init:
+            fail(f"Automatic system theme initialization is missing {marker}")
+    app_source = (ROOT / "assets" / "js" / "app.js").read_text(encoding="utf-8")
+    for marker in ("followSystemTheme", "addEventListener('change'", "addListener?.(followSystemTheme)"):
+        if marker not in app_source:
+            fail(f"Live system theme synchronization is missing {marker}")
+    if "map-lesson-button" not in app_source or "li.tabIndex" in app_source:
+        fail("Learning-map lessons must use native buttons without interactive list-item wrappers")
+    index_source = (ROOT / "index.html").read_text(encoding="utf-8")
+    if index_source.index("assets/js/theme-init.js") > index_source.index("assets/css/styles.css"):
+        fail("Theme initialization must run before the main stylesheet to prevent a color flash")
 
     worker_path = ROOT / "service-worker.js"
     pwa_path = ROOT / "assets" / "js" / "pwa.js"
@@ -283,6 +312,9 @@ def check_documentation() -> None:
     docs_root = ROOT / "docs"
     if not (docs_root / "docs.css").exists() or not (docs_root / "index.html").exists():
         fail("Documentation index or stylesheet is missing")
+    docs_stylesheet = (docs_root / "docs.css").read_text(encoding="utf-8")
+    if "@media (prefers-color-scheme: light)" not in docs_stylesheet or "color-scheme: light" not in docs_stylesheet:
+        fail("Documentation does not automatically follow the system light theme")
 
     source = (ROOT / "assets" / "js" / "app.js").read_text(encoding="utf-8")
     names = re.findall(r"\bname:'([^']+)'", source)

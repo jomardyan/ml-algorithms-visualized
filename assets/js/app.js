@@ -727,6 +727,7 @@ function applyTheme(theme, persist = false) {
   if (themeColor) themeColor.content = nextTheme === 'dark' ? '#050d14' : '#f3f7fb';
 
   if (persist) {
+    document.documentElement.dataset.themeSource = 'user';
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
@@ -746,14 +747,26 @@ function setupTheme() {
     };
   }
 
-  const systemTheme = window.matchMedia?.('(prefers-color-scheme: light)');
-  systemTheme?.addEventListener?.('change', (event) => {
-    try {
-      if (localStorage.getItem(THEME_STORAGE_KEY)) return;
-    } catch {
-      // Follow the system preference when storage cannot be read.
+  const systemTheme = window.matchMedia?.('(prefers-color-scheme: dark)');
+  const followSystemTheme = (event) => {
+    if (document.documentElement.dataset.themeSource === 'user') return;
+    applyTheme(event.matches ? 'dark' : 'light');
+  };
+  if (systemTheme?.addEventListener) {
+    systemTheme.addEventListener('change', followSystemTheme);
+  } else {
+    systemTheme?.addListener?.(followSystemTheme);
+  }
+
+  window.addEventListener('storage', (event) => {
+    if (event.key !== THEME_STORAGE_KEY) return;
+    if (event.newValue === 'light' || event.newValue === 'dark') {
+      document.documentElement.dataset.themeSource = 'user';
+      applyTheme(event.newValue);
+      return;
     }
-    applyTheme(event.matches ? 'light' : 'dark');
+    document.documentElement.dataset.themeSource = 'system';
+    applyTheme(systemTheme?.matches ? 'dark' : 'light');
   });
 }
 
@@ -854,17 +867,16 @@ function renderCatalog() {
   group.forEach(({algorithm:a, index:i}, position) => {
     const li = document.createElement('li');
     li.setAttribute('data-index', i);
-    li.setAttribute('aria-label', `Step ${position+1}: ${a.name}`);
-    li.style.cursor = 'pointer';
-    li.onclick = () => load(i);
-    li.onkeydown = (e) => { if (e.target !== li) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(i); } };
-    li.tabIndex = 0;
     const selected = i === current;
     li.classList.toggle('active', selected);
-    li.setAttribute('aria-current', selected ? 'true' : 'false');
-    const nameSpan = document.createElement('span');
-    nameSpan.textContent = a.name;
-    li.appendChild(nameSpan);
+    const lessonButton = document.createElement('button');
+    lessonButton.type = 'button';
+    lessonButton.className = 'map-lesson-button';
+    lessonButton.textContent = a.name;
+    lessonButton.setAttribute('aria-label', `Open step ${position+1}: ${a.name}`);
+    lessonButton.setAttribute('aria-current', selected ? 'true' : 'false');
+    lessonButton.onclick = () => load(i);
+    li.appendChild(lessonButton);
     const codeBtn = document.createElement('button');
     codeBtn.type = 'button';
     codeBtn.className = 'code-btn';
@@ -877,7 +889,7 @@ function renderCatalog() {
   const info = CATEGORY_INFO[activeGroup];
   document.getElementById('mapEyebrow').textContent = info.eyebrow;
   document.getElementById('mapTitle').textContent = info.title;
-  nav.setAttribute('aria-labelledby', `catalog-tab-${activeGroup}`);
+  document.getElementById('algorithmNavPanel').setAttribute('aria-labelledby', `catalog-tab-${activeGroup}`);
   document.getElementById('catalogStatus').textContent = searchQuery
     ? `${visible.length} ${visible.length === 1 ? 'match' : 'matches'} in ${info.label}.`
     : `${group.length} algorithms in ${info.label}.`;
@@ -916,7 +928,7 @@ function init() {
     button.dataset.group = group;
     button.id = `catalog-tab-${group}`;
     button.setAttribute('role', 'tab');
-    button.setAttribute('aria-controls', 'algorithmNav');
+    button.setAttribute('aria-controls', 'algorithmNavPanel');
     button.innerHTML = `${info.label}<span>${count}</span>`;
     button.onclick = () => setGroup(group);
     button.onkeydown = (event) => {
@@ -1021,7 +1033,7 @@ function load(index) {
   [...document.querySelectorAll('.learning-map li')].forEach((li)=>{
     const selected = Number(li.dataset.index) === index;
     li.classList.toggle('active', selected);
-    li.setAttribute('aria-current', selected ? 'true' : 'false');
+    li.querySelector('.map-lesson-button')?.setAttribute('aria-current', selected ? 'true' : 'false');
   });
   const controls = document.getElementById('controls'); controls.innerHTML='';
   a.controls.forEach(([key,min,max,val]) => {

@@ -1296,6 +1296,26 @@ input[type="range"]::-moz-range-thumb {
   transition: all 160ms ease;
 }
 
+.map-lesson-button {
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 750;
+  text-align: left;
+}
+
+.map-lesson-button:hover {
+  color: var(--text);
+}
+
+.map-lesson-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .code-btn {
   padding: 6px 10px;
   border: 1px solid var(--line);
@@ -1346,12 +1366,6 @@ input[type="range"]::-moz-range-thumb {
 .learning-map li.active::before {
   background: rgba(98, 214, 197, 0.22);
   color: var(--accent);
-}
-
-.learning-map li:focus,
-.learning-map li:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .topic-directory {

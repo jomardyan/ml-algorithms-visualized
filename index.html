@@ -145,7 +145,7 @@
 <body>
   <div class="page-shell">
     <header class="hero">
-      <div class="hero-utilities" aria-label="Application options">
+      <div class="hero-utilities" role="group" aria-label="Application options">
         <button class="install-button" id="installButton" type="button" hidden aria-label="Install Algorithms Visualized">
           <span class="utility-icon install-icon" aria-hidden="true">↓</span>
           <span>Install app</span>
@@ -165,7 +165,7 @@
           <span class="keyboard-hint"><kbd>←</kbd><kbd>→</kbd> switch algorithms</span>
         </div>
       </div>
-      <div class="hero-metrics" aria-label="Project scope">
+      <div class="hero-metrics" role="group" aria-label="Project scope">
         <div class="metric-card metric-card-primary">
           <strong id="demoCount">40</strong>
           <span>interactive demos</span>
@@ -193,7 +193,9 @@
         </label>
       </div>
       <div class="catalog-tabs" id="catalogTabs" role="tablist" aria-label="Algorithm categories"></div>
-      <nav class="algorithm-nav" id="algorithmNav" role="tabpanel" aria-label="Algorithm learning order"></nav>
+      <div class="algorithm-nav-panel" id="algorithmNavPanel" role="tabpanel" aria-labelledby="catalog-tab-ml">
+        <nav class="algorithm-nav" id="algorithmNav" aria-label="Algorithm learning order"></nav>
+      </div>
       <p class="sr-only" id="catalogStatus" aria-live="polite"></p>
     </section>
 
@@ -282,7 +284,7 @@
               </div>
             </div>
 
-            <div class="flow" aria-label="Algorithm flow">
+            <div class="flow" role="group" aria-label="Algorithm flow">
               <div class="flow-item">
                 <span>1</span>
                 <div>
