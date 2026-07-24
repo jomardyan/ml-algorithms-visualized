@@ -106,7 +106,9 @@ Upload the project files to the document root for that domain, preserving the ex
 
 ## SEO
 
-The repository includes canonical and alternate-language links, crawler directives, Open Graph and Twitter metadata, WebSite/WebApplication/Course JSON-LD, a 1200×630 social preview, install icons, static crawlable links to all 40 lessons, and these discovery files:
+The repository includes a crawlable documentation hub and one standalone HTML guide for every algorithm. Each guide has a unique title and description, canonical and alternate-language links, Open Graph and Twitter metadata, breadcrumbs, Article JSON-LD with a TechArticle additional type, semantic headings, internal links, and readable Python. The site also includes WebSite/WebApplication/Course JSON-LD, a 1200×630 social preview, install icons, and these discovery files:
+
+All 40 lessons share a reviewed notation catalog in `math-notation.js`. Formula cards use a mathematical font stack, semantic `role="math"` markup, responsive wrapping, and a visible explanation of every symbol. Sorting guides distinguish exact Θ bounds from O upper bounds and state their assumptions.
 
 - `sitemap.xml`
 - `robots.txt`
@@ -123,7 +125,13 @@ python scripts/configure_seo.py https://example.com/your-path/
 python tests/smoke_test.py
 ```
 
-After deployment, submit `sitemap.xml` through Google Search Console. Fragment routes such as `#llm/kv-cache` are intentionally excluded from the sitemap because search engines treat them as sections of the canonical page rather than separate documents.
+`configure_seo.py` regenerates the documentation pages, their structured-data CSP hashes, and the sitemap after a URL change. To rebuild documentation after editing the catalog, run:
+
+```bash
+python scripts/generate_docs.py
+```
+
+After deployment, submit `sitemap.xml` through Google Search Console. The sitemap contains the main application, the documentation hub, and all 40 canonical guide URLs. Interactive fragment routes such as `#llm/kv-cache` remain excluded because search engines treat them as sections of the main page.
 
 ## Repository structure
 
@@ -144,6 +152,12 @@ AlgorithmsVisualized/
 ├── sitemap.xml
 ├── seo.config.json
 ├── _headers
+├── docs/
+│   ├── index.html
+│   ├── docs.css
+│   ├── ml/
+│   ├── llm/
+│   └── sorting/
 ├── README.md
 ├── CONTRIBUTING.md
 ├── LICENSE
@@ -151,7 +165,8 @@ AlgorithmsVisualized/
 │   ├── smoke_test.py
 │   └── browser_smoke.py
 ├── scripts/
-│   └── configure_seo.py
+│   ├── configure_seo.py
+│   └── generate_docs.py
 └── assets/
     ├── favicon.svg
     ├── social-card.png

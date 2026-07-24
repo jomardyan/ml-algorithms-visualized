@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07121c">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-Tq7n2e1vADvUlVkeJuYX4u8/vZHyfeMXhHnH55N/H/4=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>Shell Sort Explained | AlgoViz</title>
+  <meta name="description" content="Learn Shell Sort: Runs insertion sort across shrinking gaps before the final adjacent pass. Explore how it works, its formula, applications, and Python…">
+  <meta name="author" content="Algorithms Visualized">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/sorting/shell-sort/">
+  <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/sorting/shell-sort/">
+  <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/sorting/shell-sort/">
+  <meta property="og:title" content="Shell Sort Explained | AlgoViz">
+  <meta property="og:description" content="Learn Shell Sort: Runs insertion sort across shrinking gaps before the final adjacent pass. Explore how it works, its formula, applications, and Python…">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Algorithms Visualized">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://algorithms.lolisoft.eu/docs/sorting/shell-sort/">
+  <meta property="og:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shell Sort Explained | AlgoViz">
+  <meta name="twitter:description" content="Learn Shell Sort: Runs insertion sort across shrinking gaps before the final adjacent pass. Explore how it works, its formula, applications, and Python…">
+  <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../docs.css">
+  <script type="application/ld+json" id="structuredData">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "additionalType": "https://schema.org/TechArticle",
+      "@id": "https://algorithms.lolisoft.eu/docs/sorting/shell-sort/#article",
+      "headline": "Shell Sort explained",
+      "description": "Learn Shell Sort: Runs insertion sort across shrinking gaps before the final adjacent pass. Explore how it works, its formula, applications, and Python…",
+      "url": "https://algorithms.lolisoft.eu/docs/sorting/shell-sort/",
+      "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/sorting/shell-sort/",
+      "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
+      "datePublished": "2026-07-24",
+      "dateModified": "2026-07-24",
+      "inLanguage": "en",
+      "articleSection": "Sorting Algorithms",
+      "keywords": [
+        "Shell Sort",
+        "Insertion sort",
+        "Shell Sort algorithm",
+        "Shell Sort Python",
+        "Sorting Algorithms"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "isPartOf": {
+        "@id": "https://algorithms.lolisoft.eu/docs/#collection"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Shell Sort",
+        "description": "Runs insertion sort across shrinking gaps before the final adjacent pass."
+      },
+      "educationalLevel": "Beginner to intermediate",
+      "learningResourceType": "Algorithm documentation",
+      "genre": "Technical documentation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://algorithms.lolisoft.eu/docs/sorting/shell-sort/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Algorithms Visualized",
+          "item": "https://algorithms.lolisoft.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://algorithms.lolisoft.eu/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sorting Algorithms",
+          "item": "https://algorithms.lolisoft.eu/docs/#sorting"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Shell Sort",
+          "item": "https://algorithms.lolisoft.eu/docs/sorting/shell-sort/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-group="sorting">
+  <header class="site-header">
+    <a class="brand" href="../../../" aria-label="Algorithms Visualized home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Algorithms Visualized</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="../../">Documentation</a>
+      <a class="header-cta" href="../../../#sorting/shell-sort">Open visualization</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../">Documentation</a></li>
+        <li><a href="../../#sorting">Sorting Algorithms</a></li>
+        <li aria-current="page">Shell Sort</li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-hero">
+        <div class="article-kicker"><span></span>Sorting Algorithms · 7 of 10</div>
+        <h1>Shell Sort explained</h1>
+        <p class="article-lead">Runs insertion sort across shrinking gaps before the final adjacent pass.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="../../../#sorting/shell-sort">Explore the interactive visualization <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+        </div>
+        <dl class="quick-facts">
+          <div><dt>Category</dt><dd>Insertion sort</dd></div>
+          <div><dt>Core idea</dt><dd><code>With halving gaps: Θ(n²) worst · Space: Θ(1)</code></dd></div>
+          <div><dt>Typical use</dt><dd>Compact in-place sorting for medium-sized arrays.</dd></div>
+        </dl>
+      </header>
+
+      <div class="article-layout">
+        <div class="article-content">
+          <section id="overview">
+            <p class="section-label">Overview</p>
+            <h2>What is Shell Sort?</h2>
+            <p>Shell Sort is a insertion sort technique. Runs insertion sort across shrinking gaps before the final adjacent pass. Its central idea is summarized by <span class="inline-math" role="math">With halving gaps: Θ(n²) worst · Space: Θ(1)</span>.</p>
+            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+          </section>
+
+          <section id="how-it-works">
+            <p class="section-label">Process</p>
+            <h2>How Shell Sort works</h2>
+            <ol class="process-list">
+              <li><span>1</span><div><h3>Input</h3><p>An unordered array of comparable values.</p></div></li>
+              <li><span>2</span><div><h3>Algorithm process</h3><p>Move far-apart values first, halve the gap, and finish with gap one.</p></div></li>
+              <li><span>3</span><div><h3>Output</h3><p>The same values arranged from smallest to largest.</p></div></li>
+            </ol>
+          </section>
+
+          <section id="formula">
+            <p class="section-label">Core concept</p>
+            <h2>Formula and intuition</h2>
+            <div class="formula-panel">
+              <div class="math-expression" role="math" aria-describedby="formula-notation">With halving gaps: Θ(n²) worst · Space: Θ(1)</div>
+              <p class="formula-notation" id="formula-notation">The time bound depends on the chosen gap sequence; this lesson uses halving gaps and constant auxiliary space.</p>
+            </div>
+            <p>The notation captures the main operation or complexity statement behind Shell Sort. Read it together with the symbol key above and the step-by-step process in this guide.</p>
+          </section>
+
+          <section id="applications">
+            <p class="section-label">Applications</p>
+            <h2>When to use Shell Sort</h2>
+            <p>Compact in-place sorting for medium-sized arrays.</p>
+            <div class="note-card">
+              <strong>Learning tip</strong>
+              <p>Change one parameter at a time in the interactive lesson, replay the animation, and connect the visible change to the input, process, and output described above.</p>
+            </div>
+          </section>
+
+          <section id="python-implementation">
+            <p class="section-label">Implementation</p>
+            <h2>Shell Sort in Python</h2>
+            <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
+            <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
+            <pre><code>def shell_sort(values):
+    a = values[:]
+    gap = len(a) // 2
+    while gap:
+        for i in range(gap, len(a)):
+            current, j = a[i], i
+            while j &gt;= gap and a[j - gap] &gt; current:
+                a[j] = a[j - gap]
+                j -= gap
+            a[j] = current
+        gap //= 2
+    return a</code></pre>
+          </section>
+
+          <section id="interactive-lesson" class="interactive-callout">
+            <div>
+              <p class="section-label">Learn by doing</p>
+              <h2>See Shell Sort in motion</h2>
+              <p>Open the interactive lesson to adjust parameters, scrub through the process, replay the animation, and compare the explanation with the Python code.</p>
+            </div>
+            <a class="button primary" href="../../../#sorting/shell-sort">Launch visualization →</a>
+          </section>
+
+          <section id="related">
+            <p class="section-label">Continue learning</p>
+            <h2>Related sorting algorithms guides</h2>
+            <ul class="related-grid"><li><a href="../../sorting/bubble-sort/"><strong>Bubble Sort</strong><span>Repeatedly swaps adjacent values that are in the wrong order.</span></a></li><li><a href="../../sorting/selection-sort/"><strong>Selection Sort</strong><span>Selects the smallest remaining value and places it into its final position.</span></a></li><li><a href="../../sorting/insertion-sort/"><strong>Insertion Sort</strong><span>Builds a sorted prefix by inserting each new value into its correct place.</span></a></li></ul>
+          </section>
+
+          <nav class="article-pager" aria-label="Documentation pagination"><a class="pager-link pager-previous" href="../heap-sort/"><span>← Previous</span><strong>Heap Sort</strong></a><a class="pager-link pager-next" href="../counting-sort/"><span>Next →</span><strong>Counting Sort</strong></a></nav>
+        </div>
+
+        <aside class="table-of-contents">
+          <strong>On this page</strong>
+          <nav aria-label="Table of contents">
+            <a href="#overview">Overview</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#formula">Formula and intuition</a>
+            <a href="#applications">When to use it</a>
+            <a href="#python-implementation">Python implementation</a>
+            <a href="#related">Related guides</a>
+          </nav>
+          <div class="updated">
+            <span>Published by <a href="../../../">Algorithms Visualized</a></span>
+            <span>Updated <time datetime="2026-07-24">2026-07-24</time></span>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Clear, visual explanations for machine learning, LLM, and sorting algorithms.</p>
+    <nav aria-label="Footer navigation"><a href="../../../">Interactive studio</a><a href="../../">All documentation</a><a href="../../../sitemap.xml">Sitemap</a></nav>
+  </footer>
+</body>
+</html>

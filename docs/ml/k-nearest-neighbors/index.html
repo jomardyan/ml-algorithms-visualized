@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07121c">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-FoGIxCeitlrYnAFHJyPGO4AJun1ATwjiHQ0UMtP8w30=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>K-Nearest Neighbors Explained | AlgoViz</title>
+  <meta name="description" content="Learn K-Nearest Neighbors: Predicts from the labels or values of nearby observations. Explore how it works, its formula, applications, and Python…">
+  <meta name="author" content="Algorithms Visualized">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/">
+  <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/">
+  <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/">
+  <meta property="og:title" content="K-Nearest Neighbors Explained | AlgoViz">
+  <meta property="og:description" content="Learn K-Nearest Neighbors: Predicts from the labels or values of nearby observations. Explore how it works, its formula, applications, and Python…">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Algorithms Visualized">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/">
+  <meta property="og:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="K-Nearest Neighbors Explained | AlgoViz">
+  <meta name="twitter:description" content="Learn K-Nearest Neighbors: Predicts from the labels or values of nearby observations. Explore how it works, its formula, applications, and Python…">
+  <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../docs.css">
+  <script type="application/ld+json" id="structuredData">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "additionalType": "https://schema.org/TechArticle",
+      "@id": "https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/#article",
+      "headline": "K-Nearest Neighbors explained",
+      "description": "Learn K-Nearest Neighbors: Predicts from the labels or values of nearby observations. Explore how it works, its formula, applications, and Python…",
+      "url": "https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/",
+      "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/",
+      "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
+      "datePublished": "2026-07-24",
+      "dateModified": "2026-07-24",
+      "inLanguage": "en",
+      "articleSection": "Machine Learning",
+      "keywords": [
+        "K-Nearest Neighbors",
+        "Supervised learning",
+        "K-Nearest Neighbors algorithm",
+        "K-Nearest Neighbors Python",
+        "Machine Learning"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "isPartOf": {
+        "@id": "https://algorithms.lolisoft.eu/docs/#collection"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "K-Nearest Neighbors",
+        "description": "Predicts from the labels or values of nearby observations."
+      },
+      "educationalLevel": "Beginner to intermediate",
+      "learningResourceType": "Algorithm documentation",
+      "genre": "Technical documentation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Algorithms Visualized",
+          "item": "https://algorithms.lolisoft.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://algorithms.lolisoft.eu/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Machine Learning",
+          "item": "https://algorithms.lolisoft.eu/docs/#ml"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "K-Nearest Neighbors",
+          "item": "https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-group="ml">
+  <header class="site-header">
+    <a class="brand" href="../../../" aria-label="Algorithms Visualized home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Algorithms Visualized</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="../../">Documentation</a>
+      <a class="header-cta" href="../../../#ml/k-nearest-neighbors">Open visualization</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../">Documentation</a></li>
+        <li><a href="../../#ml">Machine Learning</a></li>
+        <li aria-current="page">K-Nearest Neighbors</li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-hero">
+        <div class="article-kicker"><span></span>Machine Learning · 5 of 20</div>
+        <h1>K-Nearest Neighbors explained</h1>
+        <p class="article-lead">Predicts from the labels or values of nearby observations.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="../../../#ml/k-nearest-neighbors">Explore the interactive visualization <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+        </div>
+        <dl class="quick-facts">
+          <div><dt>Category</dt><dd>Supervised learning</dd></div>
+          <div><dt>Core idea</dt><dd><code>ŷ(x) = Aggregate({yᵢ : i ∈ Nₖ(x)})</code></dd></div>
+          <div><dt>Typical use</dt><dd>Simple classification, recommendation, similarity search.</dd></div>
+        </dl>
+      </header>
+
+      <div class="article-layout">
+        <div class="article-content">
+          <section id="overview">
+            <p class="section-label">Overview</p>
+            <h2>What is K-Nearest Neighbors?</h2>
+            <p>K-Nearest Neighbors is a supervised learning technique. Predicts from the labels or values of nearby observations. Its central idea is summarized by <span class="inline-math" role="math">ŷ(x) = Aggregate({yᵢ : i ∈ Nₖ(x)})</span>.</p>
+            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+          </section>
+
+          <section id="how-it-works">
+            <p class="section-label">Process</p>
+            <h2>How K-Nearest Neighbors works</h2>
+            <ol class="process-list">
+              <li><span>1</span><div><h3>Input</h3><p>Stored examples and a new query point.</p></div></li>
+              <li><span>2</span><div><h3>Algorithm process</h3><p>Measure distance and select the k closest examples.</p></div></li>
+              <li><span>3</span><div><h3>Output</h3><p>A local majority class or average value.</p></div></li>
+            </ol>
+          </section>
+
+          <section id="formula">
+            <p class="section-label">Core concept</p>
+            <h2>Formula and intuition</h2>
+            <div class="formula-panel">
+              <div class="math-expression" role="math" aria-describedby="formula-notation">ŷ(x) = Aggregate({yᵢ : i ∈ Nₖ(x)})</div>
+              <p class="formula-notation" id="formula-notation">Nₖ(x) is the set of k nearest training examples; Aggregate is a vote for classification or a mean for regression.</p>
+            </div>
+            <p>The notation captures the main operation or complexity statement behind K-Nearest Neighbors. Read it together with the symbol key above and the step-by-step process in this guide.</p>
+          </section>
+
+          <section id="applications">
+            <p class="section-label">Applications</p>
+            <h2>When to use K-Nearest Neighbors</h2>
+            <p>Simple classification, recommendation, similarity search.</p>
+            <div class="note-card">
+              <strong>Learning tip</strong>
+              <p>Change one parameter at a time in the interactive lesson, replay the animation, and connect the visible change to the input, process, and output described above.</p>
+            </div>
+          </section>
+
+          <section id="python-implementation">
+            <p class="section-label">Implementation</p>
+            <h2>K-Nearest Neighbors in Python</h2>
+            <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
+            <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
+            <pre><code>import numpy as np
+
+# labeled training points plus one new query point to classify
+rng = np.random.default_rng(0)
+X_train = rng.normal(0, 1, (200, 2))
+y_train = (X_train[:, 0] + X_train[:, 1] &gt; 0).astype(int)
+query = np.array([0.5, 0.2])
+
+# find the k closest training points and let them vote on the label
+k = 5
+distances = np.linalg.norm(X_train - query, axis=1)
+nearest = np.argsort(distances)[:k]
+prediction = np.bincount(y_train[nearest]).argmax()</code></pre>
+          </section>
+
+          <section id="interactive-lesson" class="interactive-callout">
+            <div>
+              <p class="section-label">Learn by doing</p>
+              <h2>See K-Nearest Neighbors in motion</h2>
+              <p>Open the interactive lesson to adjust parameters, scrub through the process, replay the animation, and compare the explanation with the Python code.</p>
+            </div>
+            <a class="button primary" href="../../../#ml/k-nearest-neighbors">Launch visualization →</a>
+          </section>
+
+          <section id="related">
+            <p class="section-label">Continue learning</p>
+            <h2>Related machine learning guides</h2>
+            <ul class="related-grid"><li><a href="../../ml/linear-regression/"><strong>Linear Regression</strong><span>Fits a straight line that minimizes squared prediction errors.</span></a></li><li><a href="../../ml/logistic-regression/"><strong>Logistic Regression</strong><span>Maps a weighted feature score to a class probability.</span></a></li><li><a href="../../ml/decision-tree/"><strong>Decision Tree</strong><span>Splits the feature space into rule-based regions.</span></a></li></ul>
+          </section>
+
+          <nav class="article-pager" aria-label="Documentation pagination"><a class="pager-link pager-previous" href="../random-forest/"><span>← Previous</span><strong>Random Forest</strong></a><a class="pager-link pager-next" href="../support-vector-machine/"><span>Next →</span><strong>Support Vector Machine</strong></a></nav>
+        </div>
+
+        <aside class="table-of-contents">
+          <strong>On this page</strong>
+          <nav aria-label="Table of contents">
+            <a href="#overview">Overview</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#formula">Formula and intuition</a>
+            <a href="#applications">When to use it</a>
+            <a href="#python-implementation">Python implementation</a>
+            <a href="#related">Related guides</a>
+          </nav>
+          <div class="updated">
+            <span>Published by <a href="../../../">Algorithms Visualized</a></span>
+            <span>Updated <time datetime="2026-07-24">2026-07-24</time></span>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Clear, visual explanations for machine learning, LLM, and sorting algorithms.</p>
+    <nav aria-label="Footer navigation"><a href="../../../">Interactive studio</a><a href="../../">All documentation</a><a href="../../../sitemap.xml">Sitemap</a></nav>
+  </footer>
+</body>
+</html>

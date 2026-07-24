@@ -11,6 +11,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from generate_docs import generate_site_docs
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "seo.config.json"
@@ -69,15 +71,13 @@ def main() -> None:
     html = re.sub(hash_pattern, new_hash, html)
     html_path.write_text(html, encoding="utf-8")
 
-    headers_path = ROOT / "_headers"
-    headers = re.sub(hash_pattern, new_hash, headers_path.read_text(encoding="utf-8"))
-    headers_path.write_text(headers, encoding="utf-8")
-
     config["public_url"] = new_url
     config["last_modified"] = today
     CONFIG_PATH.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+    documentation_count = generate_site_docs()
     print(f"SEO public URL updated: {old_url} -> {new_url}")
     print(f"JSON-LD CSP hash updated: {new_hash}")
+    print(f"Regenerated {documentation_count} documentation pages and sitemap entries")
     print("Run: python tests/smoke_test.py")
 
 

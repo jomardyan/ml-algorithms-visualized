@@ -1,12 +1,15 @@
-const CACHE_VERSION = 'algorithms-visualized-v1';
+const CACHE_VERSION = 'algorithms-visualized-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './math-notation.js',
   './theme-init.js',
   './pwa.js',
   './manifest.webmanifest',
+  './docs/',
+  './docs/docs.css',
   './assets/favicon.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',
@@ -45,10 +48,10 @@ self.addEventListener('fetch', (event) => {
       fetch(event.request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put('./index.html', copy));
+          caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, copy));
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }

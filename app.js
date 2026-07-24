@@ -658,6 +658,13 @@ best_sequence = beams[0][0]`
   }
 );
 
+algorithms.forEach((algorithm) => {
+  const notation = MATH_NOTATION[algorithm.name];
+  if (!notation) throw new Error(`Missing mathematical notation for ${algorithm.name}`);
+  algorithm.formula = notation.expression;
+  algorithm.notation = notation.explanation;
+});
+
 const CATEGORY_INFO = {
   ml: {
     label:'Machine Learning',
@@ -994,11 +1001,15 @@ function load(index) {
   }
   const routeHash = `#${a.group}/${algorithmSlug(a.name)}`;
   if (window.location.hash !== routeHash) history.replaceState(null, '', routeHash);
+  const documentationLink = document.getElementById('documentationLink');
+  documentationLink.href = `docs/${a.group}/${algorithmSlug(a.name)}/`;
+  documentationLink.setAttribute('aria-label', `Read the ${a.name} documentation`);
   ['algorithmTitle','algorithmCategory','algorithmSummary','algorithmInput','algorithmProcess','algorithmOutput','algorithmFormula','algorithmUse'].forEach(id => {
     const key = id.replace('algorithm','').toLowerCase();
     const prop = key === 'title' ? 'name' : key;
     document.getElementById(id).textContent = a[prop];
   });
+  document.getElementById('algorithmNotation').textContent = a.notation;
   const group = groupIndexes();
   const position = group.findIndex((item) => item.index === index);
   document.getElementById('stepLabel').textContent = `${CATEGORY_INFO[activeGroup].label} · ${position+1} of ${group.length}`;
@@ -1149,6 +1160,7 @@ function clear(w,h){
 function axes(w,h){ctx.strokeStyle=palette.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(65,25);ctx.lineTo(65,h-50);ctx.lineTo(w-30,h-50);ctx.stroke()}
 function point(x,y,color,r=6){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle=palette.pointStroke;ctx.lineWidth=1;ctx.stroke()}
 function text(t,x,y,size=14,color=palette.muted,align='left'){ctx.fillStyle=color;ctx.font=`700 ${size}px "Carlito", "Calibri", "Segoe UI", sans-serif`;ctx.textAlign=align;ctx.fillText(t,x,y)}
+function mathText(t,x,y,size=14,color=palette.muted,align='left'){ctx.fillStyle=color;ctx.font=`600 ${size}px "Cambria Math", "STIX Two Math", "Noto Sans Math", serif`;ctx.textAlign=align;ctx.fillText(t,x,y)}
 function seeded(i){const x=Math.sin(i*999.17)*43758.5453;return x-Math.floor(x)}
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}
 function ease(t){return 1-Math.pow(1-Math.max(0,Math.min(1,t)),3)}
@@ -1260,7 +1272,7 @@ function drawSampling(w,h){
   const tokens=['the','a','new','model','idea'],base=[3.2,2.7,1.8,1.2,.6],temperature=values.temperature/10,scaled=base.map(value=>value/temperature),maxLogit=Math.max(...scaled),exp=scaled.map(value=>Math.exp(value-maxLogit)),sum=exp.reduce((a,b)=>a+b,0),prob=exp.map(value=>value/sum),left=72,barArea=w-144,gap=14,barW=(barArea-gap*(tokens.length-1))/tokens.length,baseY=h-82,maxH=h-190,progress=ease(phase);
   text('“The language model predicts”',w/2,65,18,palette.text,'center');
   tokens.forEach((token,index)=>{const height=Math.max(1,prob[index]*maxH*2.2*progress),x=left+index*(barW+gap),y=baseY-height;ctx.fillStyle=index===prob.indexOf(Math.max(...prob))?palette.teal:palette.blue;roundRect(x,y,barW,height,Math.min(8,height/2));ctx.fill();text(`${Math.round(prob[index]*100)}%`,x+barW/2,y-10,11,palette.text,'center');tokenBox(token,x,baseY+10,barW,index===0?palette.teal:palette.blue,index===0&&phase>.85)});
-  text(`temperature ${temperature.toFixed(1)} · ${temperature<.7?'focused':temperature>1.2?'diverse':'balanced'} distribution`,w/2,h-24,13,palette.muted,'center')
+  mathText(`T = ${temperature.toFixed(1)} · ${temperature<.7?'focused':temperature>1.2?'diverse':'balanced'} distribution`,w/2,h-24,13,palette.muted,'center')
 }
 
 function drawBeamSearch(w,h){
@@ -1286,7 +1298,7 @@ function drawRidge(w,h){
   const endY=h-88-(h-190)*.72*slope*phase;
   ctx.strokeStyle=palette.teal;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(78,h-88);ctx.lineTo(w-40,endY);ctx.stroke();
   ctx.strokeStyle='rgba(255,191,105,.55)';ctx.lineWidth=2;ctx.setLineDash([7,6]);ctx.beginPath();ctx.moveTo(78,h-88);ctx.lineTo(w-40,h-88-(h-190)*.72*phase);ctx.stroke();ctx.setLineDash([]);
-  text(`α ${values.alpha} · coefficient ${(slope*phase).toFixed(2)}`,w/2,42,15,palette.text,'center');
+  mathText(`α = ${values.alpha} · β₁ = ${(slope*phase).toFixed(2)}`,w/2,42,15,palette.text,'center');
   text('unregularized',w-160,70,12,palette.warm);text('ridge fit',w-160,92,12,palette.teal)
 }
 
@@ -1611,7 +1623,7 @@ function drawBackprop(w,h){
   });
   const stage=progress<.48?'forward pass: calculate prediction':backward<.98?'backward pass: distribute error gradients':'weights updated for the next example';
   text(stage,w/2,h-44,14,backward>.98?palette.teal:palette.text,'center');
-  text(`learning rate ${(values.learningRate/100).toFixed(2)} · ${values.epochs} epochs`,w/2,h-22,11,palette.muted,'center')
+  mathText(`η = ${(values.learningRate/100).toFixed(2)} · ${values.epochs} epochs`,w/2,h-22,11,palette.muted,'center')
 }
 
 function drawTSNE(w,h){

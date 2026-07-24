@@ -63,8 +63,8 @@ def check_html() -> None:
     required_ids = {
         "visualCanvas", "algorithmNav", "catalogTabs", "themeToggle",
         "installButton", "installStatus",
-        "animateButton", "timeline", "speedSelect", "viewCodeButton",
-        "controls", "previousButton", "nextButton", "codeDialog",
+        "animateButton", "timeline", "speedSelect", "viewCodeButton", "documentationLink",
+        "algorithmNotation", "controls", "previousButton", "nextButton", "codeDialog",
     }
     missing_ids = sorted(required_ids - set(parser.ids))
     if missing_ids:
@@ -174,6 +174,27 @@ def check_catalog() -> None:
         except SyntaxError as error:
             raise AssertionError(f"Python example {index} is invalid: {error}") from error
 
+    notation_source = (ROOT / "math-notation.js").read_text(encoding="utf-8")
+    notation_match = re.search(r"Object\.freeze\(\s*(\{.*\})\s*\);", notation_source, flags=re.DOTALL)
+    if not notation_match:
+        fail("math-notation.js does not contain a readable MATH_NOTATION object")
+    notation = json.loads(notation_match.group(1))
+    if set(notation) != set(names):
+        fail("Mathematical notation entries are out of sync with the algorithm catalog")
+    ambiguous_fragments = (
+        "best split = max information gain", "density = pts", "min or max or avg",
+        "token_ids", "causal_mask", "Kcache", "next_tokens",
+    )
+    for name, item in notation.items():
+        if set(item) != {"expression", "explanation"}:
+            fail(f"{name} mathematical notation must contain expression and explanation")
+        if len(item["expression"]) < 8 or len(item["explanation"]) < 45:
+            fail(f"{name} mathematical notation is too terse to be readable")
+        if any(fragment in item["expression"] for fragment in ambiguous_fragments):
+            fail(f"{name} still contains informal mathematical notation")
+    if "MATH_NOTATION[algorithm.name]" not in source:
+        fail("The interactive catalog does not apply the standardized mathematical notation")
+
 
 def png_dimensions(path: Path) -> tuple[int, int]:
     data = path.read_bytes()[:24]
@@ -227,12 +248,121 @@ def check_production_files() -> None:
             fail(f"PWA install flow is missing {marker}")
 
 
+def check_documentation() -> None:
+    docs_root = ROOT / "docs"
+    if not (docs_root / "docs.css").exists() or not (docs_root / "index.html").exists():
+        fail("Documentation index or stylesheet is missing")
+
+    source = (ROOT / "app.js").read_text(encoding="utf-8")
+    names = re.findall(r"\bname:'([^']+)'", source)
+    group_names = ["ml"] * 20 + ["sorting"] * 10 + ["llm"] * 10
+    expected_paths = {
+        docs_root / group / re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") / "index.html"
+        for name, group in zip(names, group_names)
+    }
+    pages = set(docs_root.glob("*/*/index.html"))
+    if pages != expected_paths:
+        missing = sorted(str(path.relative_to(ROOT)) for path in expected_paths - pages)
+        extra = sorted(str(path.relative_to(ROOT)) for path in pages - expected_paths)
+        fail(f"Documentation pages are out of sync; missing={missing}, extra={extra}")
+
+    headers = (ROOT / "_headers").read_text(encoding="utf-8")
+    canonical_urls: set[str] = set()
+    page_titles: set[str] = set()
+    pages_to_check = [docs_root / "index.html", *sorted(pages)]
+
+    for path in pages_to_check:
+        source = path.read_text(encoding="utf-8")
+        parser = AppHTMLParser()
+        parser.feed(source)
+        if parser.tags["h1"] != 1:
+            fail(f"{path.relative_to(ROOT)} must contain exactly one h1")
+
+        title_match = re.search(r"<title>(.*?)</title>", source, flags=re.DOTALL)
+        title = title_match.group(1).strip() if title_match else ""
+        if not 24 <= len(title) <= 65:
+            fail(f"{path.relative_to(ROOT)} title length is {len(title)}, expected 24-65")
+        if title in page_titles:
+            fail(f"Duplicate documentation title: {title}")
+        page_titles.add(title)
+
+        meta_by_name = {item.get("name"): item.get("content") for item in parser.metas if item.get("name")}
+        meta_by_property = {item.get("property"): item.get("content") for item in parser.metas if item.get("property")}
+        description = meta_by_name.get("description") or ""
+        if not 120 <= len(description) <= 165:
+            fail(f"{path.relative_to(ROOT)} description length is {len(description)}, expected 120-165")
+        for name in ("robots", "googlebot", "twitter:card", "twitter:title", "twitter:description", "twitter:image"):
+            if not meta_by_name.get(name):
+                fail(f"{path.relative_to(ROOT)} is missing meta name={name}")
+        for prop in ("og:title", "og:description", "og:type", "og:url", "og:image"):
+            if not meta_by_property.get(prop):
+                fail(f"{path.relative_to(ROOT)} is missing meta property={prop}")
+
+        relative_parent = path.parent.relative_to(ROOT).as_posix().strip("/")
+        canonical = PUBLIC_URL + relative_parent + "/"
+        canonical_link = next((item.get("href") for item in parser.links if item.get("rel") == "canonical"), None)
+        if canonical_link != canonical or meta_by_property["og:url"] != canonical:
+            fail(f"{path.relative_to(ROOT)} canonical metadata does not match {canonical}")
+        if canonical in canonical_urls:
+            fail(f"Duplicate documentation canonical URL: {canonical}")
+        canonical_urls.add(canonical)
+
+        structured_match = re.search(
+            r'<script type="application/ld\+json" id="structuredData">(.*?)</script>',
+            source,
+            flags=re.DOTALL,
+        )
+        if not structured_match:
+            fail(f"{path.relative_to(ROOT)} is missing JSON-LD")
+        structured_text = structured_match.group(1)
+        structured = json.loads(structured_text)
+        graph_types = {item.get("@type") for item in structured.get("@graph", [])}
+        required_types = {"CollectionPage", "ItemList", "BreadcrumbList"} if path == docs_root / "index.html" else {"Article", "BreadcrumbList"}
+        if not required_types.issubset(graph_types):
+            fail(f"{path.relative_to(ROOT)} structured data is incomplete: {sorted(graph_types)}")
+        digest = base64.b64encode(hashlib.sha256(structured_text.encode()).digest()).decode()
+        csp_hash = f"sha256-{digest}"
+        csp_meta = next(
+            (item.get("content") for item in parser.metas if item.get("http-equiv") == "Content-Security-Policy"),
+            "",
+        )
+        if csp_hash not in csp_meta or csp_hash not in headers:
+            fail(f"{path.relative_to(ROOT)} structured-data CSP hash is missing or stale")
+        if path != docs_root / "index.html":
+            if 'class="math-expression" role="math"' not in source or 'class="formula-notation"' not in source:
+                fail(f"{path.relative_to(ROOT)} is missing readable mathematical notation")
+
+        for reference in parser.references:
+            parsed = urlsplit(reference)
+            if parsed.scheme or reference.startswith(("#", "data:")):
+                continue
+            target = (path.parent / parsed.path).resolve()
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.exists():
+                fail(f"{path.relative_to(ROOT)} references missing local content: {reference}")
+
+    index_parser = AppHTMLParser()
+    index_parser.feed((docs_root / "index.html").read_text(encoding="utf-8"))
+    guide_links = {
+        href for href in index_parser.anchor_hrefs
+        if re.fullmatch(r"(?:ml|llm|sorting)/[a-z0-9-]+/", href)
+    }
+    if len(guide_links) != 40:
+        fail(f"Documentation index should link all 40 guides, found {len(guide_links)}")
+
+
 def check_seo_files() -> None:
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
     namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locations = [item.text for item in sitemap.findall(".//sm:loc", namespace)]
-    if locations != [PUBLIC_URL]:
-        fail(f"Sitemap locations should contain only the canonical URL, found {locations}")
+    documentation_urls = {
+        PUBLIC_URL + path.parent.relative_to(ROOT).as_posix() + "/"
+        for path in (ROOT / "docs").glob("*/*/index.html")
+    }
+    expected_locations = {PUBLIC_URL, PUBLIC_URL + "docs/", *documentation_urls}
+    if len(locations) != 42 or set(locations) != expected_locations:
+        fail(f"Sitemap should contain the application, documentation hub, and 40 guides; found {len(locations)} URLs")
     if any("#" in location for location in locations):
         fail("Sitemap must not contain fragment URLs")
 
@@ -259,7 +389,7 @@ def check_seo_files() -> None:
 
 
 def main() -> int:
-    checks = (check_html, check_catalog, check_production_files, check_seo_files)
+    checks = (check_html, check_catalog, check_production_files, check_documentation, check_seo_files)
     for check in checks:
         check()
         print(f"PASS {check.__name__}")

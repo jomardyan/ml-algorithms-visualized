@@ -260,6 +260,7 @@
                     <option value="2">2×</option>
                   </select>
                 </label>
+                <a class="code-action documentation-action" id="documentationLink" href="docs/ml/linear-regression/" aria-label="Read the Linear Regression documentation"><span aria-hidden="true">▤</span> Read guide</a>
                 <button class="code-action" id="viewCodeButton" type="button" aria-label="View Python implementation"><span aria-hidden="true">&lt;/&gt;</span> View Python</button>
               </div>
             </div>
@@ -309,7 +310,8 @@
 
             <div class="formula-card">
               <span>Core idea</span>
-              <code id="algorithmFormula"></code>
+              <div class="math-expression" id="algorithmFormula" role="math" aria-describedby="algorithmNotation"></div>
+              <p class="formula-notation" id="algorithmNotation"></p>
             </div>
 
             <div class="use-card">
@@ -407,6 +409,7 @@
     <footer>
       <p>Browser-native Canvas and JavaScript. No framework, no install step.</p>
       <nav class="footer-links" aria-label="Site information">
+        <a href="docs/">Documentation</a>
         <a href="sitemap.xml">Sitemap</a>
         <a href="llms.txt">AI index</a>
         <a href="https://github.com/jomardyan/ml-algorithms-visualized" rel="noopener">Source code</a>
@@ -428,6 +431,7 @@
   <script src="pwa.js"></script>
   <script src="assets/prism/prism-core.min.js" data-manual></script>
   <script src="assets/prism/prism-python.min.js"></script>
+  <script src="math-notation.js"></script>
   <script src="app.js"></script>
   <noscript><p class="noscript-message">JavaScript is required to run the interactive visualizations.</p></noscript>
 </body>

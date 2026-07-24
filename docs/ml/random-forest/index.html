@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07121c">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-MpSfcLGFEIdNCmi3cj4wfx0kuHC6mYzaEDk0WvkkTo4=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>Random Forest Explained | AlgoViz</title>
+  <meta name="description" content="Learn Random Forest: Combines diverse decision trees trained on sampled data. Explore how it works, its formula, applications, and Python implementation.">
+  <meta name="author" content="Algorithms Visualized">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/ml/random-forest/">
+  <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/ml/random-forest/">
+  <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/ml/random-forest/">
+  <meta property="og:title" content="Random Forest Explained | AlgoViz">
+  <meta property="og:description" content="Learn Random Forest: Combines diverse decision trees trained on sampled data. Explore how it works, its formula, applications, and Python implementation.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Algorithms Visualized">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://algorithms.lolisoft.eu/docs/ml/random-forest/">
+  <meta property="og:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Random Forest Explained | AlgoViz">
+  <meta name="twitter:description" content="Learn Random Forest: Combines diverse decision trees trained on sampled data. Explore how it works, its formula, applications, and Python implementation.">
+  <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../docs.css">
+  <script type="application/ld+json" id="structuredData">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "additionalType": "https://schema.org/TechArticle",
+      "@id": "https://algorithms.lolisoft.eu/docs/ml/random-forest/#article",
+      "headline": "Random Forest explained",
+      "description": "Learn Random Forest: Combines diverse decision trees trained on sampled data. Explore how it works, its formula, applications, and Python implementation.",
+      "url": "https://algorithms.lolisoft.eu/docs/ml/random-forest/",
+      "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/ml/random-forest/",
+      "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
+      "datePublished": "2026-07-24",
+      "dateModified": "2026-07-24",
+      "inLanguage": "en",
+      "articleSection": "Machine Learning",
+      "keywords": [
+        "Random Forest",
+        "Ensemble learning",
+        "Random Forest algorithm",
+        "Random Forest Python",
+        "Machine Learning"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "isPartOf": {
+        "@id": "https://algorithms.lolisoft.eu/docs/#collection"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Random Forest",
+        "description": "Combines diverse decision trees trained on sampled data."
+      },
+      "educationalLevel": "Beginner to intermediate",
+      "learningResourceType": "Algorithm documentation",
+      "genre": "Technical documentation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://algorithms.lolisoft.eu/docs/ml/random-forest/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Algorithms Visualized",
+          "item": "https://algorithms.lolisoft.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://algorithms.lolisoft.eu/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Machine Learning",
+          "item": "https://algorithms.lolisoft.eu/docs/#ml"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Random Forest",
+          "item": "https://algorithms.lolisoft.eu/docs/ml/random-forest/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-group="ml">
+  <header class="site-header">
+    <a class="brand" href="../../../" aria-label="Algorithms Visualized home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Algorithms Visualized</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="../../">Documentation</a>
+      <a class="header-cta" href="../../../#ml/random-forest">Open visualization</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../">Documentation</a></li>
+        <li><a href="../../#ml">Machine Learning</a></li>
+        <li aria-current="page">Random Forest</li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-hero">
+        <div class="article-kicker"><span></span>Machine Learning · 4 of 20</div>
+        <h1>Random Forest explained</h1>
+        <p class="article-lead">Combines diverse decision trees trained on sampled data.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="../../../#ml/random-forest">Explore the interactive visualization <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+        </div>
+        <dl class="quick-facts">
+          <div><dt>Category</dt><dd>Ensemble learning</dd></div>
+          <div><dt>Core idea</dt><dd><code>ŷ(x) = Aggregate({Tᵦ(x)}ᵦ₌₁ᴮ)</code></dd></div>
+          <div><dt>Typical use</dt><dd>Robust structured-data prediction.</dd></div>
+        </dl>
+      </header>
+
+      <div class="article-layout">
+        <div class="article-content">
+          <section id="overview">
+            <p class="section-label">Overview</p>
+            <h2>What is Random Forest?</h2>
+            <p>Random Forest is a ensemble learning technique. Combines diverse decision trees trained on sampled data. Its central idea is summarized by <span class="inline-math" role="math">ŷ(x) = Aggregate({Tᵦ(x)}ᵦ₌₁ᴮ)</span>.</p>
+            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+          </section>
+
+          <section id="how-it-works">
+            <p class="section-label">Process</p>
+            <h2>How Random Forest works</h2>
+            <ol class="process-list">
+              <li><span>1</span><div><h3>Input</h3><p>Features and labels or target values.</p></div></li>
+              <li><span>2</span><div><h3>Algorithm process</h3><p>Bootstrap data, randomize features, and train many trees.</p></div></li>
+              <li><span>3</span><div><h3>Output</h3><p>A majority vote or average prediction.</p></div></li>
+            </ol>
+          </section>
+
+          <section id="formula">
+            <p class="section-label">Core concept</p>
+            <h2>Formula and intuition</h2>
+            <div class="formula-panel">
+              <div class="math-expression" role="math" aria-describedby="formula-notation">ŷ(x) = Aggregate({Tᵦ(x)}ᵦ₌₁ᴮ)</div>
+              <p class="formula-notation" id="formula-notation">Tᵦ is tree b and B is the number of trees; Aggregate is a majority vote for classification or a mean for regression.</p>
+            </div>
+            <p>The notation captures the main operation or complexity statement behind Random Forest. Read it together with the symbol key above and the step-by-step process in this guide.</p>
+          </section>
+
+          <section id="applications">
+            <p class="section-label">Applications</p>
+            <h2>When to use Random Forest</h2>
+            <p>Robust structured-data prediction.</p>
+            <div class="note-card">
+              <strong>Learning tip</strong>
+              <p>Change one parameter at a time in the interactive lesson, replay the animation, and connect the visible change to the input, process, and output described above.</p>
+            </div>
+          </section>
+
+          <section id="python-implementation">
+            <p class="section-label">Implementation</p>
+            <h2>Random Forest in Python</h2>
+            <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
+            <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
+            <pre><code>import numpy as np
+
+def stump(X, y):
+    # a &quot;stump&quot; is a decision tree of depth 1: a single split with two leaves
+    best = {&quot;score&quot;: -1}
+    for feature in range(X.shape[1]):
+        for threshold in np.unique(X[:, feature]):
+            left = y[X[:, feature] &lt;= threshold]
+            right = y[X[:, feature] &gt; threshold]
+            if len(left) == 0 or len(right) == 0:
+                continue
+            score = abs(left.mean() - right.mean())  # how well this split separates the classes
+            if score &gt; best[&quot;score&quot;]:
+                best = {&quot;score&quot;: score, &quot;feature&quot;: feature, &quot;threshold&quot;: threshold,
+                        &quot;left_label&quot;: round(left.mean()), &quot;right_label&quot;: round(right.mean())}
+    return best
+
+rng = np.random.default_rng(0)
+n_samples, n_trees = 200, 9
+X = rng.normal(0, 1, (n_samples, 4))
+y = (X[:, 0] + X[:, 1] &gt; 0).astype(int)
+
+trees = []
+for _ in range(n_trees):
+    idx = rng.integers(0, n_samples, n_samples)  # bootstrap: sample rows with replacement
+    trees.append(stump(X[idx], y[idx]))           # each tree trains on a slightly different sample
+
+def predict(x):
+    # combine every tree in the forest with a majority vote
+    votes = [t[&quot;left_label&quot;] if x[t[&quot;feature&quot;]] &lt;= t[&quot;threshold&quot;] else t[&quot;right_label&quot;] for t in trees]
+    return round(np.mean(votes))</code></pre>
+          </section>
+
+          <section id="interactive-lesson" class="interactive-callout">
+            <div>
+              <p class="section-label">Learn by doing</p>
+              <h2>See Random Forest in motion</h2>
+              <p>Open the interactive lesson to adjust parameters, scrub through the process, replay the animation, and compare the explanation with the Python code.</p>
+            </div>
+            <a class="button primary" href="../../../#ml/random-forest">Launch visualization →</a>
+          </section>
+
+          <section id="related">
+            <p class="section-label">Continue learning</p>
+            <h2>Related machine learning guides</h2>
+            <ul class="related-grid"><li><a href="../../ml/linear-regression/"><strong>Linear Regression</strong><span>Fits a straight line that minimizes squared prediction errors.</span></a></li><li><a href="../../ml/logistic-regression/"><strong>Logistic Regression</strong><span>Maps a weighted feature score to a class probability.</span></a></li><li><a href="../../ml/support-vector-machine/"><strong>Support Vector Machine</strong><span>Finds a separating boundary with the widest possible margin.</span></a></li></ul>
+          </section>
+
+          <nav class="article-pager" aria-label="Documentation pagination"><a class="pager-link pager-previous" href="../decision-tree/"><span>← Previous</span><strong>Decision Tree</strong></a><a class="pager-link pager-next" href="../k-nearest-neighbors/"><span>Next →</span><strong>K-Nearest Neighbors</strong></a></nav>
+        </div>
+
+        <aside class="table-of-contents">
+          <strong>On this page</strong>
+          <nav aria-label="Table of contents">
+            <a href="#overview">Overview</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#formula">Formula and intuition</a>
+            <a href="#applications">When to use it</a>
+            <a href="#python-implementation">Python implementation</a>
+            <a href="#related">Related guides</a>
+          </nav>
+          <div class="updated">
+            <span>Published by <a href="../../../">Algorithms Visualized</a></span>
+            <span>Updated <time datetime="2026-07-24">2026-07-24</time></span>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Clear, visual explanations for machine learning, LLM, and sorting algorithms.</p>
+    <nav aria-label="Footer navigation"><a href="../../../">Interactive studio</a><a href="../../">All documentation</a><a href="../../../sitemap.xml">Sitemap</a></nav>
+  </footer>
+</body>
+</html>

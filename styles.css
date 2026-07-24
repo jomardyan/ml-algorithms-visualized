@@ -917,13 +917,14 @@ canvas {
 
 .playback-tools {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 10px;
 }
 
 .speed-control {
   display: grid;
+  grid-column: 1 / -1;
   gap: 4px;
 }
 
@@ -941,19 +942,36 @@ canvas {
 }
 
 .code-action {
+  display: inline-flex;
   align-self: end;
   min-height: 40px;
   padding: 0 10px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border: 1px solid rgba(127,168,255,.35);
   border-radius: 10px;
   background: rgba(127,168,255,.1);
   color: var(--accent-2);
+  font-size: .78rem;
   font-weight: 800;
+  text-decoration: none;
 }
 
 .code-action:hover {
   border-color: rgba(127,168,255,.65);
   background: rgba(127,168,255,.16);
+}
+
+.documentation-action {
+  border-color: rgba(110,231,210,.35);
+  background: rgba(110,231,210,.1);
+  color: var(--accent);
+}
+
+.documentation-action:hover {
+  border-color: rgba(110,231,210,.65);
+  background: rgba(110,231,210,.16);
 }
 
 .controls {
@@ -1227,10 +1245,23 @@ input[type="range"]::-moz-range-thumb {
   text-transform: uppercase;
 }
 
-.formula-card code {
+.formula-card .math-expression {
   color: var(--warm);
-  font-size: 0.95rem;
-  white-space: normal;
+  font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto Sans Math", "Times New Roman", serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.formula-notation {
+  margin: 9px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.45;
 }
 
 .learning-map {

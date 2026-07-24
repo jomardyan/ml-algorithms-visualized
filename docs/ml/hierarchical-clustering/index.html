@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07121c">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-9LQIxmBkxC2wVy+iNrACM3IwiouB3uDKZlEz4d0uzcg=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>Hierarchical Clustering Explained | AlgoViz</title>
+  <meta name="description" content="Learn Hierarchical Clustering: Builds a hierarchy of clusters using distance metrics. Explore how it works, its formula, applications, and Python…">
+  <meta name="author" content="Algorithms Visualized">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/ml/hierarchical-clustering/">
+  <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/ml/hierarchical-clustering/">
+  <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/ml/hierarchical-clustering/">
+  <meta property="og:title" content="Hierarchical Clustering Explained | AlgoViz">
+  <meta property="og:description" content="Learn Hierarchical Clustering: Builds a hierarchy of clusters using distance metrics. Explore how it works, its formula, applications, and Python…">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Algorithms Visualized">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://algorithms.lolisoft.eu/docs/ml/hierarchical-clustering/">
+  <meta property="og:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hierarchical Clustering Explained | AlgoViz">
+  <meta name="twitter:description" content="Learn Hierarchical Clustering: Builds a hierarchy of clusters using distance metrics. Explore how it works, its formula, applications, and Python…">
+  <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../docs.css">
+  <script type="application/ld+json" id="structuredData">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "additionalType": "https://schema.org/TechArticle",
+      "@id": "https://algorithms.lolisoft.eu/docs/ml/hierarchical-clustering/#article",
+      "headline": "Hierarchical Clustering explained",
+      "description": "Learn Hierarchical Clustering: Builds a hierarchy of clusters using distance metrics. Explore how it works, its formula, applications, and Python…",
+      "url": "https://algorithms.lolisoft.eu/docs/ml/hierarchical-clustering/",
+      "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/ml/hierarchical-clustering/",
+      "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
+      "datePublished": "2026-07-24",
+      "dateModified": "2026-07-24",
+      "inLanguage": "en",
+      "articleSection": "Machine Learning",
+      "keywords": [
+        "Hierarchical Clustering",
+        "Unsupervised learning",
+        "Hierarchical Clustering algorithm",
+        "Hierarchical Clustering Python",
+        "Machine Learning"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "isPartOf": {
+        "@id": "https://algorithms.lolisoft.eu/docs/#collection"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Hierarchical Clustering",
+        "description": "Builds a hierarchy of clusters using distance metrics."
+      },
+      "educationalLevel": "Beginner to intermediate",
+      "learningResourceType": "Algorithm documentation",
+      "genre": "Technical documentation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://algorithms.lolisoft.eu/docs/ml/hierarchical-clustering/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Algorithms Visualized",
+          "item": "https://algorithms.lolisoft.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://algorithms.lolisoft.eu/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Machine Learning",
+          "item": "https://algorithms.lolisoft.eu/docs/#ml"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Hierarchical Clustering",
+          "item": "https://algorithms.lolisoft.eu/docs/ml/hierarchical-clustering/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-group="ml">
+  <header class="site-header">
+    <a class="brand" href="../../../" aria-label="Algorithms Visualized home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Algorithms Visualized</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="../../">Documentation</a>
+      <a class="header-cta" href="../../../#ml/hierarchical-clustering">Open visualization</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../">Documentation</a></li>
+        <li><a href="../../#ml">Machine Learning</a></li>
+        <li aria-current="page">Hierarchical Clustering</li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-hero">
+        <div class="article-kicker"><span></span>Machine Learning · 13 of 20</div>
+        <h1>Hierarchical Clustering explained</h1>
+        <p class="article-lead">Builds a hierarchy of clusters using distance metrics.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="../../../#ml/hierarchical-clustering">Explore the interactive visualization <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+        </div>
+        <dl class="quick-facts">
+          <div><dt>Category</dt><dd>Unsupervised learning</dd></div>
+          <div><dt>Core idea</dt><dd><code>d(A,B) = Link({d(a,b) : a ∈ A, b ∈ B})</code></dd></div>
+          <div><dt>Typical use</dt><dd>Taxonomy, document clustering, and multi-scale analysis.</dd></div>
+        </dl>
+      </header>
+
+      <div class="article-layout">
+        <div class="article-content">
+          <section id="overview">
+            <p class="section-label">Overview</p>
+            <h2>What is Hierarchical Clustering?</h2>
+            <p>Hierarchical Clustering is a unsupervised learning technique. Builds a hierarchy of clusters using distance metrics. Its central idea is summarized by <span class="inline-math" role="math">d(A,B) = Link({d(a,b) : a ∈ A, b ∈ B})</span>.</p>
+            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+          </section>
+
+          <section id="how-it-works">
+            <p class="section-label">Process</p>
+            <h2>How Hierarchical Clustering works</h2>
+            <ol class="process-list">
+              <li><span>1</span><div><h3>Input</h3><p>Unlabelled numeric observations.</p></div></li>
+              <li><span>2</span><div><h3>Algorithm process</h3><p>Merge closest clusters iteratively (agglomerative).</p></div></li>
+              <li><span>3</span><div><h3>Output</h3><p>A dendrogram showing cluster hierarchy.</p></div></li>
+            </ol>
+          </section>
+
+          <section id="formula">
+            <p class="section-label">Core concept</p>
+            <h2>Formula and intuition</h2>
+            <div class="formula-panel">
+              <div class="math-expression" role="math" aria-describedby="formula-notation">d(A,B) = Link({d(a,b) : a ∈ A, b ∈ B})</div>
+              <p class="formula-notation" id="formula-notation">Link is the minimum, maximum, or mean pairwise distance for single, complete, or average linkage respectively.</p>
+            </div>
+            <p>The notation captures the main operation or complexity statement behind Hierarchical Clustering. Read it together with the symbol key above and the step-by-step process in this guide.</p>
+          </section>
+
+          <section id="applications">
+            <p class="section-label">Applications</p>
+            <h2>When to use Hierarchical Clustering</h2>
+            <p>Taxonomy, document clustering, and multi-scale analysis.</p>
+            <div class="note-card">
+              <strong>Learning tip</strong>
+              <p>Change one parameter at a time in the interactive lesson, replay the animation, and connect the visible change to the input, process, and output described above.</p>
+            </div>
+          </section>
+
+          <section id="python-implementation">
+            <p class="section-label">Implementation</p>
+            <h2>Hierarchical Clustering in Python</h2>
+            <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
+            <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
+            <pre><code>import numpy as np
+
+rng = np.random.default_rng(0)
+X = rng.uniform(0, 10, (12, 2))
+linkage = &quot;average&quot;  # how distance between two clusters is measured
+
+def cluster_distance(a, b):
+    dists = [np.linalg.norm(X[i] - X[j]) for i in a for j in b]
+    if linkage == &quot;single&quot;:
+        return min(dists)     # distance between the closest pair of points
+    if linkage == &quot;complete&quot;:
+        return max(dists)     # distance between the farthest pair of points
+    return np.mean(dists)     # average distance across all pairs
+
+# agglomerative clustering: start with every point as its own cluster,
+# then repeatedly merge the two closest clusters until only one remains
+clusters = [[i] for i in range(len(X))]
+merges = []
+while len(clusters) &gt; 1:
+    best = (np.inf, 0, 1)
+    for i in range(len(clusters)):
+        for j in range(i + 1, len(clusters)):
+            d = cluster_distance(clusters[i], clusters[j])
+            if d &lt; best[0]:
+                best = (d, i, j)
+    _, i, j = best
+    merges.append((clusters[i], clusters[j], best[0]))  # record this merge (builds the dendrogram)
+    clusters[i] = clusters[i] + clusters.pop(j)</code></pre>
+          </section>
+
+          <section id="interactive-lesson" class="interactive-callout">
+            <div>
+              <p class="section-label">Learn by doing</p>
+              <h2>See Hierarchical Clustering in motion</h2>
+              <p>Open the interactive lesson to adjust parameters, scrub through the process, replay the animation, and compare the explanation with the Python code.</p>
+            </div>
+            <a class="button primary" href="../../../#ml/hierarchical-clustering">Launch visualization →</a>
+          </section>
+
+          <section id="related">
+            <p class="section-label">Continue learning</p>
+            <h2>Related machine learning guides</h2>
+            <ul class="related-grid"><li><a href="../../ml/linear-regression/"><strong>Linear Regression</strong><span>Fits a straight line that minimizes squared prediction errors.</span></a></li><li><a href="../../ml/logistic-regression/"><strong>Logistic Regression</strong><span>Maps a weighted feature score to a class probability.</span></a></li><li><a href="../../ml/decision-tree/"><strong>Decision Tree</strong><span>Splits the feature space into rule-based regions.</span></a></li></ul>
+          </section>
+
+          <nav class="article-pager" aria-label="Documentation pagination"><a class="pager-link pager-previous" href="../dbscan/"><span>← Previous</span><strong>DBSCAN</strong></a><a class="pager-link pager-next" href="../ridge-regression/"><span>Next →</span><strong>Ridge Regression</strong></a></nav>
+        </div>
+
+        <aside class="table-of-contents">
+          <strong>On this page</strong>
+          <nav aria-label="Table of contents">
+            <a href="#overview">Overview</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#formula">Formula and intuition</a>
+            <a href="#applications">When to use it</a>
+            <a href="#python-implementation">Python implementation</a>
+            <a href="#related">Related guides</a>
+          </nav>
+          <div class="updated">
+            <span>Published by <a href="../../../">Algorithms Visualized</a></span>
+            <span>Updated <time datetime="2026-07-24">2026-07-24</time></span>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Clear, visual explanations for machine learning, LLM, and sorting algorithms.</p>
+    <nav aria-label="Footer navigation"><a href="../../../">Interactive studio</a><a href="../../">All documentation</a><a href="../../../sitemap.xml">Sitemap</a></nav>
+  </footer>
+</body>
+</html>

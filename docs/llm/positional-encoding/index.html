@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07121c">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-oLZ7dcdve6HHMwmtxSoVLYQ8yVtnHF5b55cEOHwuMG4=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>Positional Encoding Explained | AlgoViz</title>
+  <meta name="description" content="Learn Positional Encoding: Adds a position-dependent signal so identical tokens at different places remain distinguishable. Explore how it works, its…">
+  <meta name="author" content="Algorithms Visualized">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/llm/positional-encoding/">
+  <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/llm/positional-encoding/">
+  <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/llm/positional-encoding/">
+  <meta property="og:title" content="Positional Encoding Explained | AlgoViz">
+  <meta property="og:description" content="Learn Positional Encoding: Adds a position-dependent signal so identical tokens at different places remain distinguishable. Explore how it works, its…">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Algorithms Visualized">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://algorithms.lolisoft.eu/docs/llm/positional-encoding/">
+  <meta property="og:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Positional Encoding Explained | AlgoViz">
+  <meta name="twitter:description" content="Learn Positional Encoding: Adds a position-dependent signal so identical tokens at different places remain distinguishable. Explore how it works, its…">
+  <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../docs.css">
+  <script type="application/ld+json" id="structuredData">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "additionalType": "https://schema.org/TechArticle",
+      "@id": "https://algorithms.lolisoft.eu/docs/llm/positional-encoding/#article",
+      "headline": "Positional Encoding explained",
+      "description": "Learn Positional Encoding: Adds a position-dependent signal so identical tokens at different places remain distinguishable. Explore how it works, its…",
+      "url": "https://algorithms.lolisoft.eu/docs/llm/positional-encoding/",
+      "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/llm/positional-encoding/",
+      "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
+      "datePublished": "2026-07-24",
+      "dateModified": "2026-07-24",
+      "inLanguage": "en",
+      "articleSection": "LLM Algorithms",
+      "keywords": [
+        "Positional Encoding",
+        "Sequence representation",
+        "Positional Encoding algorithm",
+        "Positional Encoding Python",
+        "LLM Algorithms"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Algorithms Visualized",
+        "url": "https://algorithms.lolisoft.eu/"
+      },
+      "isPartOf": {
+        "@id": "https://algorithms.lolisoft.eu/docs/#collection"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Positional Encoding",
+        "description": "Adds a position-dependent signal so identical tokens at different places remain distinguishable."
+      },
+      "educationalLevel": "Beginner to intermediate",
+      "learningResourceType": "Algorithm documentation",
+      "genre": "Technical documentation"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://algorithms.lolisoft.eu/docs/llm/positional-encoding/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Algorithms Visualized",
+          "item": "https://algorithms.lolisoft.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Documentation",
+          "item": "https://algorithms.lolisoft.eu/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "LLM Algorithms",
+          "item": "https://algorithms.lolisoft.eu/docs/#llm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Positional Encoding",
+          "item": "https://algorithms.lolisoft.eu/docs/llm/positional-encoding/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body data-group="llm">
+  <header class="site-header">
+    <a class="brand" href="../../../" aria-label="Algorithms Visualized home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Algorithms Visualized</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="../../">Documentation</a>
+      <a class="header-cta" href="../../../#llm/positional-encoding">Open visualization</a>
+    </nav>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../">Documentation</a></li>
+        <li><a href="../../#llm">LLM Algorithms</a></li>
+        <li aria-current="page">Positional Encoding</li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-hero">
+        <div class="article-kicker"><span></span>LLM Algorithms · 3 of 10</div>
+        <h1>Positional Encoding explained</h1>
+        <p class="article-lead">Adds a position-dependent signal so identical tokens at different places remain distinguishable.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="../../../#llm/positional-encoding">Explore the interactive visualization <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+        </div>
+        <dl class="quick-facts">
+          <div><dt>Category</dt><dd>Sequence representation</dd></div>
+          <div><dt>Core idea</dt><dd><code>PE(pos,2i) = sin(pos / 10000²ⁱ⁄ᵈ);   PE(pos,2i+1) = cos(pos / 10000²ⁱ⁄ᵈ)</code></dd></div>
+          <div><dt>Typical use</dt><dd>Preserving word order inside transformer models.</dd></div>
+        </dl>
+      </header>
+
+      <div class="article-layout">
+        <div class="article-content">
+          <section id="overview">
+            <p class="section-label">Overview</p>
+            <h2>What is Positional Encoding?</h2>
+            <p>Positional Encoding is a sequence representation technique. Adds a position-dependent signal so identical tokens at different places remain distinguishable. Its central idea is summarized by <span class="inline-math" role="math">PE(pos,2i) = sin(pos / 10000²ⁱ⁄ᵈ);   PE(pos,2i+1) = cos(pos / 10000²ⁱ⁄ᵈ)</span>.</p>
+            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+          </section>
+
+          <section id="how-it-works">
+            <p class="section-label">Process</p>
+            <h2>How Positional Encoding works</h2>
+            <ol class="process-list">
+              <li><span>1</span><div><h3>Input</h3><p>Token vectors and their positions in the sequence.</p></div></li>
+              <li><span>2</span><div><h3>Algorithm process</h3><p>Generate sinusoidal coordinates or rotate vector pairs by position.</p></div></li>
+              <li><span>3</span><div><h3>Output</h3><p>Representations that carry both token meaning and order.</p></div></li>
+            </ol>
+          </section>
+
+          <section id="formula">
+            <p class="section-label">Core concept</p>
+            <h2>Formula and intuition</h2>
+            <div class="formula-panel">
+              <div class="math-expression" role="math" aria-describedby="formula-notation">PE(pos,2i) = sin(pos / 10000²ⁱ⁄ᵈ);   PE(pos,2i+1) = cos(pos / 10000²ⁱ⁄ᵈ)</div>
+              <p class="formula-notation" id="formula-notation">pos is the token position, i indexes a sine–cosine pair, and d is the model dimension.</p>
+            </div>
+            <p>The notation captures the main operation or complexity statement behind Positional Encoding. Read it together with the symbol key above and the step-by-step process in this guide.</p>
+          </section>
+
+          <section id="applications">
+            <p class="section-label">Applications</p>
+            <h2>When to use Positional Encoding</h2>
+            <p>Preserving word order inside transformer models.</p>
+            <div class="note-card">
+              <strong>Learning tip</strong>
+              <p>Change one parameter at a time in the interactive lesson, replay the animation, and connect the visible change to the input, process, and output described above.</p>
+            </div>
+          </section>
+
+          <section id="python-implementation">
+            <p class="section-label">Implementation</p>
+            <h2>Positional Encoding in Python</h2>
+            <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
+            <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
+            <pre><code>import numpy as np
+
+length, dimensions = 8, 8
+position = np.arange(length)[:, None]
+frequency = 1 / (10000 ** (np.arange(0, dimensions, 2) / dimensions))
+encoding = np.zeros((length, dimensions))
+encoding[:, 0::2] = np.sin(position * frequency)
+encoding[:, 1::2] = np.cos(position * frequency)
+
+position_aware_tokens = token_embeddings + encoding</code></pre>
+          </section>
+
+          <section id="interactive-lesson" class="interactive-callout">
+            <div>
+              <p class="section-label">Learn by doing</p>
+              <h2>See Positional Encoding in motion</h2>
+              <p>Open the interactive lesson to adjust parameters, scrub through the process, replay the animation, and compare the explanation with the Python code.</p>
+            </div>
+            <a class="button primary" href="../../../#llm/positional-encoding">Launch visualization →</a>
+          </section>
+
+          <section id="related">
+            <p class="section-label">Continue learning</p>
+            <h2>Related llm algorithms guides</h2>
+            <ul class="related-grid"><li><a href="../../llm/byte-pair-encoding/"><strong>Byte Pair Encoding</strong><span>Builds a compact vocabulary by repeatedly merging frequent neighboring symbols.</span></a></li><li><a href="../../llm/causal-self-attention/"><strong>Causal Self-Attention</strong><span>Prevents each token from looking at future tokens during autoregressive generation.</span></a></li><li><a href="../../llm/multi-head-attention/"><strong>Multi-Head Attention</strong><span>Runs several attention projections in parallel so different relationships can be learned.</span></a></li></ul>
+          </section>
+
+          <nav class="article-pager" aria-label="Documentation pagination"><a class="pager-link pager-previous" href="../token-embeddings/"><span>← Previous</span><strong>Token Embeddings</strong></a><a class="pager-link pager-next" href="../scaled-dot-product-attention/"><span>Next →</span><strong>Scaled Dot-Product Attention</strong></a></nav>
+        </div>
+
+        <aside class="table-of-contents">
+          <strong>On this page</strong>
+          <nav aria-label="Table of contents">
+            <a href="#overview">Overview</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#formula">Formula and intuition</a>
+            <a href="#applications">When to use it</a>
+            <a href="#python-implementation">Python implementation</a>
+            <a href="#related">Related guides</a>
+          </nav>
+          <div class="updated">
+            <span>Published by <a href="../../../">Algorithms Visualized</a></span>
+            <span>Updated <time datetime="2026-07-24">2026-07-24</time></span>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Clear, visual explanations for machine learning, LLM, and sorting algorithms.</p>
+    <nav aria-label="Footer navigation"><a href="../../../">Interactive studio</a><a href="../../">All documentation</a><a href="../../../sitemap.xml">Sitemap</a></nav>
+  </footer>
+</body>
+</html>

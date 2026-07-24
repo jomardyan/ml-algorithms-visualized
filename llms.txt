@@ -15,6 +15,7 @@ License: MIT
 ## Important resources
 
 - [Interactive application](https://algorithms.lolisoft.eu/)
+- [Algorithm documentation](https://algorithms.lolisoft.eu/docs/): Crawlable guides for all 40 algorithms with explanations, formulas, applications, and Python examples.
 - [Source repository](https://github.com/jomardyan/ml-algorithms-visualized)
 - [Project documentation](https://github.com/jomardyan/ml-algorithms-visualized#readme)
 - [XML sitemap](https://algorithms.lolisoft.eu/sitemap.xml)

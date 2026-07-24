@@ -44,13 +44,25 @@ AUDIT = """<script>
   }
   algorithms.forEach((algorithm, index) => {
     load(index);
+    const expectedGuide = `docs/${algorithm.group}/${algorithmSlug(algorithm.name)}/`;
+    if (document.getElementById('documentationLink').getAttribute('href') !== expectedGuide) {
+      window.__smokeErrors.push(`Documentation link mismatch for ${algorithm.name}`);
+    }
+    const notation = MATH_NOTATION[algorithm.name];
+    if (
+      !notation ||
+      document.getElementById('algorithmFormula').textContent !== notation.expression ||
+      document.getElementById('algorithmNotation').textContent !== notation.explanation
+    ) {
+      window.__smokeErrors.push(`Mathematical notation mismatch for ${algorithm.name}`);
+    }
     setPhase(0);
     setPhase(.5);
     setPhase(1);
   });
   const controllerIds = [
     'animateButton', 'stepBackButton', 'replayButton', 'resetButton',
-    'stepForwardButton', 'timeline', 'speedSelect', 'viewCodeButton',
+    'stepForwardButton', 'timeline', 'speedSelect', 'viewCodeButton', 'documentationLink',
     'controls', 'previousButton', 'nextButton'
   ];
   const controlsInPanel = controllerIds.every(id =>
@@ -95,6 +107,10 @@ AUDIT = """<script>
   document.body.dataset.smokeControls = String(controlsInPanel);
   document.body.dataset.smokeCanvas = String(
     document.getElementById('visualCanvas').getBoundingClientRect().width > 0
+  );
+  document.body.dataset.smokeMath = String(
+    Object.keys(MATH_NOTATION).length === algorithms.length &&
+    document.getElementById('algorithmNotation').textContent.length > 0
   );
   } catch (error) {
     document.body.dataset.smokeFatal = String(error?.stack || error);
@@ -173,6 +189,7 @@ def run_viewport(edge: Path, port: int, width: int, height: int) -> None:
         "smoke-code": "true",
         "smoke-controls": "true",
         "smoke-canvas": "true",
+        "smoke-math": "true",
     }
     for name, value in expected.items():
         actual = attribute(dom, name)
@@ -223,6 +240,44 @@ def run_csp_page(edge: Path, port: int) -> None:
     )
 
 
+def run_documentation_pages(edge: Path, port: int) -> None:
+    cases = (
+        ("docs/", "Algorithm documentation", "CollectionPage"),
+        ("docs/ml/linear-regression/", "Linear Regression explained", "Article"),
+        ("docs/llm/causal-self-attention/", "Causal Self-Attention explained", "Article"),
+        ("docs/sorting/quick-sort/", "Quick Sort explained", "Article"),
+    )
+    with tempfile.TemporaryDirectory(prefix="algoviz-docs-") as profile:
+        for route, heading, schema_type in cases:
+            result = subprocess.run(
+                [
+                    str(edge),
+                    "--headless",
+                    "--disable-gpu",
+                    "--no-first-run",
+                    "--disable-extensions",
+                    f"--user-data-dir={profile}",
+                    "--window-size=1280,900",
+                    "--dump-dom",
+                    f"http://127.0.0.1:{port}/{route}",
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=30,
+            )
+            dom = result.stdout
+            if f"<h1>{heading}</h1>" not in dom:
+                raise AssertionError(f"Documentation page did not render: {route}")
+            if f'"@type": "{schema_type}"' not in dom:
+                raise AssertionError(f"Documentation structured data is missing {schema_type}: {route}")
+            if 'rel="canonical"' not in dom or 'name="description"' not in dom:
+                raise AssertionError(f"Documentation SEO metadata is incomplete: {route}")
+    print("PASS documentation hub and representative ML, LLM, and sorting guides")
+
+
 def main() -> None:
     edge = next((path for path in EDGE_CANDIDATES if path.exists()), None)
     if edge is None:
@@ -236,6 +291,7 @@ def main() -> None:
         run_viewport(edge, port, 1440, 1000)
         run_viewport(edge, port, 390, 844)
         run_csp_page(edge, port)
+        run_documentation_pages(edge, port)
     finally:
         server.shutdown()
         server.server_close()
