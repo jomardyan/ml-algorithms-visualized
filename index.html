@@ -12,6 +12,7 @@
   <meta name="twitter:card" content="summary">
   <title>Machine Learning Algorithms Visualized - Interactive Learning</title>
   <link rel="icon" type="image/svg+xml" href="assets/overview.svg">
+  <link rel="stylesheet" href="assets/prism/prism-tomorrow.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -104,7 +105,7 @@
     </main>
 
     <footer>
-      <p>Built with browser-native Canvas and JavaScript. No framework or external dependency is required.</p>
+      <p>Built with browser-native Canvas and JavaScript, plus Prism.js for Python code syntax highlighting.</p>
       <div class="footer-nav">
         <button class="secondary" id="previousButton" type="button" aria-label="Previous algorithm (Arrow Left or Arrow Up)" tabindex="0">Previous</button>
         <button class="primary" id="nextButton" type="button" aria-label="Next algorithm (Arrow Right or Arrow Down)" tabindex="0">Next algorithm</button>
@@ -112,6 +113,19 @@
     </footer>
   </div>
 
+  <dialog class="code-dialog" id="codeDialog" aria-labelledby="codeDialogTitle">
+    <div class="code-dialog-header">
+      <h3 id="codeDialogTitle"></h3>
+      <div class="code-dialog-actions">
+        <button type="button" class="secondary" id="codeDialogCopy" aria-label="Copy code to clipboard">Copy</button>
+        <button type="button" class="secondary" id="codeDialogClose" aria-label="Close code viewer">Close</button>
+      </div>
+    </div>
+    <pre class="code-block"><code id="codeDialogBody" class="language-python"></code></pre>
+  </dialog>
+
+  <script src="assets/prism/prism-core.min.js" data-manual></script>
+  <script src="assets/prism/prism-python.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -193,10 +193,16 @@ h1 {
   padding-bottom: 4px;
 }
 
-.nav-button {
+.nav-button-wrap {
+  position: relative;
   flex: 1 1 110px;
   min-width: 110px;
   max-width: 160px;
+}
+
+.nav-button {
+  width: 100%;
+  height: 100%;
   padding: 13px 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -214,6 +220,10 @@ h1 {
   box-shadow: 0 0 0 1px rgba(98, 214, 197, 0.3), 0 4px 12px rgba(98, 214, 197, 0.15);
 }
 
+.nav-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
 .nav-button:focus,
 .nav-button:focus-visible {
   outline: 2px solid var(--accent);
@@ -224,6 +234,22 @@ h1 {
   border-color: rgba(98, 214, 197, 0.65);
   background: rgba(98, 214, 197, 0.11);
   color: var(--text);
+  box-shadow: 0 0 0 1px rgba(98, 214, 197, 0.25), 0 0 24px rgba(98, 214, 197, 0.18);
+}
+
+.nav-code-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 2px 6px;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
+.nav-code-btn:hover {
+  opacity: 1;
 }
 
 .nav-button span {
@@ -279,6 +305,7 @@ h1 {
   padding: 11px 16px;
   border-radius: 12px;
   font-weight: 800;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 160ms ease;
 }
 
 .primary {
@@ -286,10 +313,24 @@ h1 {
   color: #06131b;
 }
 
+.primary:hover {
+  box-shadow: 0 0 20px rgba(98, 214, 197, 0.35);
+}
+
 .secondary {
   border: 1px solid var(--line);
   background: var(--surface-2);
   color: var(--text);
+}
+
+.secondary:hover {
+  border-color: rgba(98, 214, 197, 0.5);
+  background: var(--surface-3);
+}
+
+.primary:active,
+.secondary:active {
+  transform: scale(0.96);
 }
 
 .canvas-wrap {
@@ -336,6 +377,13 @@ canvas {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface-2);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.control:hover,
+.control:focus-within {
+  border-color: rgba(98, 214, 197, 0.4);
+  background: var(--surface-3);
 }
 
 .control-row {
@@ -458,7 +506,7 @@ input[type="range"] {
 .learning-map li {
   counter-increment: learning;
   display: grid;
-  grid-template-columns: 32px 1fr;
+  grid-template-columns: 32px 1fr auto;
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
@@ -466,6 +514,29 @@ input[type="range"] {
   border-radius: 12px;
   color: var(--muted);
   background: var(--surface-2);
+  transition: all 160ms ease;
+}
+
+.code-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-3);
+  color: var(--accent-2);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  transition: all 160ms ease;
+}
+
+.code-btn:hover {
+  border-color: rgba(122, 162, 255, 0.6);
+  background: rgba(122, 162, 255, 0.14);
+  color: var(--text);
+}
+
+.code-btn:active {
+  transform: scale(0.94);
 }
 
 .learning-map li::before {
@@ -490,6 +561,7 @@ input[type="range"] {
   border-color: rgba(98, 214, 197, 0.65);
   background: rgba(98, 214, 197, 0.11);
   color: var(--text);
+  box-shadow: 0 0 0 1px rgba(98, 214, 197, 0.25), 0 0 24px rgba(98, 214, 197, 0.18);
 }
 
 .learning-map li.active::before {
@@ -514,6 +586,74 @@ footer {
 
 footer p {
   margin-bottom: 0;
+}
+
+.code-dialog {
+  width: min(640px, calc(100% - 40px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  animation: dialogIn 220ms ease;
+}
+
+.code-dialog::backdrop {
+  background: rgba(4, 10, 18, 0.72);
+  animation: backdropIn 220ms ease;
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.code-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.code-dialog-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.code-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.code-block {
+  margin: 0;
+  padding: 20px 22px;
+  max-height: 60vh;
+  overflow: auto;
+  background: rgba(7, 17, 31, 0.6);
+}
+
+.code-block code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  white-space: pre;
 }
 
 @media (max-width: 1050px) {
