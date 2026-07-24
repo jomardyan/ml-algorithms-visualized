@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#07121c">
-  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-RwUwT67OQqqZffXu+AkXi6uhx2rOEx1rWRIQ3n6yLUw=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
-  <title>Logistic Regression Explained | AlgoViz</title>
-  <meta name="description" content="Learn Logistic Regression: Maps a weighted feature score to a class probability. Explore how it works, its formula, applications, and Python implementation.">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-4k9/sEhnBEvsaNuEj9mxUgSJxjgvpfgRa5KUOuyO58w=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>Logistic Regression Tutorial &amp; Python Guide | AlgoViz</title>
+  <meta name="description" content="Learn Logistic Regression with a step-by-step tutorial, clear formula, from-scratch Python, and a practical scikit-learn example, including evaluation and…">
   <meta name="author" content="Algorithms Visualized">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/ml/logistic-regression/">
   <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/ml/logistic-regression/">
   <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/ml/logistic-regression/">
-  <meta property="og:title" content="Logistic Regression Explained | AlgoViz">
-  <meta property="og:description" content="Learn Logistic Regression: Maps a weighted feature score to a class probability. Explore how it works, its formula, applications, and Python implementation.">
+  <meta property="og:title" content="Logistic Regression Tutorial &amp; Python Guide | AlgoViz">
+  <meta property="og:description" content="Learn Logistic Regression with a step-by-step tutorial, clear formula, from-scratch Python, and a practical scikit-learn example, including evaluation and…">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Algorithms Visualized">
   <meta property="og:locale" content="en_US">
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Logistic Regression Explained | AlgoViz">
-  <meta name="twitter:description" content="Learn Logistic Regression: Maps a weighted feature score to a class probability. Explore how it works, its formula, applications, and Python implementation.">
+  <meta name="twitter:title" content="Logistic Regression Tutorial &amp; Python Guide | AlgoViz">
+  <meta name="twitter:description" content="Learn Logistic Regression with a step-by-step tutorial, clear formula, from-scratch Python, and a practical scikit-learn example, including evaluation and…">
   <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../docs.css">
@@ -39,7 +39,7 @@
       "additionalType": "https://schema.org/TechArticle",
       "@id": "https://algorithms.lolisoft.eu/docs/ml/logistic-regression/#article",
       "headline": "Logistic Regression explained",
-      "description": "Learn Logistic Regression: Maps a weighted feature score to a class probability. Explore how it works, its formula, applications, and Python implementation.",
+      "description": "Learn Logistic Regression with a step-by-step tutorial, clear formula, from-scratch Python, and a practical scikit-learn example, including evaluation and…",
       "url": "https://algorithms.lolisoft.eu/docs/ml/logistic-regression/",
       "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/ml/logistic-regression/",
       "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
@@ -52,6 +52,8 @@
         "Supervised learning",
         "Logistic Regression algorithm",
         "Logistic Regression Python",
+        "Logistic Regression tutorial",
+        "scikit-learn",
         "Machine Learning"
       ],
       "author": {
@@ -74,7 +76,13 @@
       },
       "educationalLevel": "Beginner to intermediate",
       "learningResourceType": "Algorithm documentation",
-      "genre": "Technical documentation"
+      "genre": "Technical documentation",
+      "mentions": {
+        "@type": "SoftwareApplication",
+        "name": "scikit-learn",
+        "applicationCategory": "DeveloperApplication",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -135,16 +143,17 @@
     <article>
       <header class="article-hero">
         <div class="article-kicker"><span></span>Machine Learning · 2 of 20</div>
-        <h1>Logistic Regression explained</h1>
-        <p class="article-lead">Maps a weighted feature score to a class probability.</p>
+        <h1>Logistic Regression tutorial</h1>
+        <p class="article-lead">Maps a weighted feature score to a class probability. Learn the concept, implement it from scratch, and apply it with scikit-learn.</p>
         <div class="hero-actions">
           <a class="button primary" href="../../../#ml/logistic-regression">Explore the interactive visualization <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+          <a class="button secondary" href="#library-tutorial">Open practical tutorial</a>
         </div>
         <dl class="quick-facts">
           <div><dt>Category</dt><dd>Supervised learning</dd></div>
           <div><dt>Core idea</dt><dd><code>P(y = 1 | x) = σ(z),   z = wᵀx + b</code></dd></div>
           <div><dt>Typical use</dt><dd>Default risk, churn, fraud, and conversion.</dd></div>
+          <div><dt>Practical tool</dt><dd>scikit-learn</dd></div>
         </dl>
       </header>
 
@@ -154,16 +163,39 @@
             <p class="section-label">Overview</p>
             <h2>What is Logistic Regression?</h2>
             <p>Logistic Regression is a supervised learning technique. Maps a weighted feature score to a class probability. Its central idea is summarized by <span class="inline-math" role="math">P(y = 1 | x) = σ(z),   z = wᵀx + b</span>.</p>
-            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+            <p>This guide connects theory to practice. You will trace the input, intermediate process, and output; decode the notation; run a dependency-light implementation; then repeat the workflow with scikit-learn and evaluate the result.</p>
+            <div class="learning-objectives">
+              <h3>By the end of this tutorial, you will be able to</h3>
+              <ul>
+                <li>Explain when Logistic Regression is appropriate and what assumptions it makes.</li>
+                <li>Read its mathematical notation or complexity statement without guessing what the symbols mean.</li>
+                <li>Follow and modify a from-scratch Python implementation.</li>
+                <li>Build a practical workflow with scikit-learn and choose useful evaluation checks.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="prerequisites">
+            <p class="section-label">Preparation</p>
+            <h2>Prerequisites and tools</h2>
+            <p>You do not need an advanced software stack. Start with a recent Python environment and the fundamentals below, then install only the packages used by the practical example.</p>
+            <ul class="bullet-list"><li>Comfort with Python functions, NumPy arrays, and basic descriptive statistics.</li><li>A clear distinction between training data, validation data, and untouched test data.</li><li>Familiarity with features, targets, preprocessing, and task-appropriate evaluation metrics.</li></ul>
+            <div class="tool-summary">
+              <div><span>Language</span><strong>Python 3</strong></div>
+              <div><span>Primary library</span><strong>scikit-learn</strong></div>
+              <div><span>Learning mode</span><strong>From scratch + library</strong></div>
+            </div>
           </section>
 
           <section id="how-it-works">
             <p class="section-label">Process</p>
             <h2>How Logistic Regression works</h2>
-            <ol class="process-list">
+            <ol class="process-list process-list-detailed">
               <li><span>1</span><div><h3>Input</h3><p>Numeric features and binary labels.</p></div></li>
-              <li><span>2</span><div><h3>Algorithm process</h3><p>Fit weights that maximize class likelihood.</p></div></li>
-              <li><span>3</span><div><h3>Output</h3><p>A probability and a threshold-based class.</p></div></li>
+              <li><span>2</span><div><h3>Prepare and configure</h3><p>Check shapes, value ranges, ordering assumptions, missing values, and the parameters that control the algorithm’s behavior.</p></div></li>
+              <li><span>3</span><div><h3>Algorithm process</h3><p>Fit weights that maximize class likelihood.</p></div></li>
+              <li><span>4</span><div><h3>Output</h3><p>A probability and a threshold-based class.</p></div></li>
+              <li><span>5</span><div><h3>Validate</h3><p>Use ROC AUC or precision-recall AUC for ranking quality and inspect calibration when probabilities drive decisions.</p></div></li>
             </ol>
           </section>
 
@@ -189,7 +221,7 @@
 
           <section id="python-implementation">
             <p class="section-label">Implementation</p>
-            <h2>Logistic Regression in Python</h2>
+            <h2>Logistic Regression from scratch in Python</h2>
             <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
             <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
             <pre><code>import numpy as np
@@ -210,6 +242,93 @@ for _ in range(500):
     b -= lr * np.mean(p - y)
 
 predictions = (1 / (1 + np.exp(-(X @ w + b))) &gt; 0.5).astype(int)  # threshold at 0.5</code></pre>
+            <div class="code-note">
+              <strong>How to use this example</strong>
+              <p>Run it once unchanged, inspect the output, and then alter one input or parameter. The compact implementation is designed for learning; use the tested library workflow below for real projects.</p>
+            </div>
+          </section>
+
+          <section id="library-tutorial">
+            <p class="section-label">Practical tutorial</p>
+            <h2>Build Logistic Regression with scikit-learn</h2>
+            <p>A scaling pipeline plus LogisticRegression is a strong, interpretable baseline for binary classification.</p>
+            <div class="tutorial-panel">
+              <div>
+                <span class="tutorial-eyebrow">Recommended environment</span>
+                <h3>JupyterLab, Google Colab, or VS Code</h3>
+                <p>Create an isolated virtual environment for a local project, or paste the cells into a hosted notebook. Pin package versions before deploying a reproducible application.</p>
+              </div>
+              <div class="install-command">
+                <span>Install the required package</span>
+                <code>python -m pip install numpy scikit-learn</code>
+              </div>
+            </div>
+            <ol class="tutorial-steps">
+              <li><strong>Prepare the data.</strong><span>Numeric features and binary labels. Validate its shape, type, range, and ordering before training or execution.</span></li>
+              <li><strong>Configure the algorithm.</strong><span>Begin with explicit, conservative parameters and a fixed random seed whenever the library supports one.</span></li>
+              <li><strong>Fit or execute.</strong><span>Fit weights that maximize class likelihood.</span></li>
+              <li><strong>Inspect the result.</strong><span>A probability and a threshold-based class. Then apply the evaluation checks in the next section.</span></li>
+            </ol>
+            <div class="code-heading"><span>Python</span><span>scikit-learn workflow</span></div>
+            <pre><code>import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, roc_auc_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = make_classification(
+    n_samples=600, n_features=8, n_informative=5, random_state=7
+)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, stratify=y, random_state=42
+)
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+model.fit(X_train, y_train)
+probability = model.predict_proba(X_test)[:, 1]
+prediction = (probability &gt;= 0.5).astype(int)
+print(&quot;accuracy:&quot;, accuracy_score(y_test, prediction))
+print(&quot;ROC AUC:&quot;, roc_auc_score(y_test, probability))</code></pre>
+            <p class="official-reference">API details and version-specific options: <a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html" rel="noopener noreferrer">official scikit-learn reference →</a></p>
+          </section>
+
+          <section id="evaluation">
+            <p class="section-label">Evaluation</p>
+            <h2>How to evaluate the result</h2>
+            <p>A successful run is not enough. Evaluate the output against the intended use, compare it with a simple baseline, and preserve a genuinely unseen test case whenever the task involves learned parameters.</p>
+            <ul class="insight-list evaluation-list"><li>Use ROC AUC or precision-recall AUC for ranking quality and inspect calibration when probabilities drive decisions.</li><li>Choose the classification threshold from business costs rather than assuming 0.5 is always optimal.</li></ul>
+            <div class="note-card">
+              <strong>Reproducibility check</strong>
+              <p>Record the data version, package versions, parameters, random seeds, and evaluation procedure. Re-run the same workflow before publishing a benchmark or deploying a model.</p>
+            </div>
+          </section>
+
+          <section id="pitfalls">
+            <p class="section-label">Common mistakes</p>
+            <h2>Pitfalls and how to avoid them</h2>
+            <p>These failure modes are common in tutorials and production systems. Treat them as review questions, not just after-the-fact debugging advice.</p>
+            <ul class="insight-list pitfall-list"><li>Scale features when regularization is active so coefficients receive comparable penalties.</li><li>Accuracy can hide poor performance on an imbalanced minority class.</li><li>Strong nonlinear relationships require feature engineering or a more flexible model.</li></ul>
+          </section>
+
+          <section id="production-checklist">
+            <p class="section-label">Project checklist</p>
+            <h2>Before using Logistic Regression in a project</h2>
+            <ul class="checklist"><li><span aria-hidden="true">✓</span>Define the prediction or discovery objective before selecting the algorithm.</li><li><span aria-hidden="true">✓</span>Split data before fitting preprocessing and tune only inside cross-validation.</li><li><span aria-hidden="true">✓</span>Record data versions, random seeds, features, hyperparameters, and evaluation metrics.</li><li><span aria-hidden="true">✓</span>Compare against a simple baseline and inspect errors by meaningful subgroups.</li><li><span aria-hidden="true">✓</span>Monitor input drift and real-world performance after deployment.</li></ul>
+          </section>
+
+          <section id="references">
+            <p class="section-label">Further reading</p>
+            <h2>Official documentation and next steps</h2>
+            <div class="reference-card">
+              <div>
+                <span>Primary software reference</span>
+                <strong>scikit-learn</strong>
+                <p>Use the official documentation to confirm supported parameters, current defaults, input requirements, and version changes.</p>
+              </div>
+              <a class="button secondary" href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html" rel="noopener noreferrer">Read official documentation →</a>
+            </div>
+            <p>This guide is an educational introduction, not a substitute for domain validation. For consequential applications, review the source documentation, test against representative data, and involve a subject-matter expert.</p>
           </section>
 
           <section id="interactive-lesson" class="interactive-callout">
@@ -234,10 +353,16 @@ predictions = (1 / (1 + np.exp(-(X @ w + b))) &gt; 0.5).astype(int)  # threshold
           <strong>On this page</strong>
           <nav aria-label="Table of contents">
             <a href="#overview">Overview</a>
+            <a href="#prerequisites">Prerequisites</a>
             <a href="#how-it-works">How it works</a>
             <a href="#formula">Formula and intuition</a>
             <a href="#applications">When to use it</a>
-            <a href="#python-implementation">Python implementation</a>
+            <a href="#python-implementation">From-scratch Python</a>
+            <a href="#library-tutorial">scikit-learn tutorial</a>
+            <a href="#evaluation">Evaluation</a>
+            <a href="#pitfalls">Pitfalls</a>
+            <a href="#production-checklist">Project checklist</a>
+            <a href="#references">Official reference</a>
             <a href="#related">Related guides</a>
           </nav>
           <div class="updated">

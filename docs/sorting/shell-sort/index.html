@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#07121c">
-  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-Tq7n2e1vADvUlVkeJuYX4u8/vZHyfeMXhHnH55N/H/4=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
-  <title>Shell Sort Explained | AlgoViz</title>
-  <meta name="description" content="Learn Shell Sort: Runs insertion sort across shrinking gaps before the final adjacent pass. Explore how it works, its formula, applications, and Python…">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-2anCObBLfPZRU0XGlBG4mNDyU6SrYP824tUO1dmnYxc=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>Shell Sort Tutorial &amp; Python Guide | AlgoViz</title>
+  <meta name="description" content="Learn Shell Sort with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Python standard library example, including evaluation and…">
   <meta name="author" content="Algorithms Visualized">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/sorting/shell-sort/">
   <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/sorting/shell-sort/">
   <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/sorting/shell-sort/">
-  <meta property="og:title" content="Shell Sort Explained | AlgoViz">
-  <meta property="og:description" content="Learn Shell Sort: Runs insertion sort across shrinking gaps before the final adjacent pass. Explore how it works, its formula, applications, and Python…">
+  <meta property="og:title" content="Shell Sort Tutorial &amp; Python Guide | AlgoViz">
+  <meta property="og:description" content="Learn Shell Sort with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Python standard library example, including evaluation and…">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Algorithms Visualized">
   <meta property="og:locale" content="en_US">
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shell Sort Explained | AlgoViz">
-  <meta name="twitter:description" content="Learn Shell Sort: Runs insertion sort across shrinking gaps before the final adjacent pass. Explore how it works, its formula, applications, and Python…">
+  <meta name="twitter:title" content="Shell Sort Tutorial &amp; Python Guide | AlgoViz">
+  <meta name="twitter:description" content="Learn Shell Sort with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Python standard library example, including evaluation and…">
   <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../docs.css">
@@ -39,7 +39,7 @@
       "additionalType": "https://schema.org/TechArticle",
       "@id": "https://algorithms.lolisoft.eu/docs/sorting/shell-sort/#article",
       "headline": "Shell Sort explained",
-      "description": "Learn Shell Sort: Runs insertion sort across shrinking gaps before the final adjacent pass. Explore how it works, its formula, applications, and Python…",
+      "description": "Learn Shell Sort with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Python standard library example, including evaluation and…",
       "url": "https://algorithms.lolisoft.eu/docs/sorting/shell-sort/",
       "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/sorting/shell-sort/",
       "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
@@ -52,6 +52,8 @@
         "Insertion sort",
         "Shell Sort algorithm",
         "Shell Sort Python",
+        "Shell Sort tutorial",
+        "Python standard library",
         "Sorting Algorithms"
       ],
       "author": {
@@ -74,7 +76,13 @@
       },
       "educationalLevel": "Beginner to intermediate",
       "learningResourceType": "Algorithm documentation",
-      "genre": "Technical documentation"
+      "genre": "Technical documentation",
+      "mentions": {
+        "@type": "SoftwareApplication",
+        "name": "Python standard library",
+        "applicationCategory": "DeveloperApplication",
+        "url": "https://docs.python.org/3/howto/sorting.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -135,16 +143,17 @@
     <article>
       <header class="article-hero">
         <div class="article-kicker"><span></span>Sorting Algorithms · 7 of 10</div>
-        <h1>Shell Sort explained</h1>
-        <p class="article-lead">Runs insertion sort across shrinking gaps before the final adjacent pass.</p>
+        <h1>Shell Sort tutorial</h1>
+        <p class="article-lead">Runs insertion sort across shrinking gaps before the final adjacent pass. Learn the concept, implement it from scratch, and apply it with Python standard library.</p>
         <div class="hero-actions">
           <a class="button primary" href="../../../#sorting/shell-sort">Explore the interactive visualization <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+          <a class="button secondary" href="#library-tutorial">Open practical tutorial</a>
         </div>
         <dl class="quick-facts">
           <div><dt>Category</dt><dd>Insertion sort</dd></div>
           <div><dt>Core idea</dt><dd><code>With halving gaps: Θ(n²) worst · Space: Θ(1)</code></dd></div>
           <div><dt>Typical use</dt><dd>Compact in-place sorting for medium-sized arrays.</dd></div>
+          <div><dt>Practical tool</dt><dd>Python standard library</dd></div>
         </dl>
       </header>
 
@@ -154,16 +163,39 @@
             <p class="section-label">Overview</p>
             <h2>What is Shell Sort?</h2>
             <p>Shell Sort is a insertion sort technique. Runs insertion sort across shrinking gaps before the final adjacent pass. Its central idea is summarized by <span class="inline-math" role="math">With halving gaps: Θ(n²) worst · Space: Θ(1)</span>.</p>
-            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+            <p>This guide connects theory to practice. You will trace the input, intermediate process, and output; decode the notation; run a dependency-light implementation; then repeat the workflow with Python standard library and evaluate the result.</p>
+            <div class="learning-objectives">
+              <h3>By the end of this tutorial, you will be able to</h3>
+              <ul>
+                <li>Explain when Shell Sort is appropriate and what assumptions it makes.</li>
+                <li>Read its mathematical notation or complexity statement without guessing what the symbols mean.</li>
+                <li>Follow and modify a from-scratch Python implementation.</li>
+                <li>Build a practical workflow with Python standard library and choose useful evaluation checks.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="prerequisites">
+            <p class="section-label">Preparation</p>
+            <h2>Prerequisites and tools</h2>
+            <p>You do not need an advanced software stack. Start with a recent Python environment and the fundamentals below, then install only the packages used by the practical example.</p>
+            <ul class="bullet-list"><li>Comfort with Python lists, loops, functions, comparisons, and index manipulation.</li><li>An understanding of input size n, time complexity, auxiliary space, and algorithm stability.</li><li>The educational function from this page when running the benchmark tutorial.</li></ul>
+            <div class="tool-summary">
+              <div><span>Language</span><strong>Python 3</strong></div>
+              <div><span>Primary library</span><strong>Python standard library</strong></div>
+              <div><span>Learning mode</span><strong>From scratch + library</strong></div>
+            </div>
           </section>
 
           <section id="how-it-works">
             <p class="section-label">Process</p>
             <h2>How Shell Sort works</h2>
-            <ol class="process-list">
+            <ol class="process-list process-list-detailed">
               <li><span>1</span><div><h3>Input</h3><p>An unordered array of comparable values.</p></div></li>
-              <li><span>2</span><div><h3>Algorithm process</h3><p>Move far-apart values first, halve the gap, and finish with gap one.</p></div></li>
-              <li><span>3</span><div><h3>Output</h3><p>The same values arranged from smallest to largest.</p></div></li>
+              <li><span>2</span><div><h3>Prepare and configure</h3><p>Check shapes, value ranges, ordering assumptions, missing values, and the parameters that control the algorithm’s behavior.</p></div></li>
+              <li><span>3</span><div><h3>Algorithm process</h3><p>Move far-apart values first, halve the gap, and finish with gap one.</p></div></li>
+              <li><span>4</span><div><h3>Output</h3><p>The same values arranged from smallest to largest.</p></div></li>
+              <li><span>5</span><div><h3>Validate</h3><p>Compare several gap sequences on the same input distributions.</p></div></li>
             </ol>
           </section>
 
@@ -189,7 +221,7 @@
 
           <section id="python-implementation">
             <p class="section-label">Implementation</p>
-            <h2>Shell Sort in Python</h2>
+            <h2>Shell Sort from scratch in Python</h2>
             <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
             <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
             <pre><code>def shell_sort(values):
@@ -204,6 +236,87 @@
             a[j] = current
         gap //= 2
     return a</code></pre>
+            <div class="code-note">
+              <strong>How to use this example</strong>
+              <p>Run it once unchanged, inspect the output, and then alter one input or parameter. The compact implementation is designed for learning; use the tested library workflow below for real projects.</p>
+            </div>
+          </section>
+
+          <section id="library-tutorial">
+            <p class="section-label">Practical tutorial</p>
+            <h2>Build Shell Sort with Python standard library</h2>
+            <p>Use the educational implementation above to study this algorithm, then compare it with Python’s production-grade stable sorted() baseline.</p>
+            <div class="tutorial-panel">
+              <div>
+                <span class="tutorial-eyebrow">Recommended environment</span>
+                <h3>JupyterLab, Google Colab, or VS Code</h3>
+                <p>Create an isolated virtual environment for a local project, or paste the cells into a hosted notebook. Pin package versions before deploying a reproducible application.</p>
+              </div>
+              <div class="install-command">
+                <span>Verify your Python installation</span>
+                <code>python --version</code>
+              </div>
+            </div>
+            <ol class="tutorial-steps">
+              <li><strong>Prepare the data.</strong><span>An unordered array of comparable values. Validate its shape, type, range, and ordering before training or execution.</span></li>
+              <li><strong>Configure the algorithm.</strong><span>Begin with explicit, conservative parameters and a fixed random seed whenever the library supports one.</span></li>
+              <li><strong>Fit or execute.</strong><span>Move far-apart values first, halve the gap, and finish with gap one.</span></li>
+              <li><strong>Inspect the result.</strong><span>The same values arranged from smallest to largest. Then apply the evaluation checks in the next section.</span></li>
+            </ol>
+            <div class="code-heading"><span>Python</span><span>Python standard library workflow</span></div>
+            <pre><code>from random import Random
+from timeit import timeit
+
+rng = Random(7)
+values = [rng.randrange(10_000) for _ in range(250)]
+expected = sorted(values)
+result = shell_sort(values)
+assert result == expected
+assert values != expected  # the educational function leaves its input unchanged
+
+elapsed = timeit(lambda: shell_sort(values), number=100)
+baseline = timeit(lambda: sorted(values), number=100)
+print(&quot;educational implementation:&quot;, elapsed)
+print(&quot;Python sorted baseline:&quot;, baseline)</code></pre>
+            <p class="official-reference">API details and version-specific options: <a href="https://docs.python.org/3/howto/sorting.html" rel="noopener noreferrer">official Python standard library reference →</a></p>
+          </section>
+
+          <section id="evaluation">
+            <p class="section-label">Evaluation</p>
+            <h2>How to evaluate the result</h2>
+            <p>A successful run is not enough. Evaluate the output against the intended use, compare it with a simple baseline, and preserve a genuinely unseen test case whenever the task involves learned parameters.</p>
+            <ul class="insight-list evaluation-list"><li>Compare several gap sequences on the same input distributions.</li><li>Validate empty, one-item, duplicate-heavy, ordered, reversed, and random inputs against sorted().</li></ul>
+            <div class="note-card">
+              <strong>Reproducibility check</strong>
+              <p>Record the data version, package versions, parameters, random seeds, and evaluation procedure. Re-run the same workflow before publishing a benchmark or deploying a model.</p>
+            </div>
+          </section>
+
+          <section id="pitfalls">
+            <p class="section-label">Common mistakes</p>
+            <h2>Pitfalls and how to avoid them</h2>
+            <p>These failure modes are common in tutorials and production systems. Treat them as review questions, not just after-the-fact debugging advice.</p>
+            <ul class="insight-list pitfall-list"><li>Performance guarantees depend on the selected gaps.</li><li>Microbenchmarks require repeated runs and representative input distributions.</li><li>Prefer sorted() or list.sort() in production unless this specific algorithm is a deliberate requirement.</li></ul>
+          </section>
+
+          <section id="production-checklist">
+            <p class="section-label">Project checklist</p>
+            <h2>Before using Shell Sort in a project</h2>
+            <ul class="checklist"><li><span aria-hidden="true">✓</span>State the supported value types, ordering rule, stability requirement, and mutation behavior.</li><li><span aria-hidden="true">✓</span>Test empty, singleton, duplicate-heavy, sorted, reversed, and randomized inputs.</li><li><span aria-hidden="true">✓</span>Measure comparisons, writes, auxiliary memory, and elapsed time on relevant distributions.</li><li><span aria-hidden="true">✓</span>Validate every result against Python’s trusted sorted() baseline.</li><li><span aria-hidden="true">✓</span>Prefer the standard library in production unless a specialized algorithm is required.</li></ul>
+          </section>
+
+          <section id="references">
+            <p class="section-label">Further reading</p>
+            <h2>Official documentation and next steps</h2>
+            <div class="reference-card">
+              <div>
+                <span>Primary software reference</span>
+                <strong>Python standard library</strong>
+                <p>Use the official documentation to confirm supported parameters, current defaults, input requirements, and version changes.</p>
+              </div>
+              <a class="button secondary" href="https://docs.python.org/3/howto/sorting.html" rel="noopener noreferrer">Read official documentation →</a>
+            </div>
+            <p>This guide is an educational introduction, not a substitute for domain validation. For consequential applications, review the source documentation, test against representative data, and involve a subject-matter expert.</p>
           </section>
 
           <section id="interactive-lesson" class="interactive-callout">
@@ -228,10 +341,16 @@
           <strong>On this page</strong>
           <nav aria-label="Table of contents">
             <a href="#overview">Overview</a>
+            <a href="#prerequisites">Prerequisites</a>
             <a href="#how-it-works">How it works</a>
             <a href="#formula">Formula and intuition</a>
             <a href="#applications">When to use it</a>
-            <a href="#python-implementation">Python implementation</a>
+            <a href="#python-implementation">From-scratch Python</a>
+            <a href="#library-tutorial">Python standard library tutorial</a>
+            <a href="#evaluation">Evaluation</a>
+            <a href="#pitfalls">Pitfalls</a>
+            <a href="#production-checklist">Project checklist</a>
+            <a href="#references">Official reference</a>
             <a href="#related">Related guides</a>
           </nav>
           <div class="updated">

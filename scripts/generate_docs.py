@@ -11,6 +11,11 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+try:
+    from .tutorial_content import PRACTICAL_TUTORIALS
+except ImportError:
+    from tutorial_content import PRACTICAL_TUTORIALS
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS_ROOT = ROOT / "docs"
@@ -31,6 +36,48 @@ GROUPS = {
         "label": "Sorting Algorithms",
         "description": "Comparison, divide-and-conquer, heap, insertion, and distribution-based sorting strategies.",
     },
+}
+
+GROUP_PREREQUISITES = {
+    "ml": [
+        "Comfort with Python functions, NumPy arrays, and basic descriptive statistics.",
+        "A clear distinction between training data, validation data, and untouched test data.",
+        "Familiarity with features, targets, preprocessing, and task-appropriate evaluation metrics.",
+    ],
+    "llm": [
+        "Comfort with Python, tensor shapes, matrix multiplication, and probability distributions.",
+        "A working understanding of token sequences, embeddings, batches, and attention masks.",
+        "Enough memory to run the small tensor example; pretrained-model tutorials may also download model weights.",
+    ],
+    "sorting": [
+        "Comfort with Python lists, loops, functions, comparisons, and index manipulation.",
+        "An understanding of input size n, time complexity, auxiliary space, and algorithm stability.",
+        "The educational function from this page when running the benchmark tutorial.",
+    ],
+}
+
+GROUP_CHECKLISTS = {
+    "ml": [
+        "Define the prediction or discovery objective before selecting the algorithm.",
+        "Split data before fitting preprocessing and tune only inside cross-validation.",
+        "Record data versions, random seeds, features, hyperparameters, and evaluation metrics.",
+        "Compare against a simple baseline and inspect errors by meaningful subgroups.",
+        "Monitor input drift and real-world performance after deployment.",
+    ],
+    "llm": [
+        "Write down every tensor shape and mask convention before composing layers.",
+        "Test a tiny deterministic case against a simple reference implementation.",
+        "Separate training behavior from autoregressive inference and disable dropout for evaluation.",
+        "Measure quality, latency, peak memory, and sequence-length scaling together.",
+        "Pin model, tokenizer, framework, and generation-configuration versions.",
+    ],
+    "sorting": [
+        "State the supported value types, ordering rule, stability requirement, and mutation behavior.",
+        "Test empty, singleton, duplicate-heavy, sorted, reversed, and randomized inputs.",
+        "Measure comparisons, writes, auxiliary memory, and elapsed time on relevant distributions.",
+        "Validate every result against Python’s trusted sorted() baseline.",
+        "Prefer the standard library in production unless a specialized algorithm is required.",
+    ],
 }
 
 
@@ -216,6 +263,10 @@ def parse_algorithms() -> list[Algorithm]:
         missing = sorted(record_names - set(notation))
         extra = sorted(set(notation) - record_names)
         raise ValueError(f"Mathematical notation is out of sync; missing={missing}, extra={extra}")
+    if set(PRACTICAL_TUTORIALS) != record_names:
+        missing = sorted(record_names - set(PRACTICAL_TUTORIALS))
+        extra = sorted(set(PRACTICAL_TUTORIALS) - record_names)
+        raise ValueError(f"Practical tutorials are out of sync; missing={missing}, extra={extra}")
     for record in records:
         record["formula"] = notation[record["name"]]["expression"]
         record["notation"] = notation[record["name"]]["explanation"]
@@ -237,11 +288,17 @@ def parse_algorithms() -> list[Algorithm]:
     return algorithms
 
 
-def short_description(algorithm: Algorithm) -> str:
-    value = (
-        f"Learn {algorithm.name}: {algorithm.summary} "
-        "Explore how it works, its formula, applications, and Python implementation."
-    )
+def short_description(algorithm: Algorithm, library: str | None = None) -> str:
+    if library:
+        value = (
+            f"Learn {algorithm.name} with a step-by-step tutorial, clear formula, "
+            f"from-scratch Python, and a practical {library} example, including evaluation and common pitfalls."
+        )
+    else:
+        value = (
+            f"Learn {algorithm.name}: {algorithm.summary} "
+            "Explore how it works, its formula, applications, and Python implementation."
+        )
     if len(value) <= 160:
         return value
     shortened = value[:157].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
@@ -323,6 +380,12 @@ def algorithm_page(
     last_modified: str,
 ) -> tuple[str, str]:
     group = GROUPS[algorithm.group]
+    tutorial = PRACTICAL_TUTORIALS[algorithm.name]
+    install_label = (
+        "Install the required package"
+        if tutorial["install"].startswith("python -m pip install ")
+        else "Verify your Python installation"
+    )
     canonical = f"{public_url}docs/{algorithm.group}/{algorithm.slug}/"
     interactive = f"../../../#{algorithm.group}/{algorithm.slug}"
     same_group = [item for item in algorithms if item.group == algorithm.group]
@@ -333,9 +396,24 @@ def algorithm_page(
         item for item in same_group
         if item != algorithm and item not in {previous, following}
     ][:3]
-    title = f"{algorithm.name} Explained | AlgoViz"
-    description = short_description(algorithm)
+    title = f"{algorithm.name} Tutorial & Python Guide | AlgoViz"
+    if len(title) > 65:
+        title = f"{algorithm.name} Python Tutorial | AlgoViz"
+    description = short_description(algorithm, tutorial["library"])
     image = f"{public_url}assets/social-card.png"
+    prerequisites_markup = "".join(
+        f"<li>{html.escape(item)}</li>" for item in GROUP_PREREQUISITES[algorithm.group]
+    )
+    evaluation_markup = "".join(
+        f"<li>{html.escape(item)}</li>" for item in tutorial["evaluate"]
+    )
+    pitfalls_markup = "".join(
+        f"<li>{html.escape(item)}</li>" for item in tutorial["pitfalls"]
+    )
+    checklist_markup = "".join(
+        f'<li><span aria-hidden="true">✓</span>{html.escape(item)}</li>'
+        for item in GROUP_CHECKLISTS[algorithm.group]
+    )
 
     structured_data = {
         "@context": "https://schema.org",
@@ -358,6 +436,8 @@ def algorithm_page(
                     algorithm.category,
                     f"{algorithm.name} algorithm",
                     f"{algorithm.name} Python",
+                    f"{algorithm.name} tutorial",
+                    tutorial["library"],
                     group["label"],
                 ],
                 "author": {"@type": "Organization", "name": "Algorithms Visualized", "url": public_url},
@@ -367,6 +447,12 @@ def algorithm_page(
                 "educationalLevel": "Beginner to intermediate",
                 "learningResourceType": "Algorithm documentation",
                 "genre": "Technical documentation",
+                "mentions": {
+                    "@type": "SoftwareApplication",
+                    "name": tutorial["library"],
+                    "applicationCategory": "DeveloperApplication",
+                    "url": tutorial["reference"],
+                },
             },
             {
                 "@type": "BreadcrumbList",
@@ -424,16 +510,17 @@ def algorithm_page(
     <article>
       <header class="article-hero">
         <div class="article-kicker"><span></span>{html.escape(group["label"])} · {position + 1} of {len(same_group)}</div>
-        <h1>{html.escape(algorithm.name)} explained</h1>
-        <p class="article-lead">{html.escape(algorithm.summary)}</p>
+        <h1>{html.escape(algorithm.name)} tutorial</h1>
+        <p class="article-lead">{html.escape(algorithm.summary)} Learn the concept, implement it from scratch, and apply it with {html.escape(tutorial["library"])}.</p>
         <div class="hero-actions">
           <a class="button primary" href="{interactive}">Explore the interactive visualization <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+          <a class="button secondary" href="#library-tutorial">Open practical tutorial</a>
         </div>
         <dl class="quick-facts">
           <div><dt>Category</dt><dd>{html.escape(algorithm.category)}</dd></div>
           <div><dt>Core idea</dt><dd><code>{html.escape(algorithm.formula)}</code></dd></div>
           <div><dt>Typical use</dt><dd>{html.escape(algorithm.use)}</dd></div>
+          <div><dt>Practical tool</dt><dd>{html.escape(tutorial["library"])}</dd></div>
         </dl>
       </header>
 
@@ -443,16 +530,39 @@ def algorithm_page(
             <p class="section-label">Overview</p>
             <h2>What is {html.escape(algorithm.name)}?</h2>
             <p>{html.escape(algorithm.name)} is a {html.escape(algorithm.category.lower())} technique. {html.escape(algorithm.summary)} Its central idea is summarized by <span class="inline-math" role="math">{html.escape(algorithm.formula)}</span>.</p>
-            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+            <p>This guide connects theory to practice. You will trace the input, intermediate process, and output; decode the notation; run a dependency-light implementation; then repeat the workflow with {html.escape(tutorial["library"])} and evaluate the result.</p>
+            <div class="learning-objectives">
+              <h3>By the end of this tutorial, you will be able to</h3>
+              <ul>
+                <li>Explain when {html.escape(algorithm.name)} is appropriate and what assumptions it makes.</li>
+                <li>Read its mathematical notation or complexity statement without guessing what the symbols mean.</li>
+                <li>Follow and modify a from-scratch Python implementation.</li>
+                <li>Build a practical workflow with {html.escape(tutorial["library"])} and choose useful evaluation checks.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="prerequisites">
+            <p class="section-label">Preparation</p>
+            <h2>Prerequisites and tools</h2>
+            <p>You do not need an advanced software stack. Start with a recent Python environment and the fundamentals below, then install only the packages used by the practical example.</p>
+            <ul class="bullet-list">{prerequisites_markup}</ul>
+            <div class="tool-summary">
+              <div><span>Language</span><strong>Python 3</strong></div>
+              <div><span>Primary library</span><strong>{html.escape(tutorial["library"])}</strong></div>
+              <div><span>Learning mode</span><strong>From scratch + library</strong></div>
+            </div>
           </section>
 
           <section id="how-it-works">
             <p class="section-label">Process</p>
             <h2>How {html.escape(algorithm.name)} works</h2>
-            <ol class="process-list">
+            <ol class="process-list process-list-detailed">
               <li><span>1</span><div><h3>Input</h3><p>{html.escape(algorithm.input)}</p></div></li>
-              <li><span>2</span><div><h3>Algorithm process</h3><p>{html.escape(algorithm.process)}</p></div></li>
-              <li><span>3</span><div><h3>Output</h3><p>{html.escape(algorithm.output)}</p></div></li>
+              <li><span>2</span><div><h3>Prepare and configure</h3><p>Check shapes, value ranges, ordering assumptions, missing values, and the parameters that control the algorithm’s behavior.</p></div></li>
+              <li><span>3</span><div><h3>Algorithm process</h3><p>{html.escape(algorithm.process)}</p></div></li>
+              <li><span>4</span><div><h3>Output</h3><p>{html.escape(algorithm.output)}</p></div></li>
+              <li><span>5</span><div><h3>Validate</h3><p>{html.escape(tutorial["evaluate"][0])}</p></div></li>
             </ol>
           </section>
 
@@ -478,10 +588,78 @@ def algorithm_page(
 
           <section id="python-implementation">
             <p class="section-label">Implementation</p>
-            <h2>{html.escape(algorithm.name)} in Python</h2>
+            <h2>{html.escape(algorithm.name)} from scratch in Python</h2>
             <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
             <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
             <pre><code>{html.escape(algorithm.python)}</code></pre>
+            <div class="code-note">
+              <strong>How to use this example</strong>
+              <p>Run it once unchanged, inspect the output, and then alter one input or parameter. The compact implementation is designed for learning; use the tested library workflow below for real projects.</p>
+            </div>
+          </section>
+
+          <section id="library-tutorial">
+            <p class="section-label">Practical tutorial</p>
+            <h2>Build {html.escape(algorithm.name)} with {html.escape(tutorial["library"])}</h2>
+            <p>{html.escape(tutorial["why"])}</p>
+            <div class="tutorial-panel">
+              <div>
+                <span class="tutorial-eyebrow">Recommended environment</span>
+                <h3>JupyterLab, Google Colab, or VS Code</h3>
+                <p>Create an isolated virtual environment for a local project, or paste the cells into a hosted notebook. Pin package versions before deploying a reproducible application.</p>
+              </div>
+              <div class="install-command">
+                <span>{install_label}</span>
+                <code>{html.escape(tutorial["install"])}</code>
+              </div>
+            </div>
+            <ol class="tutorial-steps">
+              <li><strong>Prepare the data.</strong><span>{html.escape(algorithm.input)} Validate its shape, type, range, and ordering before training or execution.</span></li>
+              <li><strong>Configure the algorithm.</strong><span>Begin with explicit, conservative parameters and a fixed random seed whenever the library supports one.</span></li>
+              <li><strong>Fit or execute.</strong><span>{html.escape(algorithm.process)}</span></li>
+              <li><strong>Inspect the result.</strong><span>{html.escape(algorithm.output)} Then apply the evaluation checks in the next section.</span></li>
+            </ol>
+            <div class="code-heading"><span>Python</span><span>{html.escape(tutorial["library"])} workflow</span></div>
+            <pre><code>{html.escape(tutorial["code"])}</code></pre>
+            <p class="official-reference">API details and version-specific options: <a href="{html.escape(tutorial["reference"], quote=True)}" rel="noopener noreferrer">official {html.escape(tutorial["library"])} reference →</a></p>
+          </section>
+
+          <section id="evaluation">
+            <p class="section-label">Evaluation</p>
+            <h2>How to evaluate the result</h2>
+            <p>A successful run is not enough. Evaluate the output against the intended use, compare it with a simple baseline, and preserve a genuinely unseen test case whenever the task involves learned parameters.</p>
+            <ul class="insight-list evaluation-list">{evaluation_markup}</ul>
+            <div class="note-card">
+              <strong>Reproducibility check</strong>
+              <p>Record the data version, package versions, parameters, random seeds, and evaluation procedure. Re-run the same workflow before publishing a benchmark or deploying a model.</p>
+            </div>
+          </section>
+
+          <section id="pitfalls">
+            <p class="section-label">Common mistakes</p>
+            <h2>Pitfalls and how to avoid them</h2>
+            <p>These failure modes are common in tutorials and production systems. Treat them as review questions, not just after-the-fact debugging advice.</p>
+            <ul class="insight-list pitfall-list">{pitfalls_markup}</ul>
+          </section>
+
+          <section id="production-checklist">
+            <p class="section-label">Project checklist</p>
+            <h2>Before using {html.escape(algorithm.name)} in a project</h2>
+            <ul class="checklist">{checklist_markup}</ul>
+          </section>
+
+          <section id="references">
+            <p class="section-label">Further reading</p>
+            <h2>Official documentation and next steps</h2>
+            <div class="reference-card">
+              <div>
+                <span>Primary software reference</span>
+                <strong>{html.escape(tutorial["library"])}</strong>
+                <p>Use the official documentation to confirm supported parameters, current defaults, input requirements, and version changes.</p>
+              </div>
+              <a class="button secondary" href="{html.escape(tutorial["reference"], quote=True)}" rel="noopener noreferrer">Read official documentation →</a>
+            </div>
+            <p>This guide is an educational introduction, not a substitute for domain validation. For consequential applications, review the source documentation, test against representative data, and involve a subject-matter expert.</p>
           </section>
 
           <section id="interactive-lesson" class="interactive-callout">
@@ -506,10 +684,16 @@ def algorithm_page(
           <strong>On this page</strong>
           <nav aria-label="Table of contents">
             <a href="#overview">Overview</a>
+            <a href="#prerequisites">Prerequisites</a>
             <a href="#how-it-works">How it works</a>
             <a href="#formula">Formula and intuition</a>
             <a href="#applications">When to use it</a>
-            <a href="#python-implementation">Python implementation</a>
+            <a href="#python-implementation">From-scratch Python</a>
+            <a href="#library-tutorial">{html.escape(tutorial["library"])} tutorial</a>
+            <a href="#evaluation">Evaluation</a>
+            <a href="#pitfalls">Pitfalls</a>
+            <a href="#production-checklist">Project checklist</a>
+            <a href="#references">Official reference</a>
             <a href="#related">Related guides</a>
           </nav>
           <div class="updated">
@@ -540,7 +724,7 @@ def algorithm_page(
 
 def docs_index(algorithms: list[Algorithm], public_url: str, last_modified: str) -> tuple[str, str]:
     canonical = public_url + "docs/"
-    description = "Browse 40 SEO-friendly algorithm guides with step-by-step explanations, formulas, practical uses, interactive visualizations, and Python examples."
+    description = "Learn 40 ML, LLM, and sorting algorithms with formulas, visualizations, from-scratch Python, practical library tutorials, evaluation, and pitfalls."
     image = public_url + "assets/social-card.png"
     groups_markup: list[str] = []
     for group_key, group in GROUPS.items():
@@ -605,13 +789,39 @@ def docs_index(algorithms: list[Algorithm], public_url: str, last_modified: str)
     <header class="docs-hero">
       <p class="article-kicker"><span></span>Complete learning library</p>
       <h1>Algorithm documentation</h1>
-      <p>Understand 40 machine learning, LLM, and sorting algorithms through clear explanations, formulas, practical applications, interactive visualizations, and readable Python.</p>
+      <p>Learn 40 machine learning, LLM, and sorting algorithms through clear theory, readable formulas, from-scratch Python, practical library workflows, evaluation guidance, and interactive visualizations.</p>
       <nav class="group-jump" aria-label="Documentation categories">
         <a href="#ml">Machine Learning <span>20</span></a>
         <a href="#llm">LLM Algorithms <span>10</span></a>
         <a href="#sorting">Sorting Algorithms <span>10</span></a>
       </nav>
     </header>
+    <section class="guide-overview" aria-labelledby="guide-overview-title">
+      <header>
+        <p class="section-label">A complete learning path</p>
+        <h2 id="guide-overview-title">What every algorithm guide includes</h2>
+        <p>Each page is written as a standalone tutorial, so you can start with one concept and progress from intuition to a reproducible implementation.</p>
+      </header>
+      <div class="guide-features">
+        <article><span>01</span><h3>Concept and notation</h3><p>A plain-language explanation, process breakdown, readable formula, and definition of every important symbol.</p></article>
+        <article><span>02</span><h3>Two Python paths</h3><p>A compact from-scratch implementation followed by a practical example using a widely adopted library.</p></article>
+        <article><span>03</span><h3>Evaluation and pitfalls</h3><p>Task-appropriate checks, common mistakes, reproducibility advice, and a project-readiness checklist.</p></article>
+        <article><span>04</span><h3>Interactive practice</h3><p>A linked visualization for replaying the algorithm, adjusting parameters, and connecting code to behavior.</p></article>
+      </div>
+    </section>
+    <section class="toolkit" aria-labelledby="toolkit-title">
+      <div>
+        <p class="section-label">Common tools</p>
+        <h2 id="toolkit-title">Programs and Python libraries used</h2>
+        <p>The examples favor approachable, established tools. You can run them locally in JupyterLab or VS Code, or in a hosted notebook such as Google Colab.</p>
+      </div>
+      <div class="toolkit-grid">
+        <article><strong>NumPy + scikit-learn</strong><span>Classical ML, preprocessing, metrics, model selection, clustering, and dimensionality reduction.</span></article>
+        <article><strong>PyTorch</strong><span>Neural networks, backpropagation, embeddings, attention, and transformer building blocks.</span></article>
+        <article><strong>Hugging Face</strong><span>Tokenizers and Transformers workflows for practical language-model inference.</span></article>
+        <article><strong>Python standard library</strong><span>Readable sorting implementations compared with production-ready <code>sorted()</code> and <code>list.sort()</code>.</span></article>
+      </div>
+    </section>
     {''.join(groups_markup)}
   </main>
   <footer>

@@ -243,9 +243,9 @@ def run_csp_page(edge: Path, port: int) -> None:
 def run_documentation_pages(edge: Path, port: int) -> None:
     cases = (
         ("docs/", "Algorithm documentation", "CollectionPage"),
-        ("docs/ml/linear-regression/", "Linear Regression explained", "Article"),
-        ("docs/llm/causal-self-attention/", "Causal Self-Attention explained", "Article"),
-        ("docs/sorting/quick-sort/", "Quick Sort explained", "Article"),
+        ("docs/ml/linear-regression/", "Linear Regression tutorial", "Article"),
+        ("docs/llm/causal-self-attention/", "Causal Self-Attention tutorial", "Article"),
+        ("docs/sorting/quick-sort/", "Quick Sort tutorial", "Article"),
     )
     with tempfile.TemporaryDirectory(prefix="algoviz-docs-") as profile:
         for route, heading, schema_type in cases:
@@ -275,6 +275,12 @@ def run_documentation_pages(edge: Path, port: int) -> None:
                 raise AssertionError(f"Documentation structured data is missing {schema_type}: {route}")
             if 'rel="canonical"' not in dom or 'name="description"' not in dom:
                 raise AssertionError(f"Documentation SEO metadata is incomplete: {route}")
+            if route != "docs/":
+                for section_id in ("library-tutorial", "evaluation", "pitfalls", "references"):
+                    if f'id="{section_id}"' not in dom:
+                        raise AssertionError(f"Documentation tutorial section is missing {section_id}: {route}")
+                if dom.count("<pre>") < 2:
+                    raise AssertionError(f"Documentation needs two Python learning paths: {route}")
     print("PASS documentation hub and representative ML, LLM, and sorting guides")
 
 

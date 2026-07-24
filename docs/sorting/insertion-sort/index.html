@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#07121c">
-  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-x0rcG2uS1RSSJWaGrqkSH9EbS7/ggXk/H3UBqHXAQ/A=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
-  <title>Insertion Sort Explained | AlgoViz</title>
-  <meta name="description" content="Learn Insertion Sort: Builds a sorted prefix by inserting each new value into its correct place. Explore how it works, its formula, applications, and Python…">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-F1gPSzKAbbYG/5gC7t9rUbIc5sTtFb9pT9zzxxfAiKw=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>Insertion Sort Tutorial &amp; Python Guide | AlgoViz</title>
+  <meta name="description" content="Learn Insertion Sort with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Python standard library example, including evaluation…">
   <meta name="author" content="Algorithms Visualized">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/sorting/insertion-sort/">
   <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/sorting/insertion-sort/">
   <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/sorting/insertion-sort/">
-  <meta property="og:title" content="Insertion Sort Explained | AlgoViz">
-  <meta property="og:description" content="Learn Insertion Sort: Builds a sorted prefix by inserting each new value into its correct place. Explore how it works, its formula, applications, and Python…">
+  <meta property="og:title" content="Insertion Sort Tutorial &amp; Python Guide | AlgoViz">
+  <meta property="og:description" content="Learn Insertion Sort with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Python standard library example, including evaluation…">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Algorithms Visualized">
   <meta property="og:locale" content="en_US">
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Insertion Sort Explained | AlgoViz">
-  <meta name="twitter:description" content="Learn Insertion Sort: Builds a sorted prefix by inserting each new value into its correct place. Explore how it works, its formula, applications, and Python…">
+  <meta name="twitter:title" content="Insertion Sort Tutorial &amp; Python Guide | AlgoViz">
+  <meta name="twitter:description" content="Learn Insertion Sort with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Python standard library example, including evaluation…">
   <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../docs.css">
@@ -39,7 +39,7 @@
       "additionalType": "https://schema.org/TechArticle",
       "@id": "https://algorithms.lolisoft.eu/docs/sorting/insertion-sort/#article",
       "headline": "Insertion Sort explained",
-      "description": "Learn Insertion Sort: Builds a sorted prefix by inserting each new value into its correct place. Explore how it works, its formula, applications, and Python…",
+      "description": "Learn Insertion Sort with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Python standard library example, including evaluation…",
       "url": "https://algorithms.lolisoft.eu/docs/sorting/insertion-sort/",
       "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/sorting/insertion-sort/",
       "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
@@ -52,6 +52,8 @@
         "Insertion sort",
         "Insertion Sort algorithm",
         "Insertion Sort Python",
+        "Insertion Sort tutorial",
+        "Python standard library",
         "Sorting Algorithms"
       ],
       "author": {
@@ -74,7 +76,13 @@
       },
       "educationalLevel": "Beginner to intermediate",
       "learningResourceType": "Algorithm documentation",
-      "genre": "Technical documentation"
+      "genre": "Technical documentation",
+      "mentions": {
+        "@type": "SoftwareApplication",
+        "name": "Python standard library",
+        "applicationCategory": "DeveloperApplication",
+        "url": "https://docs.python.org/3/howto/sorting.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -135,16 +143,17 @@
     <article>
       <header class="article-hero">
         <div class="article-kicker"><span></span>Sorting Algorithms · 3 of 10</div>
-        <h1>Insertion Sort explained</h1>
-        <p class="article-lead">Builds a sorted prefix by inserting each new value into its correct place.</p>
+        <h1>Insertion Sort tutorial</h1>
+        <p class="article-lead">Builds a sorted prefix by inserting each new value into its correct place. Learn the concept, implement it from scratch, and apply it with Python standard library.</p>
         <div class="hero-actions">
           <a class="button primary" href="../../../#sorting/insertion-sort">Explore the interactive visualization <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+          <a class="button secondary" href="#library-tutorial">Open practical tutorial</a>
         </div>
         <dl class="quick-facts">
           <div><dt>Category</dt><dd>Insertion sort</dd></div>
           <div><dt>Core idea</dt><dd><code>Time: Θ(n) best, Θ(n²) average/worst · Space: Θ(1)</code></dd></div>
           <div><dt>Typical use</dt><dd>Small or nearly sorted inputs and as a hybrid-sort base case.</dd></div>
+          <div><dt>Practical tool</dt><dd>Python standard library</dd></div>
         </dl>
       </header>
 
@@ -154,16 +163,39 @@
             <p class="section-label">Overview</p>
             <h2>What is Insertion Sort?</h2>
             <p>Insertion Sort is a insertion sort technique. Builds a sorted prefix by inserting each new value into its correct place. Its central idea is summarized by <span class="inline-math" role="math">Time: Θ(n) best, Θ(n²) average/worst · Space: Θ(1)</span>.</p>
-            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+            <p>This guide connects theory to practice. You will trace the input, intermediate process, and output; decode the notation; run a dependency-light implementation; then repeat the workflow with Python standard library and evaluate the result.</p>
+            <div class="learning-objectives">
+              <h3>By the end of this tutorial, you will be able to</h3>
+              <ul>
+                <li>Explain when Insertion Sort is appropriate and what assumptions it makes.</li>
+                <li>Read its mathematical notation or complexity statement without guessing what the symbols mean.</li>
+                <li>Follow and modify a from-scratch Python implementation.</li>
+                <li>Build a practical workflow with Python standard library and choose useful evaluation checks.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="prerequisites">
+            <p class="section-label">Preparation</p>
+            <h2>Prerequisites and tools</h2>
+            <p>You do not need an advanced software stack. Start with a recent Python environment and the fundamentals below, then install only the packages used by the practical example.</p>
+            <ul class="bullet-list"><li>Comfort with Python lists, loops, functions, comparisons, and index manipulation.</li><li>An understanding of input size n, time complexity, auxiliary space, and algorithm stability.</li><li>The educational function from this page when running the benchmark tutorial.</li></ul>
+            <div class="tool-summary">
+              <div><span>Language</span><strong>Python 3</strong></div>
+              <div><span>Primary library</span><strong>Python standard library</strong></div>
+              <div><span>Learning mode</span><strong>From scratch + library</strong></div>
+            </div>
           </section>
 
           <section id="how-it-works">
             <p class="section-label">Process</p>
             <h2>How Insertion Sort works</h2>
-            <ol class="process-list">
+            <ol class="process-list process-list-detailed">
               <li><span>1</span><div><h3>Input</h3><p>An unordered array of comparable values.</p></div></li>
-              <li><span>2</span><div><h3>Algorithm process</h3><p>Shift larger prefix values right until the current item fits.</p></div></li>
-              <li><span>3</span><div><h3>Output</h3><p>The same values arranged from smallest to largest.</p></div></li>
+              <li><span>2</span><div><h3>Prepare and configure</h3><p>Check shapes, value ranges, ordering assumptions, missing values, and the parameters that control the algorithm’s behavior.</p></div></li>
+              <li><span>3</span><div><h3>Algorithm process</h3><p>Shift larger prefix values right until the current item fits.</p></div></li>
+              <li><span>4</span><div><h3>Output</h3><p>The same values arranged from smallest to largest.</p></div></li>
+              <li><span>5</span><div><h3>Validate</h3><p>Benchmark ordered, nearly ordered, and reversed inputs separately.</p></div></li>
             </ol>
           </section>
 
@@ -189,7 +221,7 @@
 
           <section id="python-implementation">
             <p class="section-label">Implementation</p>
-            <h2>Insertion Sort in Python</h2>
+            <h2>Insertion Sort from scratch in Python</h2>
             <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
             <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
             <pre><code>def insertion_sort(values):
@@ -201,6 +233,87 @@
             j -= 1
         a[j + 1] = current
     return a</code></pre>
+            <div class="code-note">
+              <strong>How to use this example</strong>
+              <p>Run it once unchanged, inspect the output, and then alter one input or parameter. The compact implementation is designed for learning; use the tested library workflow below for real projects.</p>
+            </div>
+          </section>
+
+          <section id="library-tutorial">
+            <p class="section-label">Practical tutorial</p>
+            <h2>Build Insertion Sort with Python standard library</h2>
+            <p>Use the educational implementation above to study this algorithm, then compare it with Python’s production-grade stable sorted() baseline.</p>
+            <div class="tutorial-panel">
+              <div>
+                <span class="tutorial-eyebrow">Recommended environment</span>
+                <h3>JupyterLab, Google Colab, or VS Code</h3>
+                <p>Create an isolated virtual environment for a local project, or paste the cells into a hosted notebook. Pin package versions before deploying a reproducible application.</p>
+              </div>
+              <div class="install-command">
+                <span>Verify your Python installation</span>
+                <code>python --version</code>
+              </div>
+            </div>
+            <ol class="tutorial-steps">
+              <li><strong>Prepare the data.</strong><span>An unordered array of comparable values. Validate its shape, type, range, and ordering before training or execution.</span></li>
+              <li><strong>Configure the algorithm.</strong><span>Begin with explicit, conservative parameters and a fixed random seed whenever the library supports one.</span></li>
+              <li><strong>Fit or execute.</strong><span>Shift larger prefix values right until the current item fits.</span></li>
+              <li><strong>Inspect the result.</strong><span>The same values arranged from smallest to largest. Then apply the evaluation checks in the next section.</span></li>
+            </ol>
+            <div class="code-heading"><span>Python</span><span>Python standard library workflow</span></div>
+            <pre><code>from random import Random
+from timeit import timeit
+
+rng = Random(7)
+values = [rng.randrange(10_000) for _ in range(250)]
+expected = sorted(values)
+result = insertion_sort(values)
+assert result == expected
+assert values != expected  # the educational function leaves its input unchanged
+
+elapsed = timeit(lambda: insertion_sort(values), number=100)
+baseline = timeit(lambda: sorted(values), number=100)
+print(&quot;educational implementation:&quot;, elapsed)
+print(&quot;Python sorted baseline:&quot;, baseline)</code></pre>
+            <p class="official-reference">API details and version-specific options: <a href="https://docs.python.org/3/howto/sorting.html" rel="noopener noreferrer">official Python standard library reference →</a></p>
+          </section>
+
+          <section id="evaluation">
+            <p class="section-label">Evaluation</p>
+            <h2>How to evaluate the result</h2>
+            <p>A successful run is not enough. Evaluate the output against the intended use, compare it with a simple baseline, and preserve a genuinely unseen test case whenever the task involves learned parameters.</p>
+            <ul class="insight-list evaluation-list"><li>Benchmark ordered, nearly ordered, and reversed inputs separately.</li><li>Validate empty, one-item, duplicate-heavy, ordered, reversed, and random inputs against sorted().</li></ul>
+            <div class="note-card">
+              <strong>Reproducibility check</strong>
+              <p>Record the data version, package versions, parameters, random seeds, and evaluation procedure. Re-run the same workflow before publishing a benchmark or deploying a model.</p>
+            </div>
+          </section>
+
+          <section id="pitfalls">
+            <p class="section-label">Common mistakes</p>
+            <h2>Pitfalls and how to avoid them</h2>
+            <p>These failure modes are common in tutorials and production systems. Treat them as review questions, not just after-the-fact debugging advice.</p>
+            <ul class="insight-list pitfall-list"><li>It is effective for small partitions but degrades quadratically on disorder.</li><li>Microbenchmarks require repeated runs and representative input distributions.</li><li>Prefer sorted() or list.sort() in production unless this specific algorithm is a deliberate requirement.</li></ul>
+          </section>
+
+          <section id="production-checklist">
+            <p class="section-label">Project checklist</p>
+            <h2>Before using Insertion Sort in a project</h2>
+            <ul class="checklist"><li><span aria-hidden="true">✓</span>State the supported value types, ordering rule, stability requirement, and mutation behavior.</li><li><span aria-hidden="true">✓</span>Test empty, singleton, duplicate-heavy, sorted, reversed, and randomized inputs.</li><li><span aria-hidden="true">✓</span>Measure comparisons, writes, auxiliary memory, and elapsed time on relevant distributions.</li><li><span aria-hidden="true">✓</span>Validate every result against Python’s trusted sorted() baseline.</li><li><span aria-hidden="true">✓</span>Prefer the standard library in production unless a specialized algorithm is required.</li></ul>
+          </section>
+
+          <section id="references">
+            <p class="section-label">Further reading</p>
+            <h2>Official documentation and next steps</h2>
+            <div class="reference-card">
+              <div>
+                <span>Primary software reference</span>
+                <strong>Python standard library</strong>
+                <p>Use the official documentation to confirm supported parameters, current defaults, input requirements, and version changes.</p>
+              </div>
+              <a class="button secondary" href="https://docs.python.org/3/howto/sorting.html" rel="noopener noreferrer">Read official documentation →</a>
+            </div>
+            <p>This guide is an educational introduction, not a substitute for domain validation. For consequential applications, review the source documentation, test against representative data, and involve a subject-matter expert.</p>
           </section>
 
           <section id="interactive-lesson" class="interactive-callout">
@@ -225,10 +338,16 @@
           <strong>On this page</strong>
           <nav aria-label="Table of contents">
             <a href="#overview">Overview</a>
+            <a href="#prerequisites">Prerequisites</a>
             <a href="#how-it-works">How it works</a>
             <a href="#formula">Formula and intuition</a>
             <a href="#applications">When to use it</a>
-            <a href="#python-implementation">Python implementation</a>
+            <a href="#python-implementation">From-scratch Python</a>
+            <a href="#library-tutorial">Python standard library tutorial</a>
+            <a href="#evaluation">Evaluation</a>
+            <a href="#pitfalls">Pitfalls</a>
+            <a href="#production-checklist">Project checklist</a>
+            <a href="#references">Official reference</a>
             <a href="#related">Related guides</a>
           </nav>
           <div class="updated">

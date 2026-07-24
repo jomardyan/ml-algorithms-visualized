@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#07121c">
-  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-FoGIxCeitlrYnAFHJyPGO4AJun1ATwjiHQ0UMtP8w30=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
-  <title>K-Nearest Neighbors Explained | AlgoViz</title>
-  <meta name="description" content="Learn K-Nearest Neighbors: Predicts from the labels or values of nearby observations. Explore how it works, its formula, applications, and Python…">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-oJE2ky1WR3yAw54SeVwyinLPJvmUwZ8lx2LE/EBctuo=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>K-Nearest Neighbors Tutorial &amp; Python Guide | AlgoViz</title>
+  <meta name="description" content="Learn K-Nearest Neighbors with a step-by-step tutorial, clear formula, from-scratch Python, and a practical scikit-learn example, including evaluation and…">
   <meta name="author" content="Algorithms Visualized">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/">
   <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/">
   <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/">
-  <meta property="og:title" content="K-Nearest Neighbors Explained | AlgoViz">
-  <meta property="og:description" content="Learn K-Nearest Neighbors: Predicts from the labels or values of nearby observations. Explore how it works, its formula, applications, and Python…">
+  <meta property="og:title" content="K-Nearest Neighbors Tutorial &amp; Python Guide | AlgoViz">
+  <meta property="og:description" content="Learn K-Nearest Neighbors with a step-by-step tutorial, clear formula, from-scratch Python, and a practical scikit-learn example, including evaluation and…">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Algorithms Visualized">
   <meta property="og:locale" content="en_US">
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="K-Nearest Neighbors Explained | AlgoViz">
-  <meta name="twitter:description" content="Learn K-Nearest Neighbors: Predicts from the labels or values of nearby observations. Explore how it works, its formula, applications, and Python…">
+  <meta name="twitter:title" content="K-Nearest Neighbors Tutorial &amp; Python Guide | AlgoViz">
+  <meta name="twitter:description" content="Learn K-Nearest Neighbors with a step-by-step tutorial, clear formula, from-scratch Python, and a practical scikit-learn example, including evaluation and…">
   <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../docs.css">
@@ -39,7 +39,7 @@
       "additionalType": "https://schema.org/TechArticle",
       "@id": "https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/#article",
       "headline": "K-Nearest Neighbors explained",
-      "description": "Learn K-Nearest Neighbors: Predicts from the labels or values of nearby observations. Explore how it works, its formula, applications, and Python…",
+      "description": "Learn K-Nearest Neighbors with a step-by-step tutorial, clear formula, from-scratch Python, and a practical scikit-learn example, including evaluation and…",
       "url": "https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/",
       "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/ml/k-nearest-neighbors/",
       "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
@@ -52,6 +52,8 @@
         "Supervised learning",
         "K-Nearest Neighbors algorithm",
         "K-Nearest Neighbors Python",
+        "K-Nearest Neighbors tutorial",
+        "scikit-learn",
         "Machine Learning"
       ],
       "author": {
@@ -74,7 +76,13 @@
       },
       "educationalLevel": "Beginner to intermediate",
       "learningResourceType": "Algorithm documentation",
-      "genre": "Technical documentation"
+      "genre": "Technical documentation",
+      "mentions": {
+        "@type": "SoftwareApplication",
+        "name": "scikit-learn",
+        "applicationCategory": "DeveloperApplication",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -135,16 +143,17 @@
     <article>
       <header class="article-hero">
         <div class="article-kicker"><span></span>Machine Learning · 5 of 20</div>
-        <h1>K-Nearest Neighbors explained</h1>
-        <p class="article-lead">Predicts from the labels or values of nearby observations.</p>
+        <h1>K-Nearest Neighbors tutorial</h1>
+        <p class="article-lead">Predicts from the labels or values of nearby observations. Learn the concept, implement it from scratch, and apply it with scikit-learn.</p>
         <div class="hero-actions">
           <a class="button primary" href="../../../#ml/k-nearest-neighbors">Explore the interactive visualization <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+          <a class="button secondary" href="#library-tutorial">Open practical tutorial</a>
         </div>
         <dl class="quick-facts">
           <div><dt>Category</dt><dd>Supervised learning</dd></div>
           <div><dt>Core idea</dt><dd><code>ŷ(x) = Aggregate({yᵢ : i ∈ Nₖ(x)})</code></dd></div>
           <div><dt>Typical use</dt><dd>Simple classification, recommendation, similarity search.</dd></div>
+          <div><dt>Practical tool</dt><dd>scikit-learn</dd></div>
         </dl>
       </header>
 
@@ -154,16 +163,39 @@
             <p class="section-label">Overview</p>
             <h2>What is K-Nearest Neighbors?</h2>
             <p>K-Nearest Neighbors is a supervised learning technique. Predicts from the labels or values of nearby observations. Its central idea is summarized by <span class="inline-math" role="math">ŷ(x) = Aggregate({yᵢ : i ∈ Nₖ(x)})</span>.</p>
-            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+            <p>This guide connects theory to practice. You will trace the input, intermediate process, and output; decode the notation; run a dependency-light implementation; then repeat the workflow with scikit-learn and evaluate the result.</p>
+            <div class="learning-objectives">
+              <h3>By the end of this tutorial, you will be able to</h3>
+              <ul>
+                <li>Explain when K-Nearest Neighbors is appropriate and what assumptions it makes.</li>
+                <li>Read its mathematical notation or complexity statement without guessing what the symbols mean.</li>
+                <li>Follow and modify a from-scratch Python implementation.</li>
+                <li>Build a practical workflow with scikit-learn and choose useful evaluation checks.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="prerequisites">
+            <p class="section-label">Preparation</p>
+            <h2>Prerequisites and tools</h2>
+            <p>You do not need an advanced software stack. Start with a recent Python environment and the fundamentals below, then install only the packages used by the practical example.</p>
+            <ul class="bullet-list"><li>Comfort with Python functions, NumPy arrays, and basic descriptive statistics.</li><li>A clear distinction between training data, validation data, and untouched test data.</li><li>Familiarity with features, targets, preprocessing, and task-appropriate evaluation metrics.</li></ul>
+            <div class="tool-summary">
+              <div><span>Language</span><strong>Python 3</strong></div>
+              <div><span>Primary library</span><strong>scikit-learn</strong></div>
+              <div><span>Learning mode</span><strong>From scratch + library</strong></div>
+            </div>
           </section>
 
           <section id="how-it-works">
             <p class="section-label">Process</p>
             <h2>How K-Nearest Neighbors works</h2>
-            <ol class="process-list">
+            <ol class="process-list process-list-detailed">
               <li><span>1</span><div><h3>Input</h3><p>Stored examples and a new query point.</p></div></li>
-              <li><span>2</span><div><h3>Algorithm process</h3><p>Measure distance and select the k closest examples.</p></div></li>
-              <li><span>3</span><div><h3>Output</h3><p>A local majority class or average value.</p></div></li>
+              <li><span>2</span><div><h3>Prepare and configure</h3><p>Check shapes, value ranges, ordering assumptions, missing values, and the parameters that control the algorithm’s behavior.</p></div></li>
+              <li><span>3</span><div><h3>Algorithm process</h3><p>Measure distance and select the k closest examples.</p></div></li>
+              <li><span>4</span><div><h3>Output</h3><p>A local majority class or average value.</p></div></li>
+              <li><span>5</span><div><h3>Validate</h3><p>Tune k with cross-validation and track both predictive quality and inference latency.</p></div></li>
             </ol>
           </section>
 
@@ -189,7 +221,7 @@
 
           <section id="python-implementation">
             <p class="section-label">Implementation</p>
-            <h2>K-Nearest Neighbors in Python</h2>
+            <h2>K-Nearest Neighbors from scratch in Python</h2>
             <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
             <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
             <pre><code>import numpy as np
@@ -205,6 +237,90 @@ k = 5
 distances = np.linalg.norm(X_train - query, axis=1)
 nearest = np.argsort(distances)[:k]
 prediction = np.bincount(y_train[nearest]).argmax()</code></pre>
+            <div class="code-note">
+              <strong>How to use this example</strong>
+              <p>Run it once unchanged, inspect the output, and then alter one input or parameter. The compact implementation is designed for learning; use the tested library workflow below for real projects.</p>
+            </div>
+          </section>
+
+          <section id="library-tutorial">
+            <p class="section-label">Practical tutorial</p>
+            <h2>Build K-Nearest Neighbors with scikit-learn</h2>
+            <p>KNeighborsClassifier handles distance calculation, neighbor weighting, and efficient search backends behind a standard estimator interface.</p>
+            <div class="tutorial-panel">
+              <div>
+                <span class="tutorial-eyebrow">Recommended environment</span>
+                <h3>JupyterLab, Google Colab, or VS Code</h3>
+                <p>Create an isolated virtual environment for a local project, or paste the cells into a hosted notebook. Pin package versions before deploying a reproducible application.</p>
+              </div>
+              <div class="install-command">
+                <span>Install the required package</span>
+                <code>python -m pip install scikit-learn</code>
+              </div>
+            </div>
+            <ol class="tutorial-steps">
+              <li><strong>Prepare the data.</strong><span>Stored examples and a new query point. Validate its shape, type, range, and ordering before training or execution.</span></li>
+              <li><strong>Configure the algorithm.</strong><span>Begin with explicit, conservative parameters and a fixed random seed whenever the library supports one.</span></li>
+              <li><strong>Fit or execute.</strong><span>Measure distance and select the k closest examples.</span></li>
+              <li><strong>Inspect the result.</strong><span>A local majority class or average value. Then apply the evaluation checks in the next section.</span></li>
+            </ol>
+            <div class="code-heading"><span>Python</span><span>scikit-learn workflow</span></div>
+            <pre><code>from sklearn.datasets import load_iris
+from sklearn.metrics import classification_report
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, stratify=y, random_state=42
+)
+model = make_pipeline(
+    StandardScaler(),
+    KNeighborsClassifier(n_neighbors=7, weights=&quot;distance&quot;),
+)
+model.fit(X_train, y_train)
+print(classification_report(y_test, model.predict(X_test)))</code></pre>
+            <p class="official-reference">API details and version-specific options: <a href="https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html" rel="noopener noreferrer">official scikit-learn reference →</a></p>
+          </section>
+
+          <section id="evaluation">
+            <p class="section-label">Evaluation</p>
+            <h2>How to evaluate the result</h2>
+            <p>A successful run is not enough. Evaluate the output against the intended use, compare it with a simple baseline, and preserve a genuinely unseen test case whenever the task involves learned parameters.</p>
+            <ul class="insight-list evaluation-list"><li>Tune k with cross-validation and track both predictive quality and inference latency.</li><li>Inspect neighbor distances for uncertain queries; distant neighbors suggest poor local support.</li></ul>
+            <div class="note-card">
+              <strong>Reproducibility check</strong>
+              <p>Record the data version, package versions, parameters, random seeds, and evaluation procedure. Re-run the same workflow before publishing a benchmark or deploying a model.</p>
+            </div>
+          </section>
+
+          <section id="pitfalls">
+            <p class="section-label">Common mistakes</p>
+            <h2>Pitfalls and how to avoid them</h2>
+            <p>These failure modes are common in tutorials and production systems. Treat them as review questions, not just after-the-fact debugging advice.</p>
+            <ul class="insight-list pitfall-list"><li>Unscaled features dominate Euclidean distance.</li><li>Prediction becomes expensive as the stored training set grows.</li><li>Distance loses discrimination in very high-dimensional spaces.</li></ul>
+          </section>
+
+          <section id="production-checklist">
+            <p class="section-label">Project checklist</p>
+            <h2>Before using K-Nearest Neighbors in a project</h2>
+            <ul class="checklist"><li><span aria-hidden="true">✓</span>Define the prediction or discovery objective before selecting the algorithm.</li><li><span aria-hidden="true">✓</span>Split data before fitting preprocessing and tune only inside cross-validation.</li><li><span aria-hidden="true">✓</span>Record data versions, random seeds, features, hyperparameters, and evaluation metrics.</li><li><span aria-hidden="true">✓</span>Compare against a simple baseline and inspect errors by meaningful subgroups.</li><li><span aria-hidden="true">✓</span>Monitor input drift and real-world performance after deployment.</li></ul>
+          </section>
+
+          <section id="references">
+            <p class="section-label">Further reading</p>
+            <h2>Official documentation and next steps</h2>
+            <div class="reference-card">
+              <div>
+                <span>Primary software reference</span>
+                <strong>scikit-learn</strong>
+                <p>Use the official documentation to confirm supported parameters, current defaults, input requirements, and version changes.</p>
+              </div>
+              <a class="button secondary" href="https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html" rel="noopener noreferrer">Read official documentation →</a>
+            </div>
+            <p>This guide is an educational introduction, not a substitute for domain validation. For consequential applications, review the source documentation, test against representative data, and involve a subject-matter expert.</p>
           </section>
 
           <section id="interactive-lesson" class="interactive-callout">
@@ -229,10 +345,16 @@ prediction = np.bincount(y_train[nearest]).argmax()</code></pre>
           <strong>On this page</strong>
           <nav aria-label="Table of contents">
             <a href="#overview">Overview</a>
+            <a href="#prerequisites">Prerequisites</a>
             <a href="#how-it-works">How it works</a>
             <a href="#formula">Formula and intuition</a>
             <a href="#applications">When to use it</a>
-            <a href="#python-implementation">Python implementation</a>
+            <a href="#python-implementation">From-scratch Python</a>
+            <a href="#library-tutorial">scikit-learn tutorial</a>
+            <a href="#evaluation">Evaluation</a>
+            <a href="#pitfalls">Pitfalls</a>
+            <a href="#production-checklist">Project checklist</a>
+            <a href="#references">Official reference</a>
             <a href="#related">Related guides</a>
           </nav>
           <div class="updated">

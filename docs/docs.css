@@ -260,7 +260,7 @@ h1 {
 .quick-facts {
   display: grid;
   margin: 0;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -301,7 +301,7 @@ code {
 
 .article-layout {
   display: grid;
-  padding: 60px 0 88px;
+  padding: 52px 0 76px;
   grid-template-columns: minmax(0, 1fr) 230px;
   gap: clamp(48px, 8vw, 100px);
 }
@@ -311,7 +311,7 @@ code {
 }
 
 .article-content > section {
-  margin-bottom: 72px;
+  margin-bottom: 62px;
 }
 
 .article-content h2,
@@ -338,6 +338,72 @@ code {
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 0.9em;
+}
+
+.learning-objectives,
+.tutorial-panel,
+.reference-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(10, 23, 34, 0.62);
+}
+
+.learning-objectives {
+  margin-top: 22px;
+  border-left: 3px solid var(--accent);
+}
+
+.learning-objectives h3 {
+  margin-bottom: 10px;
+}
+
+.learning-objectives ul,
+.bullet-list {
+  margin: 0;
+  padding-left: 21px;
+  color: #c3d0dc;
+}
+
+.learning-objectives li + li,
+.bullet-list li + li {
+  margin-top: 6px;
+}
+
+.tool-summary {
+  display: grid;
+  margin-top: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(10, 23, 34, 0.55);
+}
+
+.tool-summary div {
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.tool-summary div + div {
+  border-left: 1px solid var(--line);
+}
+
+.tool-summary span,
+.tutorial-eyebrow,
+.install-command > span,
+.reference-card span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tool-summary strong {
+  font-size: 0.94rem;
 }
 
 .inline-math,
@@ -469,6 +535,190 @@ pre {
   tab-size: 4;
 }
 
+.code-note {
+  padding: 14px 17px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: rgba(16, 35, 52, 0.52);
+}
+
+.code-note + * {
+  margin-top: 0;
+}
+
+.code-note strong {
+  color: var(--accent);
+}
+
+.code-note p {
+  margin: 3px 0 0;
+  font-size: 0.9rem;
+}
+
+.code-note + .code-heading {
+  margin-top: 18px;
+}
+
+.tutorial-panel {
+  display: grid;
+  margin: 22px 0;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 1fr);
+  gap: 20px;
+}
+
+.tutorial-panel h3 {
+  margin-bottom: 7px;
+}
+
+.tutorial-panel p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.install-command {
+  align-self: stretch;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  border-radius: 10px;
+  background: #061019;
+}
+
+.install-command code {
+  display: block;
+  color: var(--accent);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.tutorial-steps {
+  display: grid;
+  margin: 0 0 20px;
+  padding: 0;
+  counter-reset: tutorial-step;
+  gap: 10px;
+  list-style: none;
+}
+
+.tutorial-steps li {
+  position: relative;
+  display: grid;
+  min-height: 48px;
+  padding: 12px 14px 12px 52px;
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+  counter-increment: tutorial-step;
+}
+
+.tutorial-steps li::before {
+  position: absolute;
+  top: 10px;
+  left: 4px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  content: counter(tutorial-step);
+  font-weight: 700;
+}
+
+.tutorial-steps span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.official-reference {
+  margin-top: 13px;
+  font-size: 0.9rem;
+}
+
+.official-reference a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.insight-list,
+.checklist {
+  display: grid;
+  margin: 20px 0;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.insight-list li {
+  padding: 15px 17px 15px 43px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(10, 23, 34, 0.55);
+}
+
+.evaluation-list li,
+.pitfall-list li {
+  position: relative;
+}
+
+.evaluation-list li::before,
+.pitfall-list li::before {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: var(--accent);
+  content: "✓";
+  font-weight: 700;
+}
+
+.pitfall-list li::before {
+  color: var(--warm);
+  content: "!";
+}
+
+.checklist {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.checklist li {
+  display: grid;
+  padding: 14px 16px;
+  grid-template-columns: 24px 1fr;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(10, 23, 34, 0.55);
+}
+
+.checklist li span {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.reference-card {
+  display: flex;
+  margin: 20px 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.reference-card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.12rem;
+}
+
+.reference-card p {
+  max-width: 560px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.reference-card .button {
+  flex: 0 0 auto;
+}
+
 .interactive-callout {
   display: flex;
   padding: 28px;
@@ -563,7 +813,9 @@ pre {
   position: sticky;
   top: 96px;
   height: max-content;
+  max-height: calc(100vh - 116px);
   padding-left: 18px;
+  overflow-y: auto;
   border-left: 1px solid var(--line);
 }
 
@@ -606,6 +858,82 @@ pre {
 
 .docs-hero h1 {
   max-width: none;
+}
+
+.guide-overview,
+.toolkit {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-overview > header {
+  max-width: 760px;
+  margin-bottom: 26px;
+}
+
+.guide-overview h2,
+.toolkit h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.85rem, 4vw, 2.7rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.guide-overview > header > p:last-child,
+.toolkit > div > p:last-child {
+  color: var(--muted);
+}
+
+.guide-features,
+.toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.guide-features article,
+.toolkit-grid article {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(10, 23, 34, 0.55);
+}
+
+.guide-features article > span {
+  display: block;
+  margin-bottom: 24px;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.guide-features h3 {
+  margin-bottom: 7px;
+  font-size: 1.04rem;
+}
+
+.guide-features p,
+.toolkit-grid span {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.toolkit {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: 40px;
+}
+
+.toolkit-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.toolkit-grid article {
+  display: grid;
+  gap: 6px;
 }
 
 .group-jump {
@@ -744,6 +1072,20 @@ footer p {
   .related-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .quick-facts,
+  .guide-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quick-facts div:nth-child(3) {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .quick-facts div:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
 }
 
 @media (max-width: 680px) {
@@ -794,8 +1136,37 @@ footer p {
 
   .interactive-callout,
   footer,
-  .docs-group > header {
+  .docs-group > header,
+  .reference-card,
+  .toolkit {
     display: block;
+  }
+
+  .tool-summary,
+  .tutorial-panel,
+  .checklist,
+  .guide-features,
+  .toolkit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-summary div + div {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .reference-card .button {
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  .guide-overview,
+  .toolkit {
+    padding: 44px 0;
+  }
+
+  .toolkit-grid {
+    margin-top: 22px;
   }
 
   .interactive-callout .button {

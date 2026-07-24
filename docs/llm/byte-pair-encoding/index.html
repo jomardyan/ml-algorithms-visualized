@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#07121c">
-  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-S30y0fMsU95FpgoHzUYPREha/0fwzbYmeGVlMuLVj34=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
-  <title>Byte Pair Encoding Explained | AlgoViz</title>
-  <meta name="description" content="Learn Byte Pair Encoding: Builds a compact vocabulary by repeatedly merging frequent neighboring symbols. Explore how it works, its formula, applications…">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-rwLJbyMLn0LqahF7RXKdeGTEyL4vQrjclAqrAkDqplU=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>Byte Pair Encoding Tutorial &amp; Python Guide | AlgoViz</title>
+  <meta name="description" content="Learn Byte Pair Encoding with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Hugging Face Tokenizers example, including…">
   <meta name="author" content="Algorithms Visualized">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/llm/byte-pair-encoding/">
   <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/llm/byte-pair-encoding/">
   <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/llm/byte-pair-encoding/">
-  <meta property="og:title" content="Byte Pair Encoding Explained | AlgoViz">
-  <meta property="og:description" content="Learn Byte Pair Encoding: Builds a compact vocabulary by repeatedly merging frequent neighboring symbols. Explore how it works, its formula, applications…">
+  <meta property="og:title" content="Byte Pair Encoding Tutorial &amp; Python Guide | AlgoViz">
+  <meta property="og:description" content="Learn Byte Pair Encoding with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Hugging Face Tokenizers example, including…">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Algorithms Visualized">
   <meta property="og:locale" content="en_US">
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Byte Pair Encoding Explained | AlgoViz">
-  <meta name="twitter:description" content="Learn Byte Pair Encoding: Builds a compact vocabulary by repeatedly merging frequent neighboring symbols. Explore how it works, its formula, applications…">
+  <meta name="twitter:title" content="Byte Pair Encoding Tutorial &amp; Python Guide | AlgoViz">
+  <meta name="twitter:description" content="Learn Byte Pair Encoding with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Hugging Face Tokenizers example, including…">
   <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../docs.css">
@@ -39,7 +39,7 @@
       "additionalType": "https://schema.org/TechArticle",
       "@id": "https://algorithms.lolisoft.eu/docs/llm/byte-pair-encoding/#article",
       "headline": "Byte Pair Encoding explained",
-      "description": "Learn Byte Pair Encoding: Builds a compact vocabulary by repeatedly merging frequent neighboring symbols. Explore how it works, its formula, applications…",
+      "description": "Learn Byte Pair Encoding with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Hugging Face Tokenizers example, including…",
       "url": "https://algorithms.lolisoft.eu/docs/llm/byte-pair-encoding/",
       "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/llm/byte-pair-encoding/",
       "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
@@ -52,6 +52,8 @@
         "Tokenization",
         "Byte Pair Encoding algorithm",
         "Byte Pair Encoding Python",
+        "Byte Pair Encoding tutorial",
+        "Hugging Face Tokenizers",
         "LLM Algorithms"
       ],
       "author": {
@@ -74,7 +76,13 @@
       },
       "educationalLevel": "Beginner to intermediate",
       "learningResourceType": "Algorithm documentation",
-      "genre": "Technical documentation"
+      "genre": "Technical documentation",
+      "mentions": {
+        "@type": "SoftwareApplication",
+        "name": "Hugging Face Tokenizers",
+        "applicationCategory": "DeveloperApplication",
+        "url": "https://huggingface.co/docs/tokenizers/main/en/quicktour"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -135,16 +143,17 @@
     <article>
       <header class="article-hero">
         <div class="article-kicker"><span></span>LLM Algorithms · 1 of 10</div>
-        <h1>Byte Pair Encoding explained</h1>
-        <p class="article-lead">Builds a compact vocabulary by repeatedly merging frequent neighboring symbols.</p>
+        <h1>Byte Pair Encoding tutorial</h1>
+        <p class="article-lead">Builds a compact vocabulary by repeatedly merging frequent neighboring symbols. Learn the concept, implement it from scratch, and apply it with Hugging Face Tokenizers.</p>
         <div class="hero-actions">
           <a class="button primary" href="../../../#llm/byte-pair-encoding">Explore the interactive visualization <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+          <a class="button secondary" href="#library-tutorial">Open practical tutorial</a>
         </div>
         <dl class="quick-facts">
           <div><dt>Category</dt><dd>Tokenization</dd></div>
           <div><dt>Core idea</dt><dd><code>(a,b)* = arg max₍ₐ,ᵦ₎ count(a,b),   V ← V ∪ {ab}</code></dd></div>
           <div><dt>Typical use</dt><dd>Open-vocabulary tokenization for GPT-style language models.</dd></div>
+          <div><dt>Practical tool</dt><dd>Hugging Face Tokenizers</dd></div>
         </dl>
       </header>
 
@@ -154,16 +163,39 @@
             <p class="section-label">Overview</p>
             <h2>What is Byte Pair Encoding?</h2>
             <p>Byte Pair Encoding is a tokenization technique. Builds a compact vocabulary by repeatedly merging frequent neighboring symbols. Its central idea is summarized by <span class="inline-math" role="math">(a,b)* = arg max₍ₐ,ᵦ₎ count(a,b),   V ← V ∪ {ab}</span>.</p>
-            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+            <p>This guide connects theory to practice. You will trace the input, intermediate process, and output; decode the notation; run a dependency-light implementation; then repeat the workflow with Hugging Face Tokenizers and evaluate the result.</p>
+            <div class="learning-objectives">
+              <h3>By the end of this tutorial, you will be able to</h3>
+              <ul>
+                <li>Explain when Byte Pair Encoding is appropriate and what assumptions it makes.</li>
+                <li>Read its mathematical notation or complexity statement without guessing what the symbols mean.</li>
+                <li>Follow and modify a from-scratch Python implementation.</li>
+                <li>Build a practical workflow with Hugging Face Tokenizers and choose useful evaluation checks.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="prerequisites">
+            <p class="section-label">Preparation</p>
+            <h2>Prerequisites and tools</h2>
+            <p>You do not need an advanced software stack. Start with a recent Python environment and the fundamentals below, then install only the packages used by the practical example.</p>
+            <ul class="bullet-list"><li>Comfort with Python, tensor shapes, matrix multiplication, and probability distributions.</li><li>A working understanding of token sequences, embeddings, batches, and attention masks.</li><li>Enough memory to run the small tensor example; pretrained-model tutorials may also download model weights.</li></ul>
+            <div class="tool-summary">
+              <div><span>Language</span><strong>Python 3</strong></div>
+              <div><span>Primary library</span><strong>Hugging Face Tokenizers</strong></div>
+              <div><span>Learning mode</span><strong>From scratch + library</strong></div>
+            </div>
           </section>
 
           <section id="how-it-works">
             <p class="section-label">Process</p>
             <h2>How Byte Pair Encoding works</h2>
-            <ol class="process-list">
+            <ol class="process-list process-list-detailed">
               <li><span>1</span><div><h3>Input</h3><p>Raw text represented as characters or bytes.</p></div></li>
-              <li><span>2</span><div><h3>Algorithm process</h3><p>Count adjacent pairs, merge the most frequent pair, and repeat.</p></div></li>
-              <li><span>3</span><div><h3>Output</h3><p>A sequence of reusable subword token IDs.</p></div></li>
+              <li><span>2</span><div><h3>Prepare and configure</h3><p>Check shapes, value ranges, ordering assumptions, missing values, and the parameters that control the algorithm’s behavior.</p></div></li>
+              <li><span>3</span><div><h3>Algorithm process</h3><p>Count adjacent pairs, merge the most frequent pair, and repeat.</p></div></li>
+              <li><span>4</span><div><h3>Output</h3><p>A sequence of reusable subword token IDs.</p></div></li>
+              <li><span>5</span><div><h3>Validate</h3><p>Measure vocabulary size, average tokens per document, and unknown-token behavior on held-out text.</p></div></li>
             </ol>
           </section>
 
@@ -189,7 +221,7 @@
 
           <section id="python-implementation">
             <p class="section-label">Implementation</p>
-            <h2>Byte Pair Encoding in Python</h2>
+            <h2>Byte Pair Encoding from scratch in Python</h2>
             <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
             <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
             <pre><code>from collections import Counter
@@ -207,6 +239,92 @@ for _ in range(6):
                 word[i:i + 2] = [&quot;&quot;.join(best)]
             else:
                 i += 1</code></pre>
+            <div class="code-note">
+              <strong>How to use this example</strong>
+              <p>Run it once unchanged, inspect the output, and then alter one input or parameter. The compact implementation is designed for learning; use the tested library workflow below for real projects.</p>
+            </div>
+          </section>
+
+          <section id="library-tutorial">
+            <p class="section-label">Practical tutorial</p>
+            <h2>Build Byte Pair Encoding with Hugging Face Tokenizers</h2>
+            <p>Tokenizers provides a fast BPE model, configurable pre-tokenization, vocabulary training, and encoding APIs.</p>
+            <div class="tutorial-panel">
+              <div>
+                <span class="tutorial-eyebrow">Recommended environment</span>
+                <h3>JupyterLab, Google Colab, or VS Code</h3>
+                <p>Create an isolated virtual environment for a local project, or paste the cells into a hosted notebook. Pin package versions before deploying a reproducible application.</p>
+              </div>
+              <div class="install-command">
+                <span>Install the required package</span>
+                <code>python -m pip install tokenizers</code>
+              </div>
+            </div>
+            <ol class="tutorial-steps">
+              <li><strong>Prepare the data.</strong><span>Raw text represented as characters or bytes. Validate its shape, type, range, and ordering before training or execution.</span></li>
+              <li><strong>Configure the algorithm.</strong><span>Begin with explicit, conservative parameters and a fixed random seed whenever the library supports one.</span></li>
+              <li><strong>Fit or execute.</strong><span>Count adjacent pairs, merge the most frequent pair, and repeat.</span></li>
+              <li><strong>Inspect the result.</strong><span>A sequence of reusable subword token IDs. Then apply the evaluation checks in the next section.</span></li>
+            </ol>
+            <div class="code-heading"><span>Python</span><span>Hugging Face Tokenizers workflow</span></div>
+            <pre><code>from tokenizers import Tokenizer
+from tokenizers.models import BPE
+from tokenizers.pre_tokenizers import Whitespace
+from tokenizers.trainers import BpeTrainer
+
+corpus = [
+    &quot;lower newer lowest&quot;,
+    &quot;tokenization creates reusable subwords&quot;,
+    &quot;new words can share learned pieces&quot;,
+]
+tokenizer = Tokenizer(BPE(unk_token=&quot;[UNK]&quot;))
+tokenizer.pre_tokenizer = Whitespace()
+trainer = BpeTrainer(vocab_size=80, special_tokens=[&quot;[UNK]&quot;])
+tokenizer.train_from_iterator(corpus, trainer=trainer)
+
+encoded = tokenizer.encode(&quot;lowest newer&quot;)
+print(encoded.tokens)
+print(encoded.ids)
+print(tokenizer.decode(encoded.ids))</code></pre>
+            <p class="official-reference">API details and version-specific options: <a href="https://huggingface.co/docs/tokenizers/main/en/quicktour" rel="noopener noreferrer">official Hugging Face Tokenizers reference →</a></p>
+          </section>
+
+          <section id="evaluation">
+            <p class="section-label">Evaluation</p>
+            <h2>How to evaluate the result</h2>
+            <p>A successful run is not enough. Evaluate the output against the intended use, compare it with a simple baseline, and preserve a genuinely unseen test case whenever the task involves learned parameters.</p>
+            <ul class="insight-list evaluation-list"><li>Measure vocabulary size, average tokens per document, and unknown-token behavior on held-out text.</li><li>Inspect segmentations for rare words, numbers, whitespace, and multiple writing systems.</li></ul>
+            <div class="note-card">
+              <strong>Reproducibility check</strong>
+              <p>Record the data version, package versions, parameters, random seeds, and evaluation procedure. Re-run the same workflow before publishing a benchmark or deploying a model.</p>
+            </div>
+          </section>
+
+          <section id="pitfalls">
+            <p class="section-label">Common mistakes</p>
+            <h2>Pitfalls and how to avoid them</h2>
+            <p>These failure modes are common in tutorials and production systems. Treat them as review questions, not just after-the-fact debugging advice.</p>
+            <ul class="insight-list pitfall-list"><li>Pre-tokenization choices change which adjacent pairs can merge.</li><li>A vocabulary trained on one domain can fragment another domain poorly.</li><li>Special tokens must be reserved consistently before model training.</li></ul>
+          </section>
+
+          <section id="production-checklist">
+            <p class="section-label">Project checklist</p>
+            <h2>Before using Byte Pair Encoding in a project</h2>
+            <ul class="checklist"><li><span aria-hidden="true">✓</span>Write down every tensor shape and mask convention before composing layers.</li><li><span aria-hidden="true">✓</span>Test a tiny deterministic case against a simple reference implementation.</li><li><span aria-hidden="true">✓</span>Separate training behavior from autoregressive inference and disable dropout for evaluation.</li><li><span aria-hidden="true">✓</span>Measure quality, latency, peak memory, and sequence-length scaling together.</li><li><span aria-hidden="true">✓</span>Pin model, tokenizer, framework, and generation-configuration versions.</li></ul>
+          </section>
+
+          <section id="references">
+            <p class="section-label">Further reading</p>
+            <h2>Official documentation and next steps</h2>
+            <div class="reference-card">
+              <div>
+                <span>Primary software reference</span>
+                <strong>Hugging Face Tokenizers</strong>
+                <p>Use the official documentation to confirm supported parameters, current defaults, input requirements, and version changes.</p>
+              </div>
+              <a class="button secondary" href="https://huggingface.co/docs/tokenizers/main/en/quicktour" rel="noopener noreferrer">Read official documentation →</a>
+            </div>
+            <p>This guide is an educational introduction, not a substitute for domain validation. For consequential applications, review the source documentation, test against representative data, and involve a subject-matter expert.</p>
           </section>
 
           <section id="interactive-lesson" class="interactive-callout">
@@ -231,10 +349,16 @@ for _ in range(6):
           <strong>On this page</strong>
           <nav aria-label="Table of contents">
             <a href="#overview">Overview</a>
+            <a href="#prerequisites">Prerequisites</a>
             <a href="#how-it-works">How it works</a>
             <a href="#formula">Formula and intuition</a>
             <a href="#applications">When to use it</a>
-            <a href="#python-implementation">Python implementation</a>
+            <a href="#python-implementation">From-scratch Python</a>
+            <a href="#library-tutorial">Hugging Face Tokenizers tutorial</a>
+            <a href="#evaluation">Evaluation</a>
+            <a href="#pitfalls">Pitfalls</a>
+            <a href="#production-checklist">Project checklist</a>
+            <a href="#references">Official reference</a>
             <a href="#related">Related guides</a>
           </nav>
           <div class="updated">

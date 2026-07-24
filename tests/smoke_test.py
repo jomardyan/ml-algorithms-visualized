@@ -7,9 +7,11 @@ import base64
 import hashlib
 import json
 import re
+import runpy
 import struct
 import sys
 from collections import Counter
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -174,6 +176,35 @@ def check_catalog() -> None:
         except SyntaxError as error:
             raise AssertionError(f"Python example {index} is invalid: {error}") from error
 
+    tutorials = runpy.run_path(str(ROOT / "scripts" / "tutorial_content.py"))["PRACTICAL_TUTORIALS"]
+    if set(tutorials) != set(names):
+        fail("Practical library tutorials are out of sync with the algorithm catalog")
+    allowed_reference_hosts = {
+        "scikit-learn.org",
+        "docs.pytorch.org",
+        "huggingface.co",
+        "gymnasium.farama.org",
+        "docs.python.org",
+    }
+    for name, tutorial in tutorials.items():
+        required_fields = {"library", "install", "reference", "why", "code", "evaluate", "pitfalls"}
+        if set(tutorial) != required_fields:
+            fail(f"{name} practical tutorial fields are incomplete")
+        reference = urlsplit(tutorial["reference"])
+        if reference.scheme != "https" or reference.netloc not in allowed_reference_hosts:
+            fail(f"{name} must link to an official HTTPS software reference")
+        if not (
+            tutorial["install"].startswith("python -m pip install ")
+            or tutorial["install"] == "python --version"
+        ):
+            fail(f"{name} must provide a portable Python setup command")
+        if len(tutorial["evaluate"]) < 2 or len(tutorial["pitfalls"]) < 3:
+            fail(f"{name} needs comprehensive evaluation and pitfall guidance")
+        try:
+            ast.parse(tutorial["code"])
+        except SyntaxError as error:
+            raise AssertionError(f"{name} practical library example is invalid: {error}") from error
+
     notation_source = (ROOT / "math-notation.js").read_text(encoding="utf-8")
     notation_match = re.search(r"Object\.freeze\(\s*(\{.*\})\s*\);", notation_source, flags=re.DOTALL)
     if not notation_match:
@@ -267,6 +298,11 @@ def check_documentation() -> None:
         fail(f"Documentation pages are out of sync; missing={missing}, extra={extra}")
 
     headers = (ROOT / "_headers").read_text(encoding="utf-8")
+    tutorials = runpy.run_path(str(ROOT / "scripts" / "tutorial_content.py"))["PRACTICAL_TUTORIALS"]
+    tutorial_by_path = {
+        docs_root / group / re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") / "index.html": tutorials[name]
+        for name, group in zip(names, group_names)
+    }
     canonical_urls: set[str] = set()
     page_titles: set[str] = set()
     pages_to_check = [docs_root / "index.html", *sorted(pages)]
@@ -279,7 +315,7 @@ def check_documentation() -> None:
             fail(f"{path.relative_to(ROOT)} must contain exactly one h1")
 
         title_match = re.search(r"<title>(.*?)</title>", source, flags=re.DOTALL)
-        title = title_match.group(1).strip() if title_match else ""
+        title = unescape(title_match.group(1).strip()) if title_match else ""
         if not 24 <= len(title) <= 65:
             fail(f"{path.relative_to(ROOT)} title length is {len(title)}, expected 24-65")
         if title in page_titles:
@@ -331,6 +367,21 @@ def check_documentation() -> None:
         if path != docs_root / "index.html":
             if 'class="math-expression" role="math"' not in source or 'class="formula-notation"' not in source:
                 fail(f"{path.relative_to(ROOT)} is missing readable mathematical notation")
+            required_sections = {
+                "overview", "prerequisites", "how-it-works", "formula", "applications",
+                "python-implementation", "library-tutorial", "evaluation", "pitfalls",
+                "production-checklist", "references", "interactive-lesson", "related",
+            }
+            missing_sections = sorted(required_sections - set(parser.ids))
+            if missing_sections:
+                fail(f"{path.relative_to(ROOT)} is missing guide sections: {', '.join(missing_sections)}")
+            tutorial = tutorial_by_path[path]
+            if parser.tags["pre"] < 2:
+                fail(f"{path.relative_to(ROOT)} must include from-scratch and library Python examples")
+            if tutorial["library"] not in source or tutorial["reference"] not in source:
+                fail(f"{path.relative_to(ROOT)} is missing its practical library tutorial or official reference")
+            if source.count('class="tutorial-steps"') != 1 or source.count("pitfall-list") != 1:
+                fail(f"{path.relative_to(ROOT)} practical tutorial structure is incomplete")
 
         for reference in parser.references:
             parsed = urlsplit(reference)

@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#07121c">
-  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-YAuYSpSSoEabw7WKJW+tIvZWjCQ9Xu6HvV8HWkp2iB4=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
-  <title>Q-Learning Explained | AlgoViz</title>
-  <meta name="description" content="Learn Q-Learning: Learns the long-term value of actions by exploring rewards in an environment. Explore how it works, its formula, applications, and Python…">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;sha256-IKLwV2ZN/p2JPB5pbQEyUGTiZTue7yEetOMTqjturtk=&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">
+  <title>Q-Learning Tutorial &amp; Python Guide | AlgoViz</title>
+  <meta name="description" content="Learn Q-Learning with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Gymnasium and NumPy example, including evaluation and…">
   <meta name="author" content="Algorithms Visualized">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://algorithms.lolisoft.eu/docs/ml/q-learning/">
   <link rel="alternate" hreflang="en" href="https://algorithms.lolisoft.eu/docs/ml/q-learning/">
   <link rel="alternate" hreflang="x-default" href="https://algorithms.lolisoft.eu/docs/ml/q-learning/">
-  <meta property="og:title" content="Q-Learning Explained | AlgoViz">
-  <meta property="og:description" content="Learn Q-Learning: Learns the long-term value of actions by exploring rewards in an environment. Explore how it works, its formula, applications, and Python…">
+  <meta property="og:title" content="Q-Learning Tutorial &amp; Python Guide | AlgoViz">
+  <meta property="og:description" content="Learn Q-Learning with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Gymnasium and NumPy example, including evaluation and…">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Algorithms Visualized">
   <meta property="og:locale" content="en_US">
@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Algorithms Visualized interactive learning studio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Q-Learning Explained | AlgoViz">
-  <meta name="twitter:description" content="Learn Q-Learning: Learns the long-term value of actions by exploring rewards in an environment. Explore how it works, its formula, applications, and Python…">
+  <meta name="twitter:title" content="Q-Learning Tutorial &amp; Python Guide | AlgoViz">
+  <meta name="twitter:description" content="Learn Q-Learning with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Gymnasium and NumPy example, including evaluation and…">
   <meta name="twitter:image" content="https://algorithms.lolisoft.eu/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
   <link rel="stylesheet" href="../../docs.css">
@@ -39,7 +39,7 @@
       "additionalType": "https://schema.org/TechArticle",
       "@id": "https://algorithms.lolisoft.eu/docs/ml/q-learning/#article",
       "headline": "Q-Learning explained",
-      "description": "Learn Q-Learning: Learns the long-term value of actions by exploring rewards in an environment. Explore how it works, its formula, applications, and Python…",
+      "description": "Learn Q-Learning with a step-by-step tutorial, clear formula, from-scratch Python, and a practical Gymnasium and NumPy example, including evaluation and…",
       "url": "https://algorithms.lolisoft.eu/docs/ml/q-learning/",
       "mainEntityOfPage": "https://algorithms.lolisoft.eu/docs/ml/q-learning/",
       "image": "https://algorithms.lolisoft.eu/assets/social-card.png",
@@ -52,6 +52,8 @@
         "Reinforcement learning",
         "Q-Learning algorithm",
         "Q-Learning Python",
+        "Q-Learning tutorial",
+        "Gymnasium and NumPy",
         "Machine Learning"
       ],
       "author": {
@@ -74,7 +76,13 @@
       },
       "educationalLevel": "Beginner to intermediate",
       "learningResourceType": "Algorithm documentation",
-      "genre": "Technical documentation"
+      "genre": "Technical documentation",
+      "mentions": {
+        "@type": "SoftwareApplication",
+        "name": "Gymnasium and NumPy",
+        "applicationCategory": "DeveloperApplication",
+        "url": "https://gymnasium.farama.org/environments/toy_text/frozen_lake/"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -135,16 +143,17 @@
     <article>
       <header class="article-hero">
         <div class="article-kicker"><span></span>Machine Learning · 18 of 20</div>
-        <h1>Q-Learning explained</h1>
-        <p class="article-lead">Learns the long-term value of actions by exploring rewards in an environment.</p>
+        <h1>Q-Learning tutorial</h1>
+        <p class="article-lead">Learns the long-term value of actions by exploring rewards in an environment. Learn the concept, implement it from scratch, and apply it with Gymnasium and NumPy.</p>
         <div class="hero-actions">
           <a class="button primary" href="../../../#ml/q-learning">Explore the interactive visualization <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#python-implementation">View Python implementation</a>
+          <a class="button secondary" href="#library-tutorial">Open practical tutorial</a>
         </div>
         <dl class="quick-facts">
           <div><dt>Category</dt><dd>Reinforcement learning</dd></div>
           <div><dt>Core idea</dt><dd><code>Q(s,a) ← Q(s,a) + α[r + γ maxₐ′ Q(s′,a′) − Q(s,a)]</code></dd></div>
           <div><dt>Typical use</dt><dd>Navigation, scheduling, games, and sequential decision-making.</dd></div>
+          <div><dt>Practical tool</dt><dd>Gymnasium and NumPy</dd></div>
         </dl>
       </header>
 
@@ -154,16 +163,39 @@
             <p class="section-label">Overview</p>
             <h2>What is Q-Learning?</h2>
             <p>Q-Learning is a reinforcement learning technique. Learns the long-term value of actions by exploring rewards in an environment. Its central idea is summarized by <span class="inline-math" role="math">Q(s,a) ← Q(s,a) + α[r + γ maxₐ′ Q(s′,a′) − Q(s,a)]</span>.</p>
-            <p>Use this guide to understand the data it receives, the transformation it performs, the result it produces, and a readable Python implementation. The companion visualization lets you inspect the process step by step.</p>
+            <p>This guide connects theory to practice. You will trace the input, intermediate process, and output; decode the notation; run a dependency-light implementation; then repeat the workflow with Gymnasium and NumPy and evaluate the result.</p>
+            <div class="learning-objectives">
+              <h3>By the end of this tutorial, you will be able to</h3>
+              <ul>
+                <li>Explain when Q-Learning is appropriate and what assumptions it makes.</li>
+                <li>Read its mathematical notation or complexity statement without guessing what the symbols mean.</li>
+                <li>Follow and modify a from-scratch Python implementation.</li>
+                <li>Build a practical workflow with Gymnasium and NumPy and choose useful evaluation checks.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="prerequisites">
+            <p class="section-label">Preparation</p>
+            <h2>Prerequisites and tools</h2>
+            <p>You do not need an advanced software stack. Start with a recent Python environment and the fundamentals below, then install only the packages used by the practical example.</p>
+            <ul class="bullet-list"><li>Comfort with Python functions, NumPy arrays, and basic descriptive statistics.</li><li>A clear distinction between training data, validation data, and untouched test data.</li><li>Familiarity with features, targets, preprocessing, and task-appropriate evaluation metrics.</li></ul>
+            <div class="tool-summary">
+              <div><span>Language</span><strong>Python 3</strong></div>
+              <div><span>Primary library</span><strong>Gymnasium and NumPy</strong></div>
+              <div><span>Learning mode</span><strong>From scratch + library</strong></div>
+            </div>
           </section>
 
           <section id="how-it-works">
             <p class="section-label">Process</p>
             <h2>How Q-Learning works</h2>
-            <ol class="process-list">
+            <ol class="process-list process-list-detailed">
               <li><span>1</span><div><h3>Input</h3><p>States, available actions, rewards, and observed next states.</p></div></li>
-              <li><span>2</span><div><h3>Algorithm process</h3><p>Update action values from reward plus the best future value.</p></div></li>
-              <li><span>3</span><div><h3>Output</h3><p>A policy that chooses the highest-value action in each state.</p></div></li>
+              <li><span>2</span><div><h3>Prepare and configure</h3><p>Check shapes, value ranges, ordering assumptions, missing values, and the parameters that control the algorithm’s behavior.</p></div></li>
+              <li><span>3</span><div><h3>Algorithm process</h3><p>Update action values from reward plus the best future value.</p></div></li>
+              <li><span>4</span><div><h3>Output</h3><p>A policy that chooses the highest-value action in each state.</p></div></li>
+              <li><span>5</span><div><h3>Validate</h3><p>Evaluate the greedy policy over many episodes without exploration and report mean return plus success rate.</p></div></li>
             </ol>
           </section>
 
@@ -189,7 +221,7 @@
 
           <section id="python-implementation">
             <p class="section-label">Implementation</p>
-            <h2>Q-Learning in Python</h2>
+            <h2>Q-Learning from scratch in Python</h2>
             <p>This dependency-light example emphasizes the algorithm’s mechanics so each important step remains visible.</p>
             <div class="code-heading"><span>Python</span><span>Educational implementation</span></div>
             <pre><code>import numpy as np
@@ -209,6 +241,94 @@ for _ in range(1000):
         target = reward + gamma * Q[nxt[0], nxt[1]].max()
         Q[state[0], state[1], action] += alpha * (target - Q[state[0], state[1], action])
         state = nxt</code></pre>
+            <div class="code-note">
+              <strong>How to use this example</strong>
+              <p>Run it once unchanged, inspect the output, and then alter one input or parameter. The compact implementation is designed for learning; use the tested library workflow below for real projects.</p>
+            </div>
+          </section>
+
+          <section id="library-tutorial">
+            <p class="section-label">Practical tutorial</p>
+            <h2>Build Q-Learning with Gymnasium and NumPy</h2>
+            <p>Gymnasium supplies a standard environment API while NumPy holds the tabular action-value function.</p>
+            <div class="tutorial-panel">
+              <div>
+                <span class="tutorial-eyebrow">Recommended environment</span>
+                <h3>JupyterLab, Google Colab, or VS Code</h3>
+                <p>Create an isolated virtual environment for a local project, or paste the cells into a hosted notebook. Pin package versions before deploying a reproducible application.</p>
+              </div>
+              <div class="install-command">
+                <span>Install the required package</span>
+                <code>python -m pip install numpy gymnasium</code>
+              </div>
+            </div>
+            <ol class="tutorial-steps">
+              <li><strong>Prepare the data.</strong><span>States, available actions, rewards, and observed next states. Validate its shape, type, range, and ordering before training or execution.</span></li>
+              <li><strong>Configure the algorithm.</strong><span>Begin with explicit, conservative parameters and a fixed random seed whenever the library supports one.</span></li>
+              <li><strong>Fit or execute.</strong><span>Update action values from reward plus the best future value.</span></li>
+              <li><strong>Inspect the result.</strong><span>A policy that chooses the highest-value action in each state. Then apply the evaluation checks in the next section.</span></li>
+            </ol>
+            <div class="code-heading"><span>Python</span><span>Gymnasium and NumPy workflow</span></div>
+            <pre><code>import gymnasium as gym
+import numpy as np
+
+env = gym.make(&quot;FrozenLake-v1&quot;, is_slippery=False)
+Q = np.zeros((env.observation_space.n, env.action_space.n))
+rng = np.random.default_rng(7)
+alpha, gamma = 0.2, 0.95
+
+for episode in range(5000):
+    state, _ = env.reset(seed=episode)
+    terminated = truncated = False
+    epsilon = max(0.02, 1 - episode / 3500)
+    while not (terminated or truncated):
+        action = rng.integers(4) if rng.random() &lt; epsilon else Q[state].argmax()
+        nxt, reward, terminated, truncated, _ = env.step(action)
+        target = reward + gamma * Q[nxt].max() * (not terminated)
+        Q[state, action] += alpha * (target - Q[state, action])
+        state = nxt
+
+print(&quot;greedy policy:&quot;, Q.argmax(axis=1).reshape(4, 4))
+env.close()</code></pre>
+            <p class="official-reference">API details and version-specific options: <a href="https://gymnasium.farama.org/environments/toy_text/frozen_lake/" rel="noopener noreferrer">official Gymnasium and NumPy reference →</a></p>
+          </section>
+
+          <section id="evaluation">
+            <p class="section-label">Evaluation</p>
+            <h2>How to evaluate the result</h2>
+            <p>A successful run is not enough. Evaluate the output against the intended use, compare it with a simple baseline, and preserve a genuinely unseen test case whenever the task involves learned parameters.</p>
+            <ul class="insight-list evaluation-list"><li>Evaluate the greedy policy over many episodes without exploration and report mean return plus success rate.</li><li>Plot episodic return and Q-value change to verify that learning has stabilized.</li></ul>
+            <div class="note-card">
+              <strong>Reproducibility check</strong>
+              <p>Record the data version, package versions, parameters, random seeds, and evaluation procedure. Re-run the same workflow before publishing a benchmark or deploying a model.</p>
+            </div>
+          </section>
+
+          <section id="pitfalls">
+            <p class="section-label">Common mistakes</p>
+            <h2>Pitfalls and how to avoid them</h2>
+            <p>These failure modes are common in tutorials and production systems. Treat them as review questions, not just after-the-fact debugging advice.</p>
+            <ul class="insight-list pitfall-list"><li>Do not bootstrap from terminal states.</li><li>Insufficient exploration can lock the agent into a poor policy.</li><li>A table becomes impractical when states or actions are continuous.</li></ul>
+          </section>
+
+          <section id="production-checklist">
+            <p class="section-label">Project checklist</p>
+            <h2>Before using Q-Learning in a project</h2>
+            <ul class="checklist"><li><span aria-hidden="true">✓</span>Define the prediction or discovery objective before selecting the algorithm.</li><li><span aria-hidden="true">✓</span>Split data before fitting preprocessing and tune only inside cross-validation.</li><li><span aria-hidden="true">✓</span>Record data versions, random seeds, features, hyperparameters, and evaluation metrics.</li><li><span aria-hidden="true">✓</span>Compare against a simple baseline and inspect errors by meaningful subgroups.</li><li><span aria-hidden="true">✓</span>Monitor input drift and real-world performance after deployment.</li></ul>
+          </section>
+
+          <section id="references">
+            <p class="section-label">Further reading</p>
+            <h2>Official documentation and next steps</h2>
+            <div class="reference-card">
+              <div>
+                <span>Primary software reference</span>
+                <strong>Gymnasium and NumPy</strong>
+                <p>Use the official documentation to confirm supported parameters, current defaults, input requirements, and version changes.</p>
+              </div>
+              <a class="button secondary" href="https://gymnasium.farama.org/environments/toy_text/frozen_lake/" rel="noopener noreferrer">Read official documentation →</a>
+            </div>
+            <p>This guide is an educational introduction, not a substitute for domain validation. For consequential applications, review the source documentation, test against representative data, and involve a subject-matter expert.</p>
           </section>
 
           <section id="interactive-lesson" class="interactive-callout">
@@ -233,10 +353,16 @@ for _ in range(1000):
           <strong>On this page</strong>
           <nav aria-label="Table of contents">
             <a href="#overview">Overview</a>
+            <a href="#prerequisites">Prerequisites</a>
             <a href="#how-it-works">How it works</a>
             <a href="#formula">Formula and intuition</a>
             <a href="#applications">When to use it</a>
-            <a href="#python-implementation">Python implementation</a>
+            <a href="#python-implementation">From-scratch Python</a>
+            <a href="#library-tutorial">Gymnasium and NumPy tutorial</a>
+            <a href="#evaluation">Evaluation</a>
+            <a href="#pitfalls">Pitfalls</a>
+            <a href="#production-checklist">Project checklist</a>
+            <a href="#references">Official reference</a>
             <a href="#related">Related guides</a>
           </nav>
           <div class="updated">

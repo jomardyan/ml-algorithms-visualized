@@ -106,7 +106,7 @@ Upload the project files to the document root for that domain, preserving the ex
 
 ## SEO
 
-The repository includes a crawlable documentation hub and one standalone HTML guide for every algorithm. Each guide has a unique title and description, canonical and alternate-language links, Open Graph and Twitter metadata, breadcrumbs, Article JSON-LD with a TechArticle additional type, semantic headings, internal links, and readable Python. The site also includes WebSite/WebApplication/Course JSON-LD, a 1200×630 social preview, install icons, and these discovery files:
+The repository includes a crawlable documentation hub and one standalone HTML guide for every algorithm. Each comprehensive guide combines prerequisites, learning objectives, a process explanation, professional notation, a from-scratch Python implementation, a practical tutorial with a commonly used library, evaluation guidance, pitfalls, a project checklist, an interactive lesson, and an official software reference. Every page also has a unique title and description, canonical and alternate-language links, Open Graph and Twitter metadata, breadcrumbs, Article JSON-LD with a TechArticle additional type, semantic headings, and contextual internal links. The site includes WebSite/WebApplication/Course JSON-LD, a 1200×630 social preview, install icons, and these discovery files:
 
 All 40 lessons share a reviewed notation catalog in `math-notation.js`. Formula cards use a mathematical font stack, semantic `role="math"` markup, responsive wrapping, and a visible explanation of every symbol. Sorting guides distinguish exact Θ bounds from O upper bounds and state their assumptions.
 
@@ -125,7 +125,7 @@ python scripts/configure_seo.py https://example.com/your-path/
 python tests/smoke_test.py
 ```
 
-`configure_seo.py` regenerates the documentation pages, their structured-data CSP hashes, and the sitemap after a URL change. To rebuild documentation after editing the catalog, run:
+`configure_seo.py` regenerates the documentation pages, their structured-data CSP hashes, and the sitemap after a URL change. The practical scikit-learn, PyTorch, Hugging Face, Gymnasium, NumPy, and Python standard-library lessons are maintained in `scripts/tutorial_content.py`. To rebuild documentation after editing the catalog or tutorial content, run:
 
 ```bash
 python scripts/generate_docs.py
@@ -166,7 +166,8 @@ AlgorithmsVisualized/
 │   └── browser_smoke.py
 ├── scripts/
 │   ├── configure_seo.py
-│   └── generate_docs.py
+│   ├── generate_docs.py
+│   └── tutorial_content.py
 └── assets/
     ├── favicon.svg
     ├── social-card.png
