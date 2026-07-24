@@ -131,7 +131,7 @@ def check_html() -> None:
 
 
 def check_catalog() -> None:
-    source = (ROOT / "app.js").read_text(encoding="utf-8")
+    source = (ROOT / "assets" / "js" / "app.js").read_text(encoding="utf-8")
     names = re.findall(r"\bname:'([^']+)'", source)
     duplicates = [item for item, count in Counter(names).items() if count > 1]
     if duplicates:
@@ -205,7 +205,7 @@ def check_catalog() -> None:
         except SyntaxError as error:
             raise AssertionError(f"{name} practical library example is invalid: {error}") from error
 
-    notation_source = (ROOT / "math-notation.js").read_text(encoding="utf-8")
+    notation_source = (ROOT / "assets" / "js" / "math-notation.js").read_text(encoding="utf-8")
     notation_match = re.search(r"Object\.freeze\(\s*(\{.*\})\s*\);", notation_source, flags=re.DOTALL)
     if not notation_match:
         fail("math-notation.js does not contain a readable MATH_NOTATION object")
@@ -260,12 +260,12 @@ def check_production_files() -> None:
             fail(f"{font} is missing or is not a valid WOFF2 file")
     if not (ROOT / "assets" / "fonts" / "OFL-Carlito.txt").exists():
         fail("Carlito font license is missing")
-    stylesheet = (ROOT / "styles.css").read_text(encoding="utf-8")
+    stylesheet = (ROOT / "assets" / "css" / "styles.css").read_text(encoding="utf-8")
     if 'font-family: "Carlito"' not in stylesheet or "--font-sans:" not in stylesheet:
         fail("Carlito is not configured as the primary interface font")
 
     worker_path = ROOT / "service-worker.js"
-    pwa_path = ROOT / "pwa.js"
+    pwa_path = ROOT / "assets" / "js" / "pwa.js"
     if not worker_path.exists() or not pwa_path.exists():
         fail("PWA install scripts are missing")
     worker = worker_path.read_text(encoding="utf-8")
@@ -284,7 +284,7 @@ def check_documentation() -> None:
     if not (docs_root / "docs.css").exists() or not (docs_root / "index.html").exists():
         fail("Documentation index or stylesheet is missing")
 
-    source = (ROOT / "app.js").read_text(encoding="utf-8")
+    source = (ROOT / "assets" / "js" / "app.js").read_text(encoding="utf-8")
     names = re.findall(r"\bname:'([^']+)'", source)
     group_names = ["ml"] * 20 + ["sorting"] * 10 + ["llm"] * 10
     expected_paths = {

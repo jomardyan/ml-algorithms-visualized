@@ -1,12 +1,12 @@
-const CACHE_VERSION = 'algorithms-visualized-v3';
+const CACHE_VERSION = 'algorithms-visualized-v5';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
-  './math-notation.js',
-  './theme-init.js',
-  './pwa.js',
+  './assets/css/styles.css',
+  './assets/js/app.js',
+  './assets/js/math-notation.js',
+  './assets/js/theme-init.js',
+  './assets/js/pwa.js',
   './manifest.webmanifest',
   './docs/',
   './docs/docs.css',

@@ -1,0 +1,40 @@
+# Generated into the hosting package by scripts/build_hosting_package.py.
+# Upload this file only when the server uses Apache with AllowOverride enabled.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType application/xml .xml
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_headers.c>
+{{SECURITY_HEADERS}}
+
+  <FilesMatch "\.(?:css|js)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(?:png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=604800, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "^(?:index|404)\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <Files "service-worker.js">
+    Header set Cache-Control "no-cache"
+    Header set Service-Worker-Allowed "/"
+  </Files>
+  <Files "404.html">
+    Header set X-Robots-Tag "noindex, follow"
+  </Files>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>

@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local("Carlito"), url("assets/fonts/carlito-latin-400.woff2") format("woff2");
+  src: local("Carlito"), url("../fonts/carlito-latin-400.woff2") format("woff2");
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: local("Carlito Bold"), local("Carlito-Bold"), url("assets/fonts/carlito-latin-700.woff2") format("woff2");
+  src: local("Carlito Bold"), local("Carlito-Bold"), url("../fonts/carlito-latin-700.woff2") format("woff2");
 }
 
 :root {

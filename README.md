@@ -102,13 +102,21 @@ The site is a portable static bundle configured for:
 https://algorithms.lolisoft.eu/
 ```
 
-Upload the project files to the document root for that domain, preserving the existing paths for `assets/`, the JavaScript files, `manifest.webmanifest`, and `service-worker.js`. Serve the site over HTTPS so installation and offline support are available. `_headers` provides caching and security policies for hosts that support the Netlify-style headers format; on other servers, translate those rules into the host's configuration. The main page also carries a CSP meta policy.
+Create a clean, validated hosting package:
+
+```bash
+python scripts/build_hosting_package.py
+```
+
+Upload `dist/algorithms.lolisoft.eu-hosting.zip` and extract it directly into the domain's document root, or upload the contents of `dist/algorithms.lolisoft.eu/`. The package excludes repository documentation, tests, generators, editor settings, Git data, and scratch files. It includes `_headers` for compatible static hosts and a generated `.htaccess` with equivalent security headers plus caching, compression, MIME, 404, and directory-index rules for Apache.
+
+Serve the site over HTTPS so installation and offline support are available. The public runtime, PWA, crawler, and discovery files intentionally remain at the website root because browsers and search engines request them through those established URLs. Development code is organized under `scripts/`, `tests/`, and `hosting/`.
 
 ## SEO
 
 The repository includes a crawlable documentation hub and one standalone HTML guide for every algorithm. Each comprehensive guide combines prerequisites, learning objectives, a process explanation, professional notation, a from-scratch Python implementation, a practical tutorial with a commonly used library, evaluation guidance, pitfalls, a project checklist, an interactive lesson, and an official software reference. Every page also has a unique title and description, canonical and alternate-language links, Open Graph and Twitter metadata, breadcrumbs, Article JSON-LD with a TechArticle additional type, semantic headings, and contextual internal links. The site includes WebSite/WebApplication/Course JSON-LD, a 1200×630 social preview, install icons, and these discovery files:
 
-All 40 lessons share a reviewed notation catalog in `math-notation.js`. Formula cards use a mathematical font stack, semantic `role="math"` markup, responsive wrapping, and a visible explanation of every symbol. Sorting guides distinguish exact Θ bounds from O upper bounds and state their assumptions.
+All 40 lessons share a reviewed notation catalog in `assets/js/math-notation.js`. Formula cards use a mathematical font stack, semantic `role="math"` markup, responsive wrapping, and a visible explanation of every symbol. Sorting guides distinguish exact Θ bounds from O upper bounds and state their assumptions.
 
 - `sitemap.xml`
 - `robots.txt`
@@ -138,10 +146,6 @@ After deployment, submit `sitemap.xml` through Google Search Console. The sitema
 ```text
 AlgorithmsVisualized/
 ├── index.html
-├── styles.css
-├── app.js
-├── theme-init.js
-├── pwa.js
 ├── service-worker.js
 ├── 404.html
 ├── browserconfig.xml
@@ -165,10 +169,22 @@ AlgorithmsVisualized/
 │   ├── smoke_test.py
 │   └── browser_smoke.py
 ├── scripts/
+│   ├── build_hosting_package.py
 │   ├── configure_seo.py
 │   ├── generate_docs.py
 │   └── tutorial_content.py
+├── hosting/
+│   ├── README.md
+│   └── apache/
+│       └── .htaccess.template
 └── assets/
+    ├── css/
+    │   └── styles.css
+    ├── js/
+    │   ├── app.js
+    │   ├── math-notation.js
+    │   ├── pwa.js
+    │   └── theme-init.js
     ├── favicon.svg
     ├── social-card.png
     ├── overview.svg

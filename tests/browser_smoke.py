@@ -132,7 +132,10 @@ class SmokeHandler(http.server.SimpleHTTPRequestHandler):
         if route.path in ("", "/") and route.query == "smoke=1":
             html = (ROOT / "index.html").read_text(encoding="utf-8")
             html = re.sub(r'\s*<meta http-equiv="Content-Security-Policy"[^>]*>', "", html)
-            html = html.replace('<script src="theme-init.js"></script>', PRELUDE + '<script src="theme-init.js"></script>')
+            html = html.replace(
+                '<script src="assets/js/theme-init.js"></script>',
+                PRELUDE + '<script src="assets/js/theme-init.js"></script>',
+            )
             html = html.replace("</body>", AUDIT + "</body>")
             payload = html.encode("utf-8")
             self.send_response(200)

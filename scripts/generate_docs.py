@@ -19,8 +19,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS_ROOT = ROOT / "docs"
-APP_PATH = ROOT / "app.js"
-MATH_PATH = ROOT / "math-notation.js"
+APP_PATH = ROOT / "assets" / "js" / "app.js"
+MATH_PATH = ROOT / "assets" / "js" / "math-notation.js"
 CONFIG_PATH = ROOT / "seo.config.json"
 
 GROUPS = {
@@ -422,7 +422,7 @@ def algorithm_page(
                 "@type": "Article",
                 "additionalType": "https://schema.org/TechArticle",
                 "@id": canonical + "#article",
-                "headline": f"{algorithm.name} explained",
+                "headline": f"{algorithm.name} tutorial",
                 "description": description,
                 "url": canonical,
                 "mainEntityOfPage": canonical,
