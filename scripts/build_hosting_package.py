@@ -178,6 +178,14 @@ def validate_package(package_root: Path, public_url: str) -> dict[str, int]:
     ).read_text(encoding="utf-8"):
         raise ValueError("Packaged robots.txt does not advertise the canonical sitemap")
 
+    # The page policy blocks network access, but a worker with that same
+    # policy cannot install because cache.addAll() fetches the app shell.
+    apache = (package_root / ".htaccess").read_text(encoding="utf-8")
+    page_headers, _, worker_section = apache.partition('<Files "service-worker.js">')
+    worker_headers = worker_section.partition("</Files>")[0]
+    if "connect-src 'none'" not in page_headers or "connect-src 'self';" not in worker_headers:
+        raise ValueError("Check the separate page and offline worker connection policies")
+
     files = [path for path in package_root.rglob("*") if path.is_file()]
     return {
         "file_count": len(files),

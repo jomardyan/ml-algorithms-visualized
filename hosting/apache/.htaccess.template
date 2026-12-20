@@ -25,6 +25,8 @@ AddDefaultCharset UTF-8
     Header set Cache-Control "no-cache"
   </FilesMatch>
   <Files "service-worker.js">
+    # Only the offline worker needs to fetch same-origin files for its cache.
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'"
     Header set Cache-Control "no-cache"
     Header set Service-Worker-Allowed "/"
   </Files>
