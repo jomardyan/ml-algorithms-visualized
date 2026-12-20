@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'algorithms-visualized-v9';
+const CACHE_VERSION = 'algorithms-visualized-v10';
 const APP_SHELL = [
   './',
   './index.html',
@@ -35,39 +35,44 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith('algorithms-visualized-v') && key !== CACHE_VERSION)
+          .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
 });
 
+async function load(request) {
+  const navigation = request.mode === 'navigate';
+  const cache = await caches.open(CACHE_VERSION).catch(() => null);
+  const cached = cache && await cache.match(request, {ignoreSearch: navigation}).catch(() => null);
+  if (!navigation && cached) return cached;
+
+  try {
+    const response = await fetch(request);
+    if (response.status >= 500 && cached) return cached;
+    if (cache && response.status === 200 && response.type === 'basic' && !response.redirected
+        && !/\b(?:private|no-store)\b/i.test(response.headers.get('Cache-Control') || '')) {
+      // Finish the write before the worker goes idle. Storage failures must
+      // not prevent the browser displaying a successful network response.
+      await cache.put(request, response.clone()).catch(() => {});
+    }
+    return response;
+  } catch {
+    if (cached) return cached;
+    if (!navigation || !cache) return Response.error();
+    // Returning index.html at a nested URL breaks its relative assets.
+    // Send an unvisited guide to the precached directory at its actual URL.
+    const docs = new URL('./docs/', self.location.href);
+    const fallback = request.url.startsWith(docs.href) ? docs : new URL('./', self.location.href);
+    if (new URL(request.url).pathname === fallback.pathname) return Response.error();
+    return Response.redirect(fallback.href);
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
-
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, copy));
-          return response;
-        })
-        .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') return response;
-        const copy = response.clone();
-        caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, copy));
-        return response;
-      });
-    })
-  );
+  event.respondWith(load(event.request));
 });
