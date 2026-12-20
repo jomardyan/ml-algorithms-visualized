@@ -35,7 +35,7 @@ PUBLIC_FILES = (
     "service-worker.js",
     "sitemap.xml",
 )
-PUBLIC_DIRECTORIES = ("assets", "docs")
+PUBLIC_DIRECTORIES = ("assets", "docs", "lolisoft")
 FORBIDDEN_PACKAGE_NAMES = {
     ".git",
     ".github",

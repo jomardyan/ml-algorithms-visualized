@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'algorithms-visualized-v8';
+const CACHE_VERSION = 'algorithms-visualized-v9';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,8 +13,11 @@ const APP_SHELL = [
   './assets/favicon.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',
-  './assets/fonts/carlito-latin-400.woff2',
-  './assets/fonts/carlito-latin-700.woff2',
+  './lolisoft/site.css',
+  './lolisoft/base.css',
+  './lolisoft/workspace.webp',
+  './lolisoft/inter-latin-wght-normal-B-_oQOMI.woff2',
+  './lolisoft/manrope-latin-wght-normal-B6Sd7_ZV.woff2',
   './assets/prism/prism-tomorrow.css',
   './assets/prism/prism-core.min.js',
   './assets/prism/prism-python.min.js'

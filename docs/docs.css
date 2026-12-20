@@ -1,18 +1,4 @@
-@font-face {
-  font-family: "Carlito";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: local("Carlito"), url("../assets/fonts/carlito-latin-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Carlito";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: local("Carlito Bold"), local("Carlito-Bold"), url("../assets/fonts/carlito-latin-700.woff2") format("woff2");
-}
+@import url("../lolisoft/base.css");
 
 :root {
   color-scheme: dark;
@@ -28,8 +14,8 @@
   --blue: #7fa8ff;
   --purple: #bd8cff;
   --warm: #ffbf69;
-  --max-width: 1180px;
-  font-family: "Carlito", "Calibri", "Segoe UI", Arial, sans-serif;
+  --max-width: 1216px;
+  font-family: var(--ls-body);
   font-synthesis: none;
 }
 
@@ -486,7 +472,7 @@ code {
   padding-top: 14px;
   border-top: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
   color: var(--muted);
-  font-family: "Carlito", "Calibri", "Segoe UI", Arial, sans-serif;
+  font-family: var(--ls-body);
   font-size: .9rem;
   line-height: 1.5;
 }
@@ -1303,4 +1289,68 @@ footer p {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* The guides share the studio's type and colors, including system dark mode. */
+:root {
+  --bg: #0c182b;
+  --surface: #12223a;
+  --surface-2: #172d4c;
+  --text: #f2f8ff;
+  --muted: #b7c8e1;
+  --line: #2a4262;
+  --accent: #8dbaff;
+  --accent-soft: #1b355e;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: var(--ls-soft);
+    --text: var(--ls-ink);
+    --muted: var(--ls-muted);
+    --line: var(--ls-line);
+    --accent: var(--ls-blue);
+    --accent-soft: var(--ls-tint);
+  }
+}
+body { background: var(--bg); }
+.site-header { min-height: 83px; background: var(--surface); }
+.brand, h1, h2, h3, .docs-grid strong {
+  font-family: var(--ls-heading);
+  font-weight: 770;
+  letter-spacing: -.043em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.brand { font-size: 1.5rem; letter-spacing: -.052em; font-weight: 810; }
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  color: #fff;
+  background: var(--ls-blue);
+  border: none;
+  border-radius: var(--ls-radius);
+}
+.site-header nav { font-weight: 570; color: var(--text); }
+.button, .header-cta { border-radius: var(--ls-radius); font-weight: 620; }
+.header-cta, .button.primary { padding: 10px 19px; background: var(--ls-blue); color: #fff; border: 0; }
+.site-header nav .header-cta:hover, .button.primary:hover { color: #fff; background: var(--ls-blue-hover); }
+.button { min-height: 51px; font-size: .96rem; }
+h1, .docs-hero h1 {
+  font-size: clamp(2.4rem, 4.7vw, 4.15rem);
+  line-height: 1.08;
+  letter-spacing: -.052em;
+  font-weight: 795;
+  text-wrap: balance;
+}
+.article-kicker span { box-shadow: none; }
+.article-lead, .docs-hero > p { font-size: clamp(1.05rem, 1.3vw, 1.19rem); line-height: 1.65; }
+.docs-grid a, .quick-facts, .related-grid a { background: var(--surface); border-radius: var(--ls-card); }
+.docs-grid a:hover { transform: none; border-color: var(--accent); }
+@media (max-width: 900px) {
+  .site-header { min-height: 68px; flex-wrap: wrap; gap: 12px; }
+  .brand { font-size: 1.1rem; }
+  .site-header nav { flex-wrap: wrap; gap: 10px; font-size: .83rem; }
+  .header-cta { padding: 10px 12px; }
 }
