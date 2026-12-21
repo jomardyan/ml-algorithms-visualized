@@ -50,6 +50,14 @@ test('activation leaves unrelated caches intact', async () => {
   assert.deepEqual(w.removed, ['algorithms-visualized-v1']);
 });
 
+test('analytics frames and scripts bypass navigation fallbacks and cache writes', async () => {
+  const w = worker();
+  for (const path of ['/ga4/analytics.js', '/ga4/frame.html', '/ga4/frame.js', 'https://www.google-analytics.com/g/collect']) {
+    assert.equal(await w.visit(path), undefined);
+  }
+  assert.equal(w.items.size, 0);
+});
+
 test('an offline guide resolves the directory assets from the correct base', async () => {
   const w = worker();
   const redirect = await w.visit('docs/ml/linear-regression/');

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'algorithms-visualized-v11';
+const CACHE_VERSION = 'algorithms-visualized-v12';
 const APP_SHELL = [
   './',
   './index.html',
@@ -74,5 +74,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
+  // Consent decisions must use current code. Never redirect an offline
+  // analytics frame to the app itself or cache Google requests.
+  if (requestUrl.pathname.startsWith('/ga4/')) return;
   event.respondWith(load(event.request));
 });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" id="themeColor" content="#050d14">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i8d9Y7YHsNDuYdsbdutn+W4pNUX9izukGeBG6dJirNk='; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i8d9Y7YHsNDuYdsbdutn+W4pNUX9izukGeBG6dJirNk='; style-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="description" content="Learn 40 machine learning, LLM, and sorting algorithms through interactive animations, adjustable parameters, step-by-step explanations, and Python code.">
   <meta name="author" content="Algorithms Visualized">
   <meta name="application-name" content="Algorithms Visualized">
@@ -141,6 +141,7 @@
     ]
   }
   </script>
+  <script defer src="/ga4/analytics.js"></script>
 </head>
 <body>
   <div class="page-shell">
@@ -417,7 +418,10 @@
     </main>
 
     <footer>
-      <p>Browser-native Canvas and JavaScript. No framework, no install step.</p>
+      <div>
+        <p>Browser-native Canvas and JavaScript. No framework, no install step.</p>
+        <details><summary>Privacy and cookies</summary><p>Google Analytics 4 counts page views without analytics cookies before you choose. We use these cookies only with your permission. We remember your choice for 180 days. Choose “Stop analytics” in “Cookie settings” to stop measurement at any time.</p></details>
+      </div>
       <nav class="footer-links" aria-label="Site information">
         <a href="docs/">Documentation</a>
         <a href="sitemap.xml">Sitemap</a>

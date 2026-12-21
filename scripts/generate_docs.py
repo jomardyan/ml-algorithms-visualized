@@ -311,6 +311,14 @@ def structured_block(data: dict) -> tuple[str, str]:
     return text, f"sha256-{digest}"
 
 
+PRIVACY_NOTICE = (
+    '<details><summary>Privacy and cookies</summary><p>'
+    'Google Analytics 4 counts page views without analytics cookies before you choose. '
+    'We use these cookies only with your permission. We remember your choice for 180 days. '
+    'Choose “Stop analytics” in “Cookie settings” to stop measurement at any time.</p></details>'
+)
+
+
 def page_shell(
     *,
     title: str,
@@ -327,12 +335,8 @@ def page_shell(
     escaped_title = html.escape(title, quote=True)
     escaped_description = html.escape(description, quote=True)
     escaped_canonical = html.escape(canonical, quote=True)
-    csp = (
-        "default-src 'self'; "
-        f"script-src '{csp_hash}'; "
-        "style-src 'self'; img-src 'self' data:; font-src 'self'; "
-        "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
-    )
+    # frame-ancestors is valid only in the HTTP response header.
+    csp = document_csp([csp_hash]).removesuffix("; frame-ancestors 'none'")
     document = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -368,6 +372,7 @@ def page_shell(
   <link rel="icon" type="image/svg+xml" href="{html.escape(favicon, quote=True)}">
   <link rel="stylesheet" href="{html.escape(stylesheet, quote=True)}">
   <script type="application/ld+json" id="structuredData">{structured_text}</script>
+  <script defer src="/ga4/analytics.js"></script>
 </head>
 {body}
 </html>
@@ -708,7 +713,10 @@ def algorithm_page(
   </main>
 
   <footer>
-    <p>Clear, visual explanations for machine learning, LLM, and sorting algorithms.</p>
+    <div>
+      <p>Clear, visual explanations for machine learning, LLM, and sorting algorithms.</p>
+      {PRIVACY_NOTICE}
+    </div>
     <nav aria-label="Footer navigation"><a href="../../../">Interactive studio</a><a href="../../">All documentation</a><a href="../../../sitemap.xml">Sitemap</a></nav>
   </footer>
 </body>"""
@@ -827,7 +835,10 @@ def docs_index(algorithms: list[Algorithm], public_url: str, last_modified: str)
     {''.join(groups_markup)}
   </main>
   <footer>
-    <p>Clear, visual explanations for machine learning, LLM, and sorting algorithms.</p>
+    <div>
+      <p>Clear, visual explanations for machine learning, LLM, and sorting algorithms.</p>
+      {PRIVACY_NOTICE}
+    </div>
     <nav aria-label="Footer navigation"><a href="../">Interactive studio</a><a href="../sitemap.xml">Sitemap</a></nav>
   </footer>
 </body>"""
@@ -893,20 +904,30 @@ def root_structured_hash() -> str:
     return f"sha256-{digest}"
 
 
-def update_headers(csp_hashes: list[str]) -> None:
-    path = ROOT / "_headers"
-    source = path.read_text(encoding="utf-8")
-    hashes = " ".join(f"'{value}'" for value in dict.fromkeys(csp_hashes))
-    policy = (
-        "  Content-Security-Policy: default-src 'self'; "
-        f"script-src 'self' {hashes}; "
-        "style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; "
+def document_csp(csp_hashes: list[str]) -> str:
+    allowed = " ".join(["'self'", *(f"'{value}'" for value in dict.fromkeys(csp_hashes))])
+    return (
+        f"default-src 'self'; script-src {allowed}; "
+        "style-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'self'; font-src 'self'; "
         "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     )
-    updated, count = re.subn(r"^  Content-Security-Policy:.*$", policy, source, count=1, flags=re.MULTILINE)
-    if count != 1:
-        raise ValueError("Could not update Content-Security-Policy in _headers")
-    path.write_text(updated, encoding="utf-8")
+
+
+def update_headers(routes: dict[str, list[str]]) -> None:
+    # Static hosts can merge overlapping rules, so never apply the page's
+    # frame denial to the internal analytics document or to the offline worker.
+    path = ROOT / "_headers"
+    marker = "# Generated document policies"
+    shared, found, _ = path.read_text(encoding="utf-8").partition(marker)
+    if not found:
+        raise ValueError(f"{marker} missing from _headers")
+    sections = []
+    for route, hashes in routes.items():
+        headers = f"{route}\n  X-Frame-Options: DENY\n  Content-Security-Policy: {document_csp(hashes)}"
+        if route == "/404.html":
+            headers += "\n  Cache-Control: no-cache\n  X-Robots-Tag: noindex, follow"
+        sections.append(headers)
+    path.write_text(shared + marker + "\n" + "\n\n".join(sections) + "\n", encoding="utf-8")
 
 
 def generate_site_docs() -> int:
@@ -914,25 +935,26 @@ def generate_site_docs() -> int:
     public_url = config["public_url"]
     last_modified = config["last_modified"]
     algorithms = parse_algorithms()
-    csp_hashes = [root_structured_hash()]
+    home = [root_structured_hash()]
+    policies = {"/": home, "/index.html": home, "/404.html": []}
 
     DOCS_ROOT.mkdir(exist_ok=True)
     index_source, index_hash = docs_index(algorithms, public_url, last_modified)
     (DOCS_ROOT / "index.html").write_text(index_source, encoding="utf-8")
-    csp_hashes.append(index_hash)
+    policies["/docs/"] = policies["/docs/index.html"] = [index_hash]
 
     for algorithm in algorithms:
         page_source, page_hash = algorithm_page(algorithm, algorithms, public_url, last_modified)
         destination = DOCS_ROOT / algorithm.group / algorithm.slug
         destination.mkdir(parents=True, exist_ok=True)
         (destination / "index.html").write_text(page_source, encoding="utf-8")
-        csp_hashes.append(page_hash)
+        policies.setdefault(f"/docs/{algorithm.group}/*", []).append(page_hash)
 
     (ROOT / "sitemap.xml").write_text(
         build_sitemap(algorithms, public_url, last_modified),
         encoding="utf-8",
     )
-    update_headers(csp_hashes)
+    update_headers(policies)
     return len(algorithms)
 
 

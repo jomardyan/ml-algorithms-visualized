@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
-from generate_docs import generate_site_docs
+from generate_docs import document_csp, generate_site_docs
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +35,7 @@ PUBLIC_FILES = (
     "service-worker.js",
     "sitemap.xml",
 )
-PUBLIC_DIRECTORIES = ("assets", "docs", "lolisoft")
+PUBLIC_DIRECTORIES = ("assets", "docs", "lolisoft", "ga4")
 FORBIDDEN_PACKAGE_NAMES = {
     ".git",
     ".github",
@@ -113,8 +113,13 @@ def global_security_headers() -> list[tuple[str, str]]:
             break
         name, value = line.strip().split(":", 1)
         headers.append((name.strip(), value.strip()))
-    if not any(name == "Content-Security-Policy" for name, _ in headers):
-        raise ValueError("_headers global section is missing Content-Security-Policy")
+    # Apache uses one document policy with all JSON-LD hashes. A narrower
+    # override in ga4/.htaccess governs the analytics frame.
+    hashes = re.findall(r"'(sha256-[A-Za-z0-9+/=]+)'", "\n".join(lines))
+    if not hashes:
+        raise ValueError("_headers is missing the document CSP hashes")
+    headers.append(("Content-Security-Policy", document_csp(hashes)))
+    headers.append(("X-Frame-Options", "DENY"))
     return headers
 
 
@@ -157,6 +162,10 @@ def validate_package(package_root: Path, public_url: str) -> dict[str, int]:
     symlinks = [path for path in package_root.rglob("*") if path.is_symlink()]
     if symlinks:
         raise ValueError(f"Package contains unsupported symbolic links: {symlinks[0]}")
+
+    for asset in (".htaccess", "analytics.js", "frame.html", "frame.js", "consent.css"):
+        if not (package_root / "ga4" / asset).is_file():
+            raise ValueError(f"Incomplete analytics package, missing ga4/{asset}")
 
     guide_pages = list((package_root / "docs").glob("*/*/index.html"))
     if len(guide_pages) != 40:

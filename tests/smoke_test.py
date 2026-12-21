@@ -88,7 +88,7 @@ def check_html() -> None:
         parsed = urlsplit(reference)
         if parsed.scheme or reference.startswith(("#", "data:")):
             continue
-        target = ROOT / parsed.path
+        target = ROOT / parsed.path.lstrip("/")
         if not target.exists():
             fail(f"Missing referenced asset: {reference}")
 
@@ -140,6 +140,23 @@ def check_html() -> None:
     headers = (ROOT / "_headers").read_text(encoding="utf-8")
     if csp_hash not in csp_meta or csp_hash not in headers:
         fail("JSON-LD CSP hash is missing or stale")
+
+
+def check_analytics() -> None:
+    for page in [ROOT / "index.html", ROOT / "404.html", *(ROOT / "docs").rglob("index.html")]:
+        html = page.read_text(encoding="utf-8")
+        if html.count('src="/ga4/analytics.js"') != 1 or "googletagmanager.com" in html:
+            fail(f"{page} must load one local analytics script and no direct Google tag")
+        parser = AppHTMLParser()
+        parser.feed(html)
+        csp = next(item["content"] for item in parser.metas if item.get("http-equiv") == "Content-Security-Policy")
+        for rule in ("script-src 'self'", "frame-src 'self';", "connect-src 'none';"):
+            if rule not in csp:
+                fail(f"{page} lacks {rule}")
+    headers = (ROOT / "_headers").read_text(encoding="utf-8")
+    frame = headers.split("/ga4/frame.html\n")[-1].split("\n\n")[0]
+    if "X-Frame-Options: SAMEORIGIN" not in frame or "frame-ancestors 'self'" not in frame:
+        fail("The analytics document must be frameable only on the same origin")
 
 
 def check_catalog() -> None:
@@ -419,7 +436,8 @@ def check_documentation() -> None:
             parsed = urlsplit(reference)
             if parsed.scheme or reference.startswith(("#", "data:")):
                 continue
-            target = (path.parent / parsed.path).resolve()
+            base = ROOT if parsed.path.startswith("/") else path.parent
+            target = (base / parsed.path.lstrip("/")).resolve()
             if target.is_dir():
                 target = target / "index.html"
             if not target.exists():
@@ -472,7 +490,7 @@ def check_seo_files() -> None:
 
 
 def main() -> int:
-    checks = (check_html, check_catalog, check_production_files, check_documentation, check_seo_files)
+    checks = (check_html, check_analytics, check_catalog, check_production_files, check_documentation, check_seo_files)
     for check in checks:
         check()
         print(f"PASS {check.__name__}")
