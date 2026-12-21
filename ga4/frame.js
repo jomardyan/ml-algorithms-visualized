@@ -108,6 +108,14 @@
   let granted = false;
   let last = null;
 
+  // A pagehide handler can otherwise flush a queued engagement hit after
+  // withdrawal. These listeners affect only the dedicated measurement frame.
+  const preventFlush = event => {
+    if (closed) event.stopImmediatePropagation();
+  };
+  window.addEventListener('pagehide', preventFlush, true);
+  window.addEventListener('visibilitychange', preventFlush, true);
+
   // Only an index into our constant list can reach gtag, even on a malformed call.
   window.LolisoftMeasure = (allowed, index) => {
     if (closed) return;
